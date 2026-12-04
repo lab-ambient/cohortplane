@@ -4,8 +4,8 @@ for(const element of document.querySelectorAll('[data-icon]')) element.innerHTML
 const stages=[
  ['Connect the sites. Keep their boundaries.','Each node announces its datasets and capabilities. Its operator controls which tasks and outputs are allowed.','Enroll nodes · Declare capabilities'],
  ['Send the model. Collect permitted updates.','Local kernels train on local records. Cohortplane combines permitted updates after each round and registers the final model.','Model out · Updates back'],
- ['Compare results on the same cohorts.','Inspect aggregate metrics and per-node confusion counts. Trace each result to a model and pinned dataset version.','Model out · Aggregate metrics back'],
- ['Put the model to work at the node.','Create a deployment for authenticated local inference. Keep track of its model version and revoke access when needed.','Deployment out · Inference stays local']
+ ['Compare results on the same cohorts.','Inspect per-site results and pinned inputs. Scoped evaluations create evidence against the configured criteria.','Model out · Aggregate metrics back'],
+ ['Put the model to work at the node.','Governed inference checks evidence and input context. Changed definitions, stale results or revoked access block the capability.','Deployment out · Inference stays local']
 ];
 for(const button of document.querySelectorAll('[data-stage]')) button.addEventListener('click',()=>{
  const [title,description,flow]=stages[Number(button.dataset.stage)];
