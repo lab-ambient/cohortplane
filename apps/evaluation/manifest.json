@@ -1,0 +1,8 @@
+{
+  "id": "evaluation",
+  "name": "Evaluation",
+  "operations": [
+    "evaluate"
+  ],
+  "description": "Replay an immutable model against node-local test cohorts."
+}

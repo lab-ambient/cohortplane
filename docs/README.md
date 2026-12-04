@@ -1,0 +1,11 @@
+# Cohortplane documentation
+
+- [Architecture and service boundaries](architecture.md)
+- [EveryApp source study](research/everyapp.md)
+- [API, SDK and MCP](api.md)
+- [Node configuration and data contract](nodes.md)
+- [Deployment, backup and recovery](operations.md)
+- [Trust and security](security.md)
+- [Implemented scope and production gates](status.md)
+- [Public-data experiment](research/public-data.md)
+- [Verification](verification.md)

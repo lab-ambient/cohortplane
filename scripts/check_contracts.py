@@ -1,0 +1,18 @@
+"""Fail CI when the checked-in wire reference drifts from executable contracts."""
+
+import json
+import tempfile
+from pathlib import Path
+
+from cohortplane.contracts import APPS, Completion, Heartbeat, ModelSpec, RunInput
+from cohortplane.control.api import create_app
+
+for name, value in APPS.items():
+    assert json.loads(Path("apps", name, "manifest.json").read_text()) == value, name
+for model in [RunInput, ModelSpec, Completion, Heartbeat]:
+    assert (
+        json.loads(Path("docs/contracts", model.__name__ + ".json").read_text()) == model.model_json_schema()
+    )
+with tempfile.TemporaryDirectory() as d:
+    assert json.loads(Path("docs/openapi.json").read_text()) == create_app(Path(d) / "control.db").openapi()
+print("Contracts PASS: app manifests, JSON schemas and OpenAPI match executable contracts.")

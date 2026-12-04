@@ -1,0 +1,60 @@
+"""Small synchronous SDK. HTTP contracts remain the integration boundary."""
+
+import httpx
+
+
+class Client:
+    def __init__(self, url, token, project=None):
+        self.project = project
+        self.http = httpx.Client(
+            base_url=url.rstrip("/"),
+            headers={"Authorization": f"Bearer {token}"},
+            timeout=30,
+            follow_redirects=False,
+        )
+
+    def close(self):
+        self.http.close()
+
+    def request(self, method, path, **kwargs):
+        response = self.http.request(method, path, **kwargs)
+        response.raise_for_status()
+        return response.json()
+
+    def list_projects(self):
+        return self.request("GET", "/api/projects")
+
+    def create_project(self, name):
+        return self.request("POST", "/api/projects", json={"name": name})
+
+    def resource(self, kind):
+        if not self.project:
+            raise ValueError("Select a project first")
+        return f"/api/projects/{self.project}/{kind}"
+
+    def list(self, kind):
+        return self.request("GET", self.resource(kind))
+
+    def register_model(self, name, spec):
+        return self.request("POST", self.resource("models"), json={"name": name, "spec": spec})
+
+    def enroll(self, name):
+        return self.request("POST", self.resource("nodes"), json={"name": name})
+
+    def submit(self, spec, idempotency_key):
+        return self.request(
+            "POST", self.resource("runs"), json=spec, headers={"Idempotency-Key": idempotency_key}
+        )
+
+    def run(self, run_id):
+        return self.request("GET", self.resource("runs/" + run_id))
+
+    def cancel(self, run_id):
+        return self.request("POST", self.resource(f"runs/{run_id}/cancel"))
+
+    def deploy(self, name, model_id, node_ids):
+        return self.request(
+            "POST",
+            self.resource("deployments"),
+            json={"name": name, "model_id": model_id, "node_ids": node_ids},
+        )

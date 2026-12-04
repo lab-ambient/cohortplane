@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+[project]
+name = "cohortplane"
+version = "0.1.0"
+description = "Self-hosted control plane for distributed health AI evaluation, training and serving"
+requires-python = ">=3.12"
+dependencies = ["fastapi>=0.115,<1", "uvicorn>=0.30,<1", "httpx>=0.27,<1", "cryptography>=43", "pydantic>=2.9,<3"]
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.9"]
+agent = [
+    "mcp>=1.12,<2",
+]
+[project.scripts]
+cohortplane = "cohortplane.cli:main"
+[tool.hatch.build.targets.wheel]
+packages = ["src/cohortplane"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+[tool.ruff]
+line-length = 110
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501"]

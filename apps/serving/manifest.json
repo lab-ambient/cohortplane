@@ -1,0 +1,8 @@
+{
+  "id": "serving",
+  "name": "Serving",
+  "operations": [
+    "deploy"
+  ],
+  "description": "Versioned deployments for authenticated node-local inference."
+}

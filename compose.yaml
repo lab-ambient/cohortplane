@@ -1,0 +1,54 @@
+name: cohortplane
+services:
+  control:
+    build: .
+    ports: ["127.0.0.1:8788:8787"]
+    volumes: ["control-state:/state"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8787/healthz')"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+  bootstrap:
+    build: .
+    user: "0:0"
+    command: ["python", "scripts/compose_init.py"]
+    depends_on:
+      control: {condition: service_healthy}
+    volumes: ["control-state:/state", "node-a:/nodes/a", "node-b:/nodes/b"]
+    security_opt: ["no-new-privileges:true"]
+  node-a:
+    build: .
+    command: ["cohortplane", "node", "--config", "/node/config.json"]
+    volumes: ["node-a:/node"]
+    depends_on:
+      bootstrap: {condition: service_completed_successfully}
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+  node-b:
+    build: .
+    command: ["cohortplane", "node", "--config", "/node/config.json"]
+    volumes: ["node-b:/node"]
+    depends_on:
+      bootstrap: {condition: service_completed_successfully}
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+  inference:
+    build: .
+    command: ["cohortplane", "inference", "--config", "/node/config.json", "--token-file", "/node/inference.token", "--host", "0.0.0.0", "--port", "8790"]
+    ports: ["127.0.0.1:8791:8790"]
+    volumes: ["node-a:/node"]
+    depends_on:
+      bootstrap: {condition: service_completed_successfully}
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+volumes:
+  control-state:
+  node-a:
+  node-b:

@@ -1,0 +1,42 @@
+import secrets
+
+import httpx
+from fastapi import FastAPI, Header, HTTPException
+
+from cohortplane.contracts import ModelSpec, PredictionInput, digest
+from cohortplane.node.kernels import probability
+
+
+def create_serving_app(node, inference_token):
+    if len(inference_token) < 32:
+        raise ValueError("A separate inference credential of at least 32 characters is required")
+    app = FastAPI(title="Cohortplane node-local inference", docs_url=None, redoc_url=None)
+
+    @app.get("/healthz")
+    def health():
+        return {"status": "ok"}
+
+    @app.post("/predict/{deployment}")
+    def predict(deployment: str, body: PredictionInput, authorization: str = Header(default="")):
+        if not secrets.compare_digest(authorization, "Bearer " + inference_token):
+            raise HTTPException(401, "credential_invalid")
+        if not node.config["policy"].get("allow_serving", False):
+            raise HTTPException(403, "serving_disabled")
+        try:
+            # Resolve each time: revoked deployments and credentials fail closed.
+            registered = node.request("GET", f"/api/node/deployments/{deployment}")
+        except httpx.HTTPError as exc:
+            raise HTTPException(503, "deployment_unavailable") from exc
+        model = ModelSpec.model_validate(registered["spec"]).model_dump()
+        if digest(model) != registered["digest"] or set(body.features) != set(model["features"]):
+            raise HTTPException(422, "feature_schema_mismatch")
+        p = probability(model, [body.features[f] for f in model["features"]])
+        return {
+            "probability": p,
+            "prediction": int(p >= model["threshold"]),
+            "model_id": registered["model_id"],
+            "model_digest": registered["digest"],
+            "deployment_id": deployment,
+        }
+
+    return app

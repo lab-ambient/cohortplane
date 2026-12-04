@@ -1,0 +1,82 @@
+{
+  "$defs": {
+    "DatasetInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9-]{1,47}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Version",
+          "type": "string"
+        },
+        "features": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "title": "Features",
+          "type": "array"
+        },
+        "synthetic": {
+          "default": false,
+          "title": "Synthetic",
+          "type": "boolean"
+        },
+        "provenance": {
+          "default": "Operator-managed dataset; provenance not supplied.",
+          "maxLength": 400,
+          "title": "Provenance",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "features"
+      ],
+      "title": "DatasetInfo",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "datasets": {
+      "items": {
+        "$ref": "#/$defs/DatasetInfo"
+      },
+      "maxItems": 100,
+      "title": "Datasets",
+      "type": "array"
+    },
+    "kernels": {
+      "items": {
+        "enum": [
+          "evaluate",
+          "train"
+        ],
+        "type": "string"
+      },
+      "maxItems": 2,
+      "minItems": 1,
+      "title": "Kernels",
+      "type": "array"
+    },
+    "runtime": {
+      "const": "trusted-logistic-v1",
+      "default": "trusted-logistic-v1",
+      "title": "Runtime",
+      "type": "string"
+    }
+  },
+  "required": [
+    "datasets",
+    "kernels"
+  ],
+  "title": "Heartbeat",
+  "type": "object"
+}

@@ -1,0 +1,66 @@
+# Cohortplane
+
+**Bring compute to the cohort.**
+
+Self-hosted infrastructure for distributed health AI evaluation, federated training and node-local inference. One control plane coordinates independent data nodes through signed tasks and explicit output policies.
+
+Cohortplane is separate from Somafold. Its core objects are models, nodes, experiments and deployments—not personal health dashboards. The architecture draws on EveryApp's gateway, declarative capability and developer-tooling principles, adapted to numerical workloads and independent data owners.
+
+## Run the complete local network
+
+```sh
+docker compose up --build -d
+```
+
+Open [the console](http://127.0.0.1:8788). Retrieve the owner credential locally with `docker compose exec control cat /state/owner.token`, and paste it into the sign-in form. Two independent nodes announce synthetic datasets and a baseline model is registered automatically. Launch an evaluation or a multi-round training run from **Runs**. Select the trained model for a subsequent evaluation or deployment.
+
+The console is English and includes Overview, Runs, Nodes, Models, Deployments, Applications, Access and Audit. Node containers mount only their own data volume; neither node receives the controller database, the other node's dataset, or the Docker socket.
+
+## Develop and reproduce the public-data run
+
+Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/).
+
+```sh
+uv sync --extra dev
+uv run python scripts/demo.py --public-data
+```
+
+This starts the gateway at `http://127.0.0.1:8787`, two separate node processes and local inference at `http://127.0.0.1:8790`. It completes baseline evaluation, six training rounds, held-out evaluation and model deployment. The command prints the credential and report **file paths**, never the credentials. Omit `--public-data` for deterministic synthetic fixtures. Use a fresh `--directory` to preserve previous state.
+
+The public experiment uses UCI WDBC: 569 records partitioned into two simulated sites, 406 training and 163 held-out records, with two fixed-transform features. It is an infrastructure reproducibility example, not external-site or clinical validation. [Method and results](docs/research/public-data.md).
+
+## What works
+
+- Project isolation; reader, operator, administrator and node credentials; immediate credential revocation.
+- Independently deployed, outbound-polling nodes with private dataset configuration and local policy.
+- Immutable model specifications and pinned dataset hashes.
+- Signed, node-bound leases; atomic claims; bounded retries; idempotent submissions and completion; cancellation.
+- Binary classification evaluation with per-node confusion counts, pooled accuracy, Brier score and log loss.
+- Multi-round, record-weighted FedAvg for bounded logistic regression, producing registered model versions.
+- Authenticated local inference with deployment revocation checked on every request.
+- Capability modules for evaluation, training and serving; Python/TypeScript SDKs, CLI and optional MCP bridge.
+- Durable SQLite state, hash-chained audit events, backup command and reproducible deployment.
+
+## Scope and trust
+
+This release executes **trusted, bounded logistic kernels** over numeric feature tables. It does not accept uploaded Python, pickle, arbitrary containers or remote shell commands. It is a working research platform foundation, not an arbitrary-model execution sandbox or a finished hospital production system.
+
+Raw dataset records are not uploaded by the node protocol. Aggregate results and trained weights can still reveal information. This implementation provides neither differential privacy nor secure aggregation, and it has no clinical or regulatory certification. Node operators remain trusted; the controller cannot prove that their reported results are truthful. [Threat model](docs/security.md) · [Implemented scope and production gates](docs/status.md).
+
+## Documentation
+
+[Architecture](docs/architecture.md) · [EveryApp study](docs/research/everyapp.md) · [API and SDK](docs/api.md) · [Node configuration](docs/nodes.md) · [Operations](docs/operations.md) · [Verification](docs/verification.md)
+
+## Verify
+
+```sh
+uv run pytest -q
+uv run ruff check .
+uv run ruff format --check src scripts examples tests
+npm ci --prefix sdk/typescript
+npm run --prefix sdk/typescript typecheck
+```
+
+Browser acceptance is in `tests/browser.mjs`; set `COHORTPLANE_URL` and `COHORTPLANE_TOKEN_FILE` for a disposable acceptance instance. It creates an isolated test workspace. See the verification guide for the complete command.
+
+MIT licensed. Locally bundled Manrope retains its SIL Open Font License. Public research data keeps its own attribution and license. No private Somafold code is included.

@@ -1,0 +1,76 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "operation": {
+      "enum": [
+        "evaluate",
+        "train"
+      ],
+      "title": "Operation",
+      "type": "string"
+    },
+    "model_id": {
+      "maxLength": 80,
+      "minLength": 1,
+      "title": "Model Id",
+      "type": "string"
+    },
+    "node_ids": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 32,
+      "minItems": 1,
+      "title": "Node Ids",
+      "type": "array"
+    },
+    "dataset_id": {
+      "pattern": "^[a-z][a-z0-9-]{1,47}$",
+      "title": "Dataset Id",
+      "type": "string"
+    },
+    "rounds": {
+      "default": 1,
+      "maximum": 10,
+      "minimum": 1,
+      "title": "Rounds",
+      "type": "integer"
+    },
+    "epochs": {
+      "default": 5,
+      "maximum": 20,
+      "minimum": 1,
+      "title": "Epochs",
+      "type": "integer"
+    },
+    "learning_rate": {
+      "default": 0.05,
+      "exclusiveMinimum": 0,
+      "maximum": 1,
+      "title": "Learning Rate",
+      "type": "number"
+    },
+    "min_subjects": {
+      "default": 10,
+      "maximum": 10000,
+      "minimum": 5,
+      "title": "Min Subjects",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "name",
+    "operation",
+    "model_id",
+    "node_ids",
+    "dataset_id"
+  ],
+  "title": "RunInput",
+  "type": "object"
+}

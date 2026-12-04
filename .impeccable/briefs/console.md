@@ -1,0 +1,3 @@
+# Console
+Mode: Operate. Code-led extension of the Lab Ambient visual family.
+First viewport: persistent project navigation, operational heading, real node availability and recent runs, prominent launch action. Signature interaction: select a run to inspect its per-node execution, aggregate result and lineage; navigate model, deployment and audit views without losing project identity. Responsive tables scroll within their containers; forms stack. Motion only communicates loading or state change and respects reduced motion. Empty and failed states must be actionable. Product and security state come from the API.

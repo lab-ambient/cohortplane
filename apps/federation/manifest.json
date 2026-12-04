@@ -1,0 +1,8 @@
+{
+  "id": "federation",
+  "name": "Federation",
+  "operations": [
+    "train"
+  ],
+  "description": "Bounded logistic FedAvg with explicit model-weight export."
+}

@@ -1,0 +1,124 @@
+{
+  "$defs": {
+    "Result": {
+      "additionalProperties": false,
+      "properties": {
+        "n": {
+          "maximum": 10000,
+          "minimum": 1,
+          "title": "N",
+          "type": "integer"
+        },
+        "subjects": {
+          "maximum": 10000,
+          "minimum": 5,
+          "title": "Subjects",
+          "type": "integer"
+        },
+        "tp": {
+          "default": 0,
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Tp",
+          "type": "integer"
+        },
+        "tn": {
+          "default": 0,
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Tn",
+          "type": "integer"
+        },
+        "fp": {
+          "default": 0,
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Fp",
+          "type": "integer"
+        },
+        "fn": {
+          "default": 0,
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Fn",
+          "type": "integer"
+        },
+        "brier_sum": {
+          "default": 0,
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Brier Sum",
+          "type": "number"
+        },
+        "loss_sum": {
+          "default": 0,
+          "maximum": 300000,
+          "minimum": 0,
+          "title": "Loss Sum",
+          "type": "number"
+        },
+        "weights": {
+          "anyOf": [
+            {
+              "items": {
+                "maximum": 20,
+                "minimum": -20,
+                "type": "number"
+              },
+              "maxItems": 32,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Weights"
+        },
+        "intercept": {
+          "anyOf": [
+            {
+              "maximum": 20,
+              "minimum": -20,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Intercept"
+        },
+        "dataset_version": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Dataset Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "n",
+        "subjects",
+        "dataset_version"
+      ],
+      "title": "Result",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "lease_id": {
+      "maxLength": 80,
+      "title": "Lease Id",
+      "type": "string"
+    },
+    "result": {
+      "$ref": "#/$defs/Result"
+    }
+  },
+  "required": [
+    "lease_id",
+    "result"
+  ],
+  "title": "Completion",
+  "type": "object"
+}

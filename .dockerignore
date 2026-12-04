@@ -1,0 +1,7 @@
+.git
+.state
+.venv
+node_modules
+**/node_modules
+docs/screenshots
+__pycache__

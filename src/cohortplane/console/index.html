@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cohortplane — Health AI infrastructure</title>
+    <link rel="icon" href="/assets/mark.svg" />
+    <link rel="stylesheet" href="/assets/style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <section id="login">
+      <div class="brand">
+        <img src="/assets/mark.svg" alt="" width="40" height="40" />Cohortplane
+      </div>
+      <h1>Bring compute<br />to the cohort.</h1>
+      <p>
+        A shared control plane. Independent data nodes.<br />Evaluate, train and
+        deploy health models where the data lives.
+      </p>
+      <form id="login-form">
+        <label
+          >Access credential<input
+            id="credential"
+            type="password"
+            required
+            autocomplete="off"
+            placeholder="Paste your owner or project credential" /></label
+        ><button>Open console</button>
+      </form>
+      <p class="muted">
+        Self-hosted workspace. Credentials are kept in this tab only.
+      </p>
+      <details>
+        <summary>First time here?</summary>
+        <p>
+          Initialize your control plane with <code>cohortplane init</code>, then
+          read the credential file on your machine. Project administrators can
+          issue a scoped credential.
+        </p>
+      </details>
+    </section>
+    <div id="shell" hidden>
+      <aside>
+        <a class="brand" href="#overview"
+          ><img
+            src="/assets/mark.svg"
+            alt=""
+            width="32"
+            height="32"
+          />Cohortplane</a
+        ><label class="project-label"
+          >Workspace<select id="project"></select
+        ></label>
+        <nav aria-label="Main navigation">
+          <a href="#overview">Overview</a><a href="#runs">Runs</a
+          ><a href="#nodes">Nodes</a><a href="#models">Models</a
+          ><a href="#deployments">Deployments</a><a href="#apps">Applications</a
+          ><a href="#access">Access</a><a href="#audit">Audit trail</a>
+        </nav>
+        <div class="sidebar-bottom">
+          <span>Independent by design.</span>
+        </div>
+      </aside>
+      <main id="main" tabindex="-1">
+        <header>
+          <div>
+            <h1 id="title">Overview</h1>
+            <p id="subtitle"></p>
+          </div>
+          <div class="actions">
+            <button id="refresh" class="secondary">Refresh</button
+            ><button id="logout" class="quiet">Sign out</button>
+          </div>
+        </header>
+        <div id="content"></div>
+        <section id="detail" hidden tabindex="-1"></section>
+        <footer>
+          Models travel. Records stay local.<span>Cohortplane / 0.1</span>
+        </footer>
+      </main>
+    </div>
+    <p id="message" role="status" hidden></p>
+    <script type="module" src="/assets/app.js"></script>
+  </body>
+</html>

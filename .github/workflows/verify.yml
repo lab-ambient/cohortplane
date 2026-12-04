@@ -1,0 +1,39 @@
+name: Verify platform
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  contracts-and-runtime:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: uv sync --frozen --extra dev --extra agent
+      - run: uv run --extra dev --extra agent pytest -q
+      - run: uv run ruff check .
+      - run: uv run python scripts/check_contracts.py
+      - run: uv run ruff format --check src scripts tests examples
+      - run: npm ci --prefix sdk/typescript
+      - run: npm run --prefix sdk/typescript typecheck
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: uv run python scripts/demo.py
+      - run: node tests/browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: browser-captures
+          path: docs/screenshots
+  containers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen
+      - run: docker compose up --build -d
+      - run: uv run python scripts/verify_compose.py
+      - run: docker compose down
+        if: always()

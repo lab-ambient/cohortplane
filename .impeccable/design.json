@@ -1,0 +1,320 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T06:03:33.053350+00:00",
+  "title": "Design System: Cohortplane",
+  "extensions": {
+    "colorMeta": {
+      "slate": {
+        "displayName": "Slate",
+        "role": "primary",
+        "tonalRamp": [
+          "oklch(15% 0.015 245)",
+          "oklch(26% 0.025 245)",
+          "oklch(38% 0.035 245)",
+          "oklch(49% 0.04 245)",
+          "oklch(61% 0.035 245)",
+          "oklch(73% 0.025 245)",
+          "oklch(85% 0.015 245)",
+          "oklch(95% 0.005 245)"
+        ]
+      },
+      "slate-hover": {
+        "displayName": "Slate Hover",
+        "role": "primary",
+        "tonalRamp": [
+          "oklch(15% 0.015 245)",
+          "oklch(26% 0.025 245)",
+          "oklch(38% 0.035 245)",
+          "oklch(49% 0.04 245)",
+          "oklch(61% 0.035 245)",
+          "oklch(73% 0.025 245)",
+          "oklch(85% 0.015 245)",
+          "oklch(95% 0.005 245)"
+        ]
+      },
+      "paper": {
+        "displayName": "Paper",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.015 245)",
+          "oklch(26% 0.025 245)",
+          "oklch(38% 0.035 245)",
+          "oklch(49% 0.04 245)",
+          "oklch(61% 0.035 245)",
+          "oklch(73% 0.025 245)",
+          "oklch(85% 0.015 245)",
+          "oklch(95% 0.005 245)"
+        ]
+      },
+      "surface": {
+        "displayName": "Surface",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.015 245)",
+          "oklch(26% 0.025 245)",
+          "oklch(38% 0.035 245)",
+          "oklch(49% 0.04 245)",
+          "oklch(61% 0.035 245)",
+          "oklch(73% 0.025 245)",
+          "oklch(85% 0.015 245)",
+          "oklch(95% 0.005 245)"
+        ]
+      },
+      "ink": {
+        "displayName": "Ink",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.015 245)",
+          "oklch(26% 0.025 245)",
+          "oklch(38% 0.035 245)",
+          "oklch(49% 0.04 245)",
+          "oklch(61% 0.035 245)",
+          "oklch(73% 0.025 245)",
+          "oklch(85% 0.015 245)",
+          "oklch(95% 0.005 245)"
+        ]
+      },
+      "muted": {
+        "displayName": "Muted",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.015 245)",
+          "oklch(26% 0.025 245)",
+          "oklch(38% 0.035 245)",
+          "oklch(49% 0.04 245)",
+          "oklch(61% 0.035 245)",
+          "oklch(73% 0.025 245)",
+          "oklch(85% 0.015 245)",
+          "oklch(95% 0.005 245)"
+        ]
+      },
+      "line": {
+        "displayName": "Line",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.015 245)",
+          "oklch(26% 0.025 245)",
+          "oklch(38% 0.035 245)",
+          "oklch(49% 0.04 245)",
+          "oklch(61% 0.035 245)",
+          "oklch(73% 0.025 245)",
+          "oklch(85% 0.015 245)",
+          "oklch(95% 0.005 245)"
+        ]
+      },
+      "pale": {
+        "displayName": "Pale",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.015 245)",
+          "oklch(26% 0.025 245)",
+          "oklch(38% 0.035 245)",
+          "oklch(49% 0.04 245)",
+          "oklch(61% 0.035 245)",
+          "oklch(73% 0.025 245)",
+          "oklch(85% 0.015 245)",
+          "oklch(95% 0.005 245)"
+        ]
+      },
+      "focus": {
+        "displayName": "Focus",
+        "role": "semantic",
+        "tonalRamp": [
+          "oklch(15% 0.015 30)",
+          "oklch(26% 0.025 30)",
+          "oklch(38% 0.035 30)",
+          "oklch(49% 0.04 30)",
+          "oklch(61% 0.035 30)",
+          "oklch(73% 0.025 30)",
+          "oklch(85% 0.015 30)",
+          "oklch(95% 0.005 30)"
+        ]
+      },
+      "danger": {
+        "displayName": "Danger",
+        "role": "semantic",
+        "tonalRamp": [
+          "oklch(15% 0.015 30)",
+          "oklch(26% 0.025 30)",
+          "oklch(38% 0.035 30)",
+          "oklch(49% 0.04 30)",
+          "oklch(61% 0.035 30)",
+          "oklch(73% 0.025 30)",
+          "oklch(85% 0.015 30)",
+          "oklch(95% 0.005 30)"
+        ]
+      },
+      "field-border": {
+        "displayName": "Field Border",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.015 245)",
+          "oklch(26% 0.025 245)",
+          "oklch(38% 0.035 245)",
+          "oklch(49% 0.04 245)",
+          "oklch(61% 0.035 245)",
+          "oklch(73% 0.025 245)",
+          "oklch(85% 0.015 245)",
+          "oklch(95% 0.005 245)"
+        ]
+      },
+      "selected": {
+        "displayName": "Selected",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.015 245)",
+          "oklch(26% 0.025 245)",
+          "oklch(38% 0.035 245)",
+          "oklch(49% 0.04 245)",
+          "oklch(61% 0.035 245)",
+          "oklch(73% 0.025 245)",
+          "oklch(85% 0.015 245)",
+          "oklch(95% 0.005 245)"
+        ]
+      },
+      "toast": {
+        "displayName": "Toast",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.015 245)",
+          "oklch(26% 0.025 245)",
+          "oklch(38% 0.035 245)",
+          "oklch(49% 0.04 245)",
+          "oklch(61% 0.035 245)",
+          "oklch(73% 0.025 245)",
+          "oklch(85% 0.015 245)",
+          "oklch(95% 0.005 245)"
+        ]
+      },
+      "toast-error": {
+        "displayName": "Toast Error",
+        "role": "semantic",
+        "tonalRamp": [
+          "oklch(15% 0.015 30)",
+          "oklch(26% 0.025 30)",
+          "oklch(38% 0.035 30)",
+          "oklch(49% 0.04 30)",
+          "oklch(61% 0.035 30)",
+          "oklch(73% 0.025 30)",
+          "oklch(85% 0.015 30)",
+          "oklch(95% 0.005 30)"
+        ]
+      }
+    },
+    "shadows": [],
+    "motion": [],
+    "breakpoints": [
+      {
+        "name": "compact-desktop",
+        "value": "1050px"
+      },
+      {
+        "name": "mobile",
+        "value": "680px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Flat operational action with visible keyboard focus.",
+      "html": "<button class=\"ds-button-primary\">Refresh</button>",
+      "css": ".ds-button-primary{font-family:Manrope,sans-serif;font-size:14px;line-height:1.65;min-height:44px;padding:10px 18px;border:1px solid var(--slate,#43596b);border-radius:5px;background:var(--slate,#43596b);color:white;font-weight:650;cursor:pointer}.ds-button-primary:hover{background:var(--slate-hover,#2d4151)}.ds-button-primary:focus-visible{outline:3px solid var(--focus,#a3483d);outline-offset:3px}.ds-button-primary:disabled{opacity:.5;cursor:not-allowed}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Flat operational action with visible keyboard focus.",
+      "html": "<button class=\"ds-button-secondary\">Refresh</button>",
+      "css": ".ds-button-secondary{font-family:Manrope,sans-serif;font-size:14px;line-height:1.65;min-height:44px;padding:10px 18px;border:1px solid var(--line,#d8dde0);border-radius:5px;background:transparent;color:var(--slate,#43596b);font-weight:650;cursor:pointer}.ds-button-secondary:hover{background:var(--pale,#edf0f2)}.ds-button-secondary:focus-visible{outline:3px solid var(--focus,#a3483d);outline-offset:3px}.ds-button-secondary:disabled{opacity:.5;cursor:not-allowed}"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Flat operational action with visible keyboard focus.",
+      "html": "<button class=\"ds-button-quiet\">Refresh</button>",
+      "css": ".ds-button-quiet{font-family:Manrope,sans-serif;font-size:14px;line-height:1.65;min-height:44px;padding:10px 18px;border:1px solid transparent;border-radius:5px;background:transparent;color:var(--muted,#616b73);font-weight:650;cursor:pointer}.ds-button-quiet:hover{background:var(--pale,#edf0f2)}.ds-button-quiet:focus-visible{outline:3px solid var(--focus,#a3483d);outline-offset:3px}.ds-button-quiet:disabled{opacity:.5;cursor:not-allowed}"
+    },
+    {
+      "name": "Text field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Visible label and cool border.",
+      "html": "<label class=\"ds-label\">Run name<input class=\"ds-input\" placeholder=\"Cross-node evaluation\"></label>",
+      "css": ".ds-label{font-family:Manrope,sans-serif;font-size:14px;line-height:1.65;display:grid;gap:7px;font-weight:600}.ds-input{font-family:Manrope,sans-serif;font-size:14px;line-height:1.65;width:100%;padding:11px 12px;border:1px solid var(--field-border,#b8c3ca);border-radius:5px;background:white;color:var(--ink,#222a30);min-height:44px}.ds-input:focus-visible{outline:3px solid var(--focus,#a3483d);outline-offset:3px}"
+    },
+    {
+      "name": "Active navigation",
+      "kind": "nav",
+      "refersTo": "navigation-active",
+      "description": "Text destination with explicit current-page semantics.",
+      "html": "<nav><a class=\"ds-nav\" href=\"#runs\" aria-current=\"page\">Runs</a></nav>",
+      "css": ".ds-nav{font-family:Manrope,sans-serif;font-size:14px;line-height:1.65;display:block;padding:10px 13px;min-height:44px;border-radius:5px;text-decoration:none;background:var(--selected,#e6ebee);color:var(--slate-hover,#2d4151);font-weight:650}.ds-nav:hover{background:var(--pale,#edf0f2)}.ds-nav:focus-visible{outline:3px solid var(--focus,#a3483d);outline-offset:3px}"
+    },
+    {
+      "name": "Form panel",
+      "kind": "card",
+      "refersTo": "form-panel",
+      "description": "Bounded white form surface, without elevation.",
+      "html": "<section class=\"ds-panel\"><h2>Launch run</h2><p>Select a model and available data nodes.</p></section>",
+      "css": ".ds-panel{font-family:Manrope,sans-serif;font-size:14px;line-height:1.65;padding:26px;background:white;border:1px solid var(--line,#d8dde0);border-radius:10px;color:var(--ink,#222a30)}.ds-panel h2{margin:0 0 22px;font-size:23px;font-weight:550;line-height:1.3;letter-spacing:-.025em}.ds-panel p{margin:0}"
+    },
+    {
+      "name": "Execution status",
+      "kind": "custom",
+      "refersTo": "status",
+      "description": "Plain textual state; failure remains readable without color.",
+      "html": "<span class=\"ds-status\">completed</span> <span class=\"ds-status ds-failed\">failed</span>",
+      "css": ".ds-status{font-family:Manrope,sans-serif;font-size:12px;font-weight:650;color:var(--slate,#43596b)}.ds-failed{color:var(--danger,#a23327)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Independent Evidence, Precisely Connected",
+    "overview": "Cohortplane inherits Lab Ambient\u2019s porcelain, graphite, slate and Manrope, with a distinct connected-plane identity. Fine rules, flat controls and open ledgers make distributed execution inspectable without suggesting clinical authority.\n\nThis is an operational console: real node availability, run progress and provenance carry the visual emphasis. The source of truth is `src/cohortplane/console/style.css`, with behavior in `app.js`, structure in `index.html` and identity in `mark.svg`.",
+    "keyCharacteristics": [
+      "Porcelain fields and restrained slate actions",
+      "Manrope for headings, controls and operational data",
+      "Ruled ledgers and visible provenance",
+      "Flat surfaces with small control corners"
+    ],
+    "rules": [
+      {
+        "name": "The Signal Rule",
+        "body": "Reserve color emphasis for actions, selection and meaningful execution state; keep ordinary content graphite.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Use Manrope for operational text and reserve monospace for identifiers and raw structured input.",
+        "section": "typography"
+      },
+      {
+        "name": "The Ruled Evidence Rule",
+        "body": "Align operational records and separate them with fine rules so execution details remain inspectable.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Surface Rule",
+        "body": "Use tonal contrast and fine borders for hierarchy rather than decorative elevation.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use tabular numerals for measurements and ledgers.",
+      "Do retain visible keyboard focus and reduced-motion support.",
+      "Do preserve actionable errors and entered form values.",
+      "Do keep dataset provenance and research limitations beside run metrics.",
+      "Do use Cohortplane\u2019s connected-plane mark."
+    ],
+    "donts": [
+      "Don\u2019t substitute the Somafold folded-S identity.",
+      "Don\u2019t add decorative elevation to ordinary surfaces.",
+      "Don\u2019t fabricate metrics, node activity or clinical validation.",
+      "Don\u2019t make the whole page scroll horizontally to accommodate a table."
+    ]
+  }
+}

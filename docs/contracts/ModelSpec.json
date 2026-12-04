@@ -1,0 +1,52 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "const": "logistic-v1",
+      "default": "logistic-v1",
+      "title": "Kind",
+      "type": "string"
+    },
+    "features": {
+      "items": {
+        "pattern": "^[a-z][a-z0-9_]{0,47}$",
+        "type": "string"
+      },
+      "maxItems": 32,
+      "minItems": 1,
+      "title": "Features",
+      "type": "array"
+    },
+    "weights": {
+      "items": {
+        "maximum": 20,
+        "minimum": -20,
+        "type": "number"
+      },
+      "maxItems": 32,
+      "minItems": 1,
+      "title": "Weights",
+      "type": "array"
+    },
+    "intercept": {
+      "default": 0,
+      "maximum": 20,
+      "minimum": -20,
+      "title": "Intercept",
+      "type": "number"
+    },
+    "threshold": {
+      "default": 0.5,
+      "exclusiveMaximum": 1,
+      "exclusiveMinimum": 0,
+      "title": "Threshold",
+      "type": "number"
+    }
+  },
+  "required": [
+    "features",
+    "weights"
+  ],
+  "title": "ModelSpec",
+  "type": "object"
+}
