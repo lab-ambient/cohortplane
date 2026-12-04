@@ -70,4 +70,19 @@ COHORTPLANE_URL=http://127.0.0.1:8789 COHORTPLANE_TOKEN_FILE=.state/reproduction
 
 Use the same Playwright setup and running public-data instance as the visualization checks. The twelve captures at `.impeccable/review/journey/{login,overview,nodes,lineage,execution,deployments}-{1440,390}.png` are local ignored review artifacts, not shipped assets. An independent finish review inspected them and the source and returned a scoped ship disposition with no findings. The detector launcher completed once through `sh` with output `[]`. Neither result establishes comprehensive accessibility, security, clinical performance or production readiness.
 
-The coordinating agent also verified byte-identical `app.js`, `journey.js`, `icons.js` and `style.css` from local services on ports 8787 and 8788, with Docker control healthy. This is local deployment evidence; no public cloud URL or remote deployment is configured.
+The coordinating agent also verified byte-identical `app.js`, `journey.js`, `icons.js` and `style.css` from local services on ports 8787 and 8788, with Docker control healthy. This verifies the local research runtime. The separate product website is now published on GitHub Pages; the authenticated runtime remains self-hosted.
+
+
+## Independent product website
+
+The static `website/` directory is published at https://lab-ambient.github.io/cohortplane/ through `.github/workflows/pages.yml`. It does not expose a controller, credentials or live datasets. Pages publication succeeded in [run 47284982952](https://github.com/lab-ambient/cohortplane/actions/runs/47284982952).
+
+`tests/site-browser.mjs` passed against both the local static server and the public GitHub Pages URL: all four pages, 320/390/1440px widths, branded navigation, workflow stages, setup navigation, clipboard feedback and no browser/resource errors. Every published site file was compared byte-for-byte with the local build. An independent reviewer returned `ship` for the supplied code, brief and eight desktop/mobile captures, with no material fixes; no comp fidelity or seed verification was claimed.
+
+To repeat with Playwright installed:
+
+```sh
+SITE_URL=https://lab-ambient.github.io/cohortplane/ node tests/site-browser.mjs
+```
+
+The console journey browser checks, visual/journey data checks and 15 Python tests also passed after the ownership update. The existing Starlette/httpx deprecation warning remains.
