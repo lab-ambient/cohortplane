@@ -32,3 +32,26 @@ node tests/browser.mjs
 Screenshots are written to `docs/screenshots/`. The test creates an isolated acceptance workspace; it does not mutate the original research runs. Do not point acceptance tests at a sensitive production instance.
 
 The FastAPI/Starlette version in the lockfile currently emits a TestClient httpx deprecation warning; the acceptance suite passes. It is not suppressed. These tests are not a comprehensive penetration test, performance benchmark or accessibility audit.
+
+## Aggregate visualization checks
+
+The coordinating agent reports `node tests/visuals.mjs`, `node tests/visuals-browser.mjs` and all 15 Python tests passing after this extension. The documenter inspected test sources and capture inventory without rerunning the suites. Local and Compose gateways were also reported to serve the latest `visuals.js` bytes, with the Compose control service healthy.
+
+The Node check covers weighted round arithmetic, partial-round exclusion, pinned dataset-version cohort separation, empty states and escaped labels. A regression checks that a partially completed next round does not move the default contribution context away from the completed trajectory round.
+
+The visualization browser check is read-only and requires the populated public-data demo, including its six-round training run. Follow [public-data reproduction](research/public-data.md), using a separate directory and unused ports:
+
+```sh
+uv run python scripts/demo.py --public-data --directory .state/reproduction --port 8789 --inference-port 8792
+```
+
+With that process running, use the same `PLAYWRIGHT_MODULE` and optional `CHROMIUM_PATH` setup as `tests/browser.mjs`:
+
+```sh
+node tests/visuals.mjs
+COHORTPLANE_URL=http://127.0.0.1:8789 COHORTPLANE_TOKEN_FILE=.state/reproduction/owner.token node tests/visuals-browser.mjs
+```
+
+The browser check covers displayed demo metrics and confusion counts, round selection, parameter changes retaining the selected round, model switching, seven visualization surfaces at 1440/390px without page overflow, a final 320px audit layout check and no JavaScript page errors. Captures are `.impeccable/review/visuals/{overview,evaluation,training,nodes,models,deployments,audit}-{1440,390}.png`; see [linked captures](console-design.md#visualization-evidence).
+
+The finish reviewer’s initial partial-round context finding was corrected and regression-tested, then resolved with a scoped ship verdict. The detector attempt returned permission denied; no detector result is available. This verifies scoped console behavior, not clinical performance, comprehensive accessibility or production readiness.

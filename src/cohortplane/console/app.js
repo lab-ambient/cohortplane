@@ -1,3 +1,5 @@
+import * as visuals from "./visuals.js";
+let comparisonMetric = "accuracy", comparisonCohort = "", modelView = "", trainingFeature = "0", trainingRound, inspectedRun;
 const $ = (id) => document.getElementById(id);
 const esc = (value) =>
   String(value ?? "").replace(
@@ -177,6 +179,7 @@ async function render() {
     .forEach((a) =>
       a.setAttribute("aria-current", a.hash === "#" + r ? "page" : "false"),
     );
+  $("main").classList.remove("inspecting-run");
   $("detail").hidden = true;
   let html = "";
   if (!project) {
@@ -190,24 +193,13 @@ async function render() {
     return;
   }
   if (r === "overview") {
-    const nodes = data.nodes;
-    html = `<section class="network"><h2>One control plane. Independent nodes.</h2><div class="network-flow"><div class="gateway"><h3>${esc($("project").selectedOptions[0]?.textContent)}</h3><p class="muted">Signed tasks out. Permitted results back.</p><small>${nodes.filter((n) => n.online).length} of ${nodes.length} nodes online</small></div><div>${
-      nodes.length
-        ? nodes
-            .slice(0, 6)
-            .map(
-              (n) =>
-                `<div class="node-line"><span>${esc(n.name)}</span>${state(n.online ? "online" : "offline")}</div>`,
-            )
-            .join("")
-        : "<p>No nodes connected. Enroll a node to start.</p>"
-    }</div></div><div class="actions"><a href="#runs">Launch and inspect runs</a><a href="#nodes">Manage nodes</a></div></section><section class="section"><div class="section-head"><h2>Recent experiments</h2><a href="#runs">All runs</a></div>${runTable(data.runs.slice(0, 5))}</section><p class="notice">The built-in runtime supports binary logistic models. Aggregate sharing and model-weight export are explicit policies; federation does not provide differential privacy.</p>`;
+    html = visuals.topology(data) + `<div id="comparison">${visuals.comparison(data, comparisonMetric, comparisonCohort)}</div><section class="section"><div class="section-head"><h2>Recent experiments</h2><a href="#runs">All runs</a></div>${runTable(data.runs.slice(0, 5))}</section>`;
   }
   if (r === "runs") {
-    html = `<div class="section-head"><h2>Experiment ledger</h2>${writable() ? button("New run", "form-run", "", "primary") : ""}</div>${runTable(data.runs)}`;
+    html = `<div class="section-head"><h2>Experiment ledger</h2>${writable() ? button("New run", "form-run", "", "primary") : ""}</div>${runTable(data.runs)}<div class="run-analytics">${visuals.runStates(data)}<div id="comparison">${visuals.comparison(data, comparisonMetric, comparisonCohort)}</div></div>`;
   }
   if (r === "nodes") {
-    html = `<div class="section-head"><h2>Local data, shared execution</h2>${admin() ? button("Enroll node", "form-node", "", "primary") : ""}</div>${
+    html = visuals.nodeMatrix(data) + `<div class="section-head"><h2>Local data, shared execution</h2>${admin() ? button("Enroll node", "form-node", "", "primary") : ""}</div>${
       data.nodes.length
         ? table(
             ["Node", "Connection", "Datasets", "Policy", ""],
@@ -239,7 +231,7 @@ async function render() {
     }`;
   }
   if (r === "models") {
-    html = `<div class="section-head"><h2>Versioned model artifacts</h2>${writable() ? button("Register model", "form-model", "", "primary") : ""}</div>${
+    html = `<div id="model-visual">${visuals.modelWeights(data, modelView)}</div>` + `<div class="section-head"><h2>Versioned model artifacts</h2>${writable() ? button("Register model", "form-model", "", "primary") : ""}</div>${
       data.models.length
         ? table(
             ["Model", "Features", "Version", "Origin"],
@@ -261,7 +253,7 @@ async function render() {
     }`;
   }
   if (r === "deployments") {
-    html = `<div class="section-head"><h2>Node-local serving</h2>${writable() ? button("Create deployment", "form-deployment", "", "primary") : ""}</div><p class="notice">Inference runs at the node. Inputs are not sent to this control plane. Each request checks whether the deployment is still authorized.</p>${
+    html = visuals.deploymentMap(data) + `<div class="section-head"><h2>Node-local serving</h2>${writable() ? button("Create deployment", "form-deployment", "", "primary") : ""}</div><p class="notice">Inference runs at the node. Inputs are not sent to this control plane. Each request checks whether the deployment is still authorized.</p>${
       data.deployments.length
         ? table(
             ["Deployment", "Model", "Nodes", "State", ""],
@@ -314,7 +306,7 @@ async function render() {
   if (r === "audit") {
     const events = await api(base() + "/audit");
     html =
-      `<p class="notice">First ${events.length} events. The API supports pagination with an after-sequence cursor. Hash chaining detects changes against a trusted checkpoint; it is not an external immutable log.</p>` +
+      visuals.auditChart(events) + `<p class="notice">First ${events.length} events. The API supports pagination with an after-sequence cursor. Hash chaining detects changes against a trusted checkpoint; it is not an external immutable log.</p>` +
       table(
         ["Sequence / time", "Action", "Actor / target", "Details"],
         events.map((e) =>
@@ -375,8 +367,11 @@ function showForm(kind) {
   $("detail").querySelector("input,select,textarea")?.focus();
 }
 async function inspect(id, focus = true) {
+  if (selectedRun !== id) { trainingFeature = "0"; trainingRound = undefined; }
   selectedRun = id;
   const run = await api(base() + "/runs/" + id);
+  inspectedRun = run;
+  $("main").classList.add("inspecting-run");
   $("detail").hidden = false;
   let metrics = "";
   if (run.summary) {
@@ -384,7 +379,7 @@ async function inspect(id, focus = true) {
     metrics = `<div class="measurements"><div><strong>${s.n}</strong><span>Records across ${s.nodes} nodes</span></div>${s.accuracy !== undefined ? `<div><strong>${(100 * s.accuracy).toFixed(1)}%</strong><span>Pooled test accuracy</span></div><div><strong>${s.brier.toFixed(4)}</strong><span>Brier score</span></div><div><strong>${s.log_loss.toFixed(4)}</strong><span>Log loss</span></div>` : `<div><strong>${s.rounds_completed}</strong><span>Completed training rounds</span></div>`}</div>`;
   }
   $("detail").innerHTML =
-    `<div class="section-head"><div><h2>${esc(run.name)}</h2>${state(run.status)}</div><div class="actions">${writable() && run.status === "running" ? button("Cancel run", "cancel", id) : ""}${writable() && run.status === "failed" ? button("Retry failed jobs", "retry", id) : ""}${button("Close", "close")}</div></div><p>Dataset: <strong>${esc(run.dataset_id)}</strong> · Model: ${esc(named("models", run.model_id))}</p>${Object.values(run.dataset_provenance || {}).length ? `<p class="notice">${[...new Set(Object.values(run.dataset_provenance).map((p) => p.text))].map(esc).join("<br>")}</p>` : `<p class="notice">Dataset provenance was not recorded for this historical run. Verify the source before interpreting its metrics.</p>`}${metrics}${run.output_model_id ? `<p>Trained model: <code>${esc(run.output_model_id)}</code></p>` : ""}<div class="section">${table(
+    `<div class="section-head"><div><h2>${esc(run.name)}</h2>${state(run.status)}</div><div class="actions">${writable() && run.status === "running" ? button("Cancel run", "cancel", id) : ""}${writable() && run.status === "failed" ? button("Retry failed jobs", "retry", id) : ""}${button("Close", "close")}</div></div><p>Dataset: <strong>${esc(run.dataset_id)}</strong> · Model: ${esc(named("models", run.model_id))}</p>${Object.values(run.dataset_provenance || {}).length ? `<p class="notice">${[...new Set(Object.values(run.dataset_provenance).map((p) => p.text))].map(esc).join("<br>")}</p>` : `<p class="notice">Dataset provenance was not recorded for this historical run. Verify the source before interpreting its metrics.</p>`}${metrics}<div id="result-visuals">${visuals.resultCharts(run,data,trainingFeature,trainingRound)}</div>${run.output_model_id ? `<p>Trained model: <code>${esc(run.output_model_id)}</code></p>` : ""}<div class="section">${table(
       ["Node", "Round", "State", "Attempts", "Result / reason"],
       run.jobs.map((j) =>
         row([
@@ -410,6 +405,12 @@ document.addEventListener("click", async (event) => {
   const a = b.dataset.action,
     id = b.dataset.id;
   try {
+    if (a === "viz-round") {
+      trainingRound = Number(b.dataset.round);
+      $("result-visuals").innerHTML = visuals.resultCharts(inspectedRun,data,trainingFeature,trainingRound);
+      $("result-visuals").querySelector(`[data-round="${trainingRound}"]`)?.focus({preventScroll:true});
+      return;
+    }
     if (a.startsWith("form-")) return showForm(a.slice(5));
     if (a === "refresh-nodes") {
       const form = b.closest("form");
@@ -419,11 +420,15 @@ document.addEventListener("click", async (event) => {
       return;
     }
     if (a === "close") {
+      $("main").classList.remove("inspecting-run");
       $("detail").hidden = true;
       selectedRun = "";
       return;
     }
-    if (a === "inspect") return await inspect(id);
+    if (a === "inspect") {
+      if (route() !== "runs") { history.replaceState(null, "", "#runs"); await render(); }
+      return await inspect(id);
+    }
     b.disabled = true;
     if (a === "cancel" || a === "retry")
       await api(base() + `/runs/${id}/${a}`, "POST");
@@ -554,6 +559,7 @@ setInterval(() => {
     token &&
     project &&
     !document.hidden &&
+    !document.activeElement?.matches("[data-viz], [data-round]") &&
     !$("detail").querySelector("form") &&
     ["overview", "runs"].includes(route())
   )
@@ -564,3 +570,20 @@ if (token)
     sessionStorage.removeItem("cohortplane-token");
     token = "";
   });
+
+document.addEventListener("change", event => {
+ const kind = event.target.dataset.viz;
+ if (!kind) return;
+ if (kind === "comparison-metric" || kind === "comparison-cohort") {
+   if (kind === "comparison-metric") comparisonMetric = event.target.value;
+   else comparisonCohort = event.target.value;
+   $("comparison").innerHTML = visuals.comparison(data, comparisonMetric, comparisonCohort);
+ } else if (kind === "model") {
+   modelView = event.target.value;
+   $("model-visual").innerHTML = visuals.modelWeights(data,modelView);
+ } else if (kind === "feature") {
+   trainingFeature = event.target.value;
+   $("result-visuals").innerHTML = visuals.resultCharts(inspectedRun,data,trainingFeature,trainingRound);
+ }
+ document.querySelector(`[data-viz="${kind}"]`)?.focus({preventScroll:true});
+});
