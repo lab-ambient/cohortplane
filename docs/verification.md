@@ -94,3 +94,9 @@ The console journey browser checks, visual/journey data checks and 15 Python tes
 Run `uv run python scripts/evidence_demo.py` in a fresh directory for the public-data allow/block/revalidate lifecycle. Then run `node tests/evidence-browser.mjs` (Playwright required); it defaults to that demo on port 8800. It creates actual definitions and plans, launches evaluations, navigates to source runs, checks required deployment scope and checks 320/390/1440 layouts. Set `COHORTPLANE_URL` and `COHORTPLANE_DEMO` for another disposable instance. CI includes this lifecycle and browser flow.
 
 The recorded lifecycle proves policy invalidation and recovery, not greater predictive accuracy or clinical validity. The planner is deterministic and uses operator estimates.
+
+## General runtime and performance acceptance
+
+The suite now has 27 tests when the accelerated extra is installed. `tests/test_general_runtime.py` verifies both numerical backends retain data/context/policy guards, generic record IDs retain split isolation, reserved feature names remain prohibited, and readers do not block behind a writer or mutate their query-only snapshot. Without NumPy the three conformance parameterizations skip; CI explicitly installs the accelerated extra.
+
+`benchmarks/general.py` exercises three public datasets, 36 domain cases and nine scale cases through 32 simulated nodes. CI checks correctness rather than unstable timing thresholds. `benchmarks/http_load.py` measures real HTTP separately; `benchmarks/regression.py` retains the matched aggregation and abrupt-restart checks. Full methods, before/after results and limitations are in [the experiment report](research/general-infrastructure.md). Website CI regenerates aggregate views from recorded reports and rejects drift, then checks all five pages and the domain selector.

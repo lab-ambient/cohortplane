@@ -2,6 +2,7 @@
 
 - [Evidence-driven execution and reproduction](evidence.md)
 - [Evidence workspace design](evidence-design.md)
+- [Cross-domain experiments and optimization](research/general-infrastructure.md)
 - [Architecture and service boundaries](architecture.md)
 - [EveryApp source study](research/everyapp.md)
 - [API, SDK and MCP](api.md)

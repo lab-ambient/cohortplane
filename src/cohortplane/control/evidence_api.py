@@ -17,7 +17,7 @@ from cohortplane.evidence_contracts import (
 def install(app, store, auth, require):
     def guard(who, pid, role="reader"):
         require(who, pid, role)
-        with store.tx() as db:
+        with store.read() as db:
             if not db.execute("SELECT 1 FROM projects WHERE id=?", (pid,)).fetchone():
                 fail(404, "not_found")
 
@@ -32,7 +32,7 @@ def install(app, store, auth, require):
     @app.get("/api/projects/{pid}/evidence-workspace")
     def workspace(pid: str, who=Depends(auth)):
         guard(who, pid)
-        with store.tx() as db:
+        with store.read() as db:
             result = {k: objects(db, pid, k) for k in ["measurement", "cohort", "scope", "evidence", "plan"]}
             result["governance"] = engine.governance(db, pid)
             result["decisions"] = [engine.assess(db, pid, s["id"]) for s in result["scope"]]
@@ -71,7 +71,7 @@ def install(app, store, auth, require):
     @app.get("/api/projects/{pid}/scopes/{sid}/decision")
     def decision(pid: str, sid: str, who=Depends(auth)):
         guard(who, pid)
-        with store.tx() as db:
+        with store.read() as db:
             return engine.assess(db, pid, sid)
 
     @app.post("/api/projects/{pid}/validation-plans", status_code=201)

@@ -51,3 +51,9 @@ Horizontal controller replicas, Postgres migration, shared job queues and Kubern
 ## Evidence governance
 
 The [evidence subsystem](evidence.md) adds a protocol/core/HTTP adapter boundary above existing runs and local serving. Definitions and scopes bind signed jobs; completed evaluations generate evidence transactionally. Project policy and current dependency decisions gate every deployment resolution.
+
+## Read concurrency and numeric execution
+
+Authenticated read-only endpoints use `Store.read`: a WAL snapshot with `query_only=ON`, without reserving the SQLite writer. Mutation routes, job claims, completions and run reads that reap expired leases retain `BEGIN IMMEDIATE`. This preserves atomic state changes; SQLite remains a single-writer database and there is no HA claim.
+
+Local dataset configuration selects the scalar or optional NumPy trainer after shared validation. The vector module accepts validated numeric rows, not arbitrary remote code. Core scheduling/evidence semantics are independent of the example domain. See [measured results](research/general-infrastructure.md), including mixed-load regressions.

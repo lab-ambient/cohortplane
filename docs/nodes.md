@@ -52,3 +52,11 @@ Call `POST http://127.0.0.1:8790/predict/{deployment_id}` with that inference be
 ## Measurement bindings
 
 Dataset entries may declare `measurement_id` and `cohort_id`. Scoped evaluation requires exact agreement with those local bindings and the advertised dataset identity. Update node configuration and restart/reannounce after registering replacement definitions. See [the evidence lifecycle](evidence.md).
+
+## Domain-neutral records and optional acceleration
+
+The header may be `record_id,split,<features>,label` or the legacy `subject_id,split,<features>,label`. IDs identify independent entities such as devices, documents or specimens. Repeated observations of the same entity must share an ID; IDs must not cross training and test splits. Wire fields `subjects` and `min_subjects` retain their names for compatibility and count distinct entities, not necessarily people. Neither format verifies the operator's real-world identity mapping.
+
+Install `uv sync --extra accelerated` and set `"compute_backend": "numpy"` within a node's dataset configuration to opt into vectorized training. The default is `scalar`; an explicitly selected but missing NumPy installation fails the task rather than silently changing backend. Evaluation and serving retain scalar calculations. No GPU or paid API is used. Keep the backend stable while retrying a journaled job; floating-point reduction order can change exact digests despite numerical equivalence. The existing container image defaults to scalar and must install `.[accelerated]` if NumPy is selected.
+
+Measurement wire fields `device` and `firmware` mean data source and source/transform version for non-device datasets; the UI uses those generic labels. No medical ontology or HealthKit dependency is required.

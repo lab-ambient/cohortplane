@@ -23,7 +23,7 @@ let token = sessionStorage.getItem("cohortplane-token") || "",
 const descriptions = {
   evidence: "Connect measurement meaning, cohort definitions and evaluation evidence to runtime eligibility.",
   validation: "Turn unresolved evidence into reviewable, budgeted evaluation jobs.",
-  overview: "A shared workspace for distributed health AI research.",
+  overview: "A shared workspace for distributed AI research.",
   runs: "Trace every execution, from pinned input to permitted output.",
   nodes: "Data stays with the people who operate each node.",
   models: "Immutable versions. Explicit features. Traceable lineage.",
@@ -35,7 +35,7 @@ const descriptions = {
 const titles = {
   evidence: "Evidence & applicability",
   validation: "Validation plans",
-  overview: "Train models where health data lives.",
+  overview: "Train models where your data lives.",
   runs: "Runs",
   nodes: "Data nodes",
   models: "Model registry",
@@ -323,7 +323,7 @@ function showForm(kind) {
     title = "";
   if (kind === "run") {
     title = "Launch an experiment";
-    fields = `<label>Run name<input name="name" required maxlength="100" placeholder="Cross-node evaluation"></label><label>Operation<select name="operation"><option value="evaluate">Evaluate test cohorts</option><option value="train">Federated training</option></select></label><label>Model<select name="model_id" required>${options("models")}</select></label><label>Dataset ID<input name="dataset_id" required pattern="[a-z][a-z0-9-]{1,47}" value="health-cohort"></label>${checks()}<label>Training rounds<input name="rounds" type="number" min="1" max="10" value="1" required></label><label>Minimum subjects per node<input name="min_subjects" type="number" min="5" max="10000" value="10" required></label><p class="wide muted">Evaluation always uses the test split. Training uses the train split and requires at least two nodes with weight export enabled.</p>`;
+    fields = `<label>Run name<input name="name" required maxlength="100" placeholder="Cross-node evaluation"></label><label>Operation<select name="operation"><option value="evaluate">Evaluate test cohorts</option><option value="train">Federated training</option></select></label><label>Model<select name="model_id" required>${options("models")}</select></label><label>Dataset ID<input name="dataset_id" required pattern="[a-z][a-z0-9-]{1,47}" value="${esc(data.nodes.flatMap(n=>n.datasets||[])[0]?.id || 'records')}"></label>${checks()}<label>Training rounds<input name="rounds" type="number" min="1" max="10" value="1" required></label><label>Minimum entities per node<input name="min_subjects" type="number" min="5" max="10000" value="10" required></label><p class="wide muted">Evaluation always uses the test split. Training uses the train split and requires at least two nodes with weight export enabled.</p>`;
   }
   if (kind === "node") {
     title = "Enroll a data node";
@@ -377,7 +377,7 @@ async function inspect(id, focus = true) {
           state(j.status),
           String(j.attempts),
           j.result
-            ? `${j.result.n} records / ${j.result.subjects} subjects${run.operation === "evaluate" ? "<br>Accuracy " + (((j.result.tp + j.result.tn) / j.result.n) * 100).toFixed(1) + "%" : ""}`
+            ? `${j.result.n} records / ${j.result.subjects} entities${run.operation === "evaluate" ? "<br>Accuracy " + (((j.result.tp + j.result.tn) / j.result.n) * 100).toFixed(1) + "%" : ""}`
             : esc(j.error || "Awaiting execution"),
         ]),
       ),

@@ -78,7 +78,7 @@ def create_app(path):
     def auth(authorization: str = Header(default="")):
         if not authorization.startswith("Bearer "):
             fail(401, "credential_required")
-        with store.tx() as db:
+        with store.read() as db:
             row = db.execute(
                 "SELECT * FROM tokens WHERE hash=? AND revoked=0", (token_hash(authorization[7:]),)
             ).fetchone()
@@ -114,7 +114,7 @@ def create_app(path):
     def projects(who=Depends(auth)):
         if who["role"] == "node":
             fail(403, "permission_denied")
-        with store.tx() as db:
+        with store.read() as db:
             rows = db.execute("SELECT * FROM projects ORDER BY created").fetchall()
             return [dict(r) for r in rows if who["role"] == "owner" or r["id"] == who["project"]]
 
@@ -133,7 +133,7 @@ def create_app(path):
     @app.get("/api/projects/{pid}/tokens")
     def tokens(pid: str, who=Depends(auth)):
         require(who, pid, "admin")
-        with store.tx() as db:
+        with store.read() as db:
             return [
                 dict(r)
                 for r in db.execute("SELECT id,name,role,node,revoked FROM tokens WHERE project=?", (pid,))
@@ -161,7 +161,7 @@ def create_app(path):
     @app.get("/api/projects/{pid}/apps")
     def apps(pid: str, who=Depends(auth)):
         require(who, pid)
-        with store.tx() as db:
+        with store.read() as db:
             return [{**x, **APPS[x["app"]]} for x in objects(db, pid, "app")]
 
     @app.put("/api/projects/{pid}/apps/{aid}/{state}")
@@ -181,7 +181,7 @@ def create_app(path):
     @app.get("/api/projects/{pid}/nodes")
     def nodes(pid: str, who=Depends(auth)):
         require(who, pid)
-        with store.tx() as db:
+        with store.read() as db:
             return [
                 {**n, "online": n["enabled"] and time.time() - n.get("seen", 0) < 120}
                 for n in objects(db, pid, "node")
@@ -266,7 +266,7 @@ def create_app(path):
     @app.get("/api/projects/{pid}/models")
     def models(pid: str, who=Depends(auth)):
         require(who, pid)
-        with store.tx() as db:
+        with store.read() as db:
             return objects(db, pid, "model")
 
     @app.post("/api/projects/{pid}/models", status_code=201)
@@ -334,7 +334,7 @@ def create_app(path):
     @app.get("/api/projects/{pid}/deployments")
     def deployments(pid: str, who=Depends(auth)):
         require(who, pid)
-        with store.tx() as db:
+        with store.read() as db:
             return objects(db, pid, "deployment")
 
     @app.post("/api/projects/{pid}/deployments", status_code=201)
@@ -380,7 +380,7 @@ def create_app(path):
     @app.get("/api/node/deployments/{did}")
     def resolve(did: str, who=Depends(auth)):
         pid, nid = node_identity(who)
-        with store.tx() as db:
+        with store.read() as db:
             d = object_row(db, pid, "deployment", did)
             n = object_row(db, pid, "node", nid)
             if (
@@ -413,7 +413,7 @@ def create_app(path):
     @app.get("/api/projects/{pid}/audit")
     def audit(pid: str, after: int = 0, who=Depends(auth)):
         require(who, pid)
-        with store.tx() as db:
+        with store.read() as db:
             return [
                 dict(r) | {"detail": json.loads(r["detail"])}
                 for r in db.execute(

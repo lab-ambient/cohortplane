@@ -1,0 +1,853 @@
+{
+  "algorithm": {
+    "source_sha256": "d606af411f3e5be8a317a5a8b652b425aaf0ff38ca683d5327ffff94c3695f4a",
+    "train_records": 406,
+    "held_out_records": 163,
+    "cases": [
+      {
+        "nodes": 2,
+        "partition": "iid",
+        "seed": 0,
+        "site_train_counts": [
+          203,
+          203
+        ],
+        "site_positive_rates": [
+          0.35960591133004927,
+          0.3645320197044335
+        ],
+        "cohortplane": {
+          "accuracy": 0.8404907975460123,
+          "log_loss": 0.3779901526162313,
+          "brier": 0.11587517814074476
+        },
+        "flower_aggregate_same_kernel": {
+          "accuracy": 0.8404907975460123,
+          "log_loss": 0.3779901526162313,
+          "brier": 0.11587517814074476
+        },
+        "centralized_same_total_epochs": {
+          "accuracy": 0.8404907975460123,
+          "log_loss": 0.3780124518724988,
+          "brier": 0.11587251292896626
+        },
+        "max_parameter_difference": 0.0,
+        "cohortplane_inprocess_durable_run_ms": 101.39520799566526,
+        "flower_direct_kernel_aggregate_ms_not_runtime_comparable": 16.497624994372018,
+        "jobs": 12
+      },
+      {
+        "nodes": 2,
+        "partition": "iid",
+        "seed": 1,
+        "site_train_counts": [
+          203,
+          203
+        ],
+        "site_positive_rates": [
+          0.3448275862068966,
+          0.3793103448275862
+        ],
+        "cohortplane": {
+          "accuracy": 0.8404907975460123,
+          "log_loss": 0.3780182217236557,
+          "brier": 0.11588635707733236
+        },
+        "flower_aggregate_same_kernel": {
+          "accuracy": 0.8404907975460123,
+          "log_loss": 0.3780182217236557,
+          "brier": 0.11588635707733236
+        },
+        "centralized_same_total_epochs": {
+          "accuracy": 0.8404907975460123,
+          "log_loss": 0.3780124518724988,
+          "brier": 0.11587251292896626
+        },
+        "max_parameter_difference": 0.0,
+        "cohortplane_inprocess_durable_run_ms": 93.87674999015871,
+        "flower_direct_kernel_aggregate_ms_not_runtime_comparable": 16.482167004141957,
+        "jobs": 12
+      },
+      {
+        "nodes": 2,
+        "partition": "iid",
+        "seed": 2,
+        "site_train_counts": [
+          203,
+          203
+        ],
+        "site_positive_rates": [
+          0.3694581280788177,
+          0.35467980295566504
+        ],
+        "cohortplane": {
+          "accuracy": 0.8404907975460123,
+          "log_loss": 0.37798778489776613,
+          "brier": 0.11586694980110217
+        },
+        "flower_aggregate_same_kernel": {
+          "accuracy": 0.8404907975460123,
+          "log_loss": 0.37798778489776613,
+          "brier": 0.11586694980110217
+        },
+        "centralized_same_total_epochs": {
+          "accuracy": 0.8404907975460123,
+          "log_loss": 0.3780124518724988,
+          "brier": 0.11587251292896626
+        },
+        "max_parameter_difference": 0.0,
+        "cohortplane_inprocess_durable_run_ms": 108.96629199851304,
+        "flower_direct_kernel_aggregate_ms_not_runtime_comparable": 16.61041600164026,
+        "jobs": 12
+      },
+      {
+        "nodes": 2,
+        "partition": "iid",
+        "seed": 3,
+        "site_train_counts": [
+          203,
+          203
+        ],
+        "site_positive_rates": [
+          0.35467980295566504,
+          0.3694581280788177
+        ],
+        "cohortplane": {
+          "accuracy": 0.8404907975460123,
+          "log_loss": 0.3780661388104554,
+          "brier": 0.11589638895321272
+        },
+        "flower_aggregate_same_kernel": {
+          "accuracy": 0.8404907975460123,
+          "log_loss": 0.3780661388104554,
+          "brier": 0.11589638895321272
+        },
+        "centralized_same_total_epochs": {
+          "accuracy": 0.8404907975460123,
+          "log_loss": 0.3780124518724988,
+          "brier": 0.11587251292896626
+        },
+        "max_parameter_difference": 0.0,
+        "cohortplane_inprocess_durable_run_ms": 94.94454199739266,
+        "flower_direct_kernel_aggregate_ms_not_runtime_comparable": 16.585833000135608,
+        "jobs": 12
+      },
+      {
+        "nodes": 2,
+        "partition": "iid",
+        "seed": 4,
+        "site_train_counts": [
+          203,
+          203
+        ],
+        "site_positive_rates": [
+          0.3793103448275862,
+          0.3448275862068966
+        ],
+        "cohortplane": {
+          "accuracy": 0.8404907975460123,
+          "log_loss": 0.3779398999806175,
+          "brier": 0.11582821502799014
+        },
+        "flower_aggregate_same_kernel": {
+          "accuracy": 0.8404907975460123,
+          "log_loss": 0.3779398999806175,
+          "brier": 0.11582821502799014
+        },
+        "centralized_same_total_epochs": {
+          "accuracy": 0.8404907975460123,
+          "log_loss": 0.3780124518724988,
+          "brier": 0.11587251292896626
+        },
+        "max_parameter_difference": 0.0,
+        "cohortplane_inprocess_durable_run_ms": 94.06354099337477,
+        "flower_direct_kernel_aggregate_ms_not_runtime_comparable": 16.663749993313104,
+        "jobs": 12
+      },
+      {
+        "nodes": 2,
+        "partition": "label_skew",
+        "seed": 0,
+        "site_train_counts": [
+          203,
+          203
+        ],
+        "site_positive_rates": [
+          0.0,
+          0.7241379310344828
+        ],
+        "cohortplane": {
+          "accuracy": 0.7975460122699386,
+          "log_loss": 0.4096165513642464,
+          "brier": 0.12819199989183908
+        },
+        "flower_aggregate_same_kernel": {
+          "accuracy": 0.7975460122699386,
+          "log_loss": 0.4096165513642464,
+          "brier": 0.12819199989183908
+        },
+        "centralized_same_total_epochs": {
+          "accuracy": 0.8404907975460123,
+          "log_loss": 0.3780124518724988,
+          "brier": 0.11587251292896626
+        },
+        "max_parameter_difference": 0.0,
+        "cohortplane_inprocess_durable_run_ms": 93.80079200491309,
+        "flower_direct_kernel_aggregate_ms_not_runtime_comparable": 16.865332989254966,
+        "jobs": 12
+      },
+      {
+        "nodes": 2,
+        "partition": "label_skew",
+        "seed": 1,
+        "site_train_counts": [
+          203,
+          203
+        ],
+        "site_positive_rates": [
+          0.0,
+          0.7241379310344828
+        ],
+        "cohortplane": {
+          "accuracy": 0.7975460122699386,
+          "log_loss": 0.41023465240205736,
+          "brier": 0.12843302546977872
+        },
+        "flower_aggregate_same_kernel": {
+          "accuracy": 0.7975460122699386,
+          "log_loss": 0.41023465240205736,
+          "brier": 0.12843302546977872
+        },
+        "centralized_same_total_epochs": {
+          "accuracy": 0.8404907975460123,
+          "log_loss": 0.3780124518724988,
+          "brier": 0.11587251292896626
+        },
+        "max_parameter_difference": 0.0,
+        "cohortplane_inprocess_durable_run_ms": 99.10929099714849,
+        "flower_direct_kernel_aggregate_ms_not_runtime_comparable": 16.8644579971442,
+        "jobs": 12
+      },
+      {
+        "nodes": 2,
+        "partition": "label_skew",
+        "seed": 2,
+        "site_train_counts": [
+          203,
+          203
+        ],
+        "site_positive_rates": [
+          0.0,
+          0.7241379310344828
+        ],
+        "cohortplane": {
+          "accuracy": 0.803680981595092,
+          "log_loss": 0.40844101839396657,
+          "brier": 0.12742576810680856
+        },
+        "flower_aggregate_same_kernel": {
+          "accuracy": 0.803680981595092,
+          "log_loss": 0.40844101839396657,
+          "brier": 0.12742576810680856
+        },
+        "centralized_same_total_epochs": {
+          "accuracy": 0.8404907975460123,
+          "log_loss": 0.3780124518724988,
+          "brier": 0.11587251292896626
+        },
+        "max_parameter_difference": 0.0,
+        "cohortplane_inprocess_durable_run_ms": 94.13558300002478,
+        "flower_direct_kernel_aggregate_ms_not_runtime_comparable": 16.795917006675154,
+        "jobs": 12
+      },
+      {
+        "nodes": 2,
+        "partition": "label_skew",
+        "seed": 3,
+        "site_train_counts": [
+          203,
+          203
+        ],
+        "site_positive_rates": [
+          0.0,
+          0.7241379310344828
+        ],
+        "cohortplane": {
+          "accuracy": 0.8098159509202454,
+          "log_loss": 0.41019471581960476,
+          "brier": 0.12801927658398607
+        },
+        "flower_aggregate_same_kernel": {
+          "accuracy": 0.8098159509202454,
+          "log_loss": 0.41019471581960476,
+          "brier": 0.12801927658398607
+        },
+        "centralized_same_total_epochs": {
+          "accuracy": 0.8404907975460123,
+          "log_loss": 0.3780124518724988,
+          "brier": 0.11587251292896626
+        },
+        "max_parameter_difference": 0.0,
+        "cohortplane_inprocess_durable_run_ms": 99.64425000362098,
+        "flower_direct_kernel_aggregate_ms_not_runtime_comparable": 16.86541699746158,
+        "jobs": 12
+      },
+      {
+        "nodes": 2,
+        "partition": "label_skew",
+        "seed": 4,
+        "site_train_counts": [
+          203,
+          203
+        ],
+        "site_positive_rates": [
+          0.0,
+          0.7241379310344828
+        ],
+        "cohortplane": {
+          "accuracy": 0.7975460122699386,
+          "log_loss": 0.41042875684013214,
+          "brier": 0.1282941168429233
+        },
+        "flower_aggregate_same_kernel": {
+          "accuracy": 0.7975460122699386,
+          "log_loss": 0.41042875684013214,
+          "brier": 0.1282941168429233
+        },
+        "centralized_same_total_epochs": {
+          "accuracy": 0.8404907975460123,
+          "log_loss": 0.3780124518724988,
+          "brier": 0.11587251292896626
+        },
+        "max_parameter_difference": 0.0,
+        "cohortplane_inprocess_durable_run_ms": 94.44029100995976,
+        "flower_direct_kernel_aggregate_ms_not_runtime_comparable": 17.16804200259503,
+        "jobs": 12
+      },
+      {
+        "nodes": 5,
+        "partition": "iid",
+        "seed": 0,
+        "site_train_counts": [
+          82,
+          81,
+          81,
+          81,
+          81
+        ],
+        "site_positive_rates": [
+          0.3780487804878049,
+          0.2839506172839506,
+          0.345679012345679,
+          0.43209876543209874,
+          0.37037037037037035
+        ],
+        "cohortplane": {
+          "accuracy": 0.8404907975460123,
+          "log_loss": 0.3785780713214485,
+          "brier": 0.11606290308387741
+        },
+        "flower_aggregate_same_kernel": {
+          "accuracy": 0.8404907975460123,
+          "log_loss": 0.37857807132144844,
+          "brier": 0.1160629030838774
+        },
+        "centralized_same_total_epochs": {
+          "accuracy": 0.8404907975460123,
+          "log_loss": 0.3780124518724988,
+          "brier": 0.11587251292896626
+        },
+        "max_parameter_difference": 8.881784197001252e-16,
+        "cohortplane_inprocess_durable_run_ms": 208.26995899551548,
+        "flower_direct_kernel_aggregate_ms_not_runtime_comparable": 17.797166990931146,
+        "jobs": 30
+      },
+      {
+        "nodes": 5,
+        "partition": "iid",
+        "seed": 1,
+        "site_train_counts": [
+          82,
+          81,
+          81,
+          81,
+          81
+        ],
+        "site_positive_rates": [
+          0.34146341463414637,
+          0.2716049382716049,
+          0.38271604938271603,
+          0.35802469135802467,
+          0.4567901234567901
+        ],
+        "cohortplane": {
+          "accuracy": 0.8404907975460123,
+          "log_loss": 0.37884043194118855,
+          "brier": 0.11621493846033214
+        },
+        "flower_aggregate_same_kernel": {
+          "accuracy": 0.8404907975460123,
+          "log_loss": 0.3788404319411885,
+          "brier": 0.11621493846033214
+        },
+        "centralized_same_total_epochs": {
+          "accuracy": 0.8404907975460123,
+          "log_loss": 0.3780124518724988,
+          "brier": 0.11587251292896626
+        },
+        "max_parameter_difference": 2.220446049250313e-16,
+        "cohortplane_inprocess_durable_run_ms": 203.7032910011476,
+        "flower_direct_kernel_aggregate_ms_not_runtime_comparable": 17.919999998412095,
+        "jobs": 30
+      },
+      {
+        "nodes": 5,
+        "partition": "iid",
+        "seed": 2,
+        "site_train_counts": [
+          82,
+          81,
+          81,
+          81,
+          81
+        ],
+        "site_positive_rates": [
+          0.36585365853658536,
+          0.37037037037037035,
+          0.37037037037037035,
+          0.3333333333333333,
+          0.37037037037037035
+        ],
+        "cohortplane": {
+          "accuracy": 0.8404907975460123,
+          "log_loss": 0.37798916365491664,
+          "brier": 0.11586295050397105
+        },
+        "flower_aggregate_same_kernel": {
+          "accuracy": 0.8404907975460123,
+          "log_loss": 0.37798916365491664,
+          "brier": 0.11586295050397105
+        },
+        "centralized_same_total_epochs": {
+          "accuracy": 0.8404907975460123,
+          "log_loss": 0.3780124518724988,
+          "brier": 0.11587251292896626
+        },
+        "max_parameter_difference": 0.0,
+        "cohortplane_inprocess_durable_run_ms": 233.07899999781512,
+        "flower_direct_kernel_aggregate_ms_not_runtime_comparable": 17.562458000611514,
+        "jobs": 30
+      },
+      {
+        "nodes": 5,
+        "partition": "iid",
+        "seed": 3,
+        "site_train_counts": [
+          82,
+          81,
+          81,
+          81,
+          81
+        ],
+        "site_positive_rates": [
+          0.3048780487804878,
+          0.35802469135802467,
+          0.3950617283950617,
+          0.3950617283950617,
+          0.35802469135802467
+        ],
+        "cohortplane": {
+          "accuracy": 0.8404907975460123,
+          "log_loss": 0.37825936284709855,
+          "brier": 0.11596476383595325
+        },
+        "flower_aggregate_same_kernel": {
+          "accuracy": 0.8404907975460123,
+          "log_loss": 0.37825936284709855,
+          "brier": 0.11596476383595325
+        },
+        "centralized_same_total_epochs": {
+          "accuracy": 0.8404907975460123,
+          "log_loss": 0.3780124518724988,
+          "brier": 0.11587251292896626
+        },
+        "max_parameter_difference": 2.220446049250313e-16,
+        "cohortplane_inprocess_durable_run_ms": 205.3813340025954,
+        "flower_direct_kernel_aggregate_ms_not_runtime_comparable": 18.104499991750345,
+        "jobs": 30
+      },
+      {
+        "nodes": 5,
+        "partition": "iid",
+        "seed": 4,
+        "site_train_counts": [
+          82,
+          81,
+          81,
+          81,
+          81
+        ],
+        "site_positive_rates": [
+          0.4146341463414634,
+          0.3950617283950617,
+          0.345679012345679,
+          0.30864197530864196,
+          0.345679012345679
+        ],
+        "cohortplane": {
+          "accuracy": 0.8404907975460123,
+          "log_loss": 0.378147083702542,
+          "brier": 0.11595377162101103
+        },
+        "flower_aggregate_same_kernel": {
+          "accuracy": 0.8404907975460123,
+          "log_loss": 0.378147083702542,
+          "brier": 0.11595377162101103
+        },
+        "centralized_same_total_epochs": {
+          "accuracy": 0.8404907975460123,
+          "log_loss": 0.3780124518724988,
+          "brier": 0.11587251292896626
+        },
+        "max_parameter_difference": 2.220446049250313e-16,
+        "cohortplane_inprocess_durable_run_ms": 230.9659169986844,
+        "flower_direct_kernel_aggregate_ms_not_runtime_comparable": 18.15383299253881,
+        "jobs": 30
+      },
+      {
+        "nodes": 5,
+        "partition": "label_skew",
+        "seed": 0,
+        "site_train_counts": [
+          81,
+          81,
+          81,
+          81,
+          82
+        ],
+        "site_positive_rates": [
+          0.0,
+          0.0,
+          0.0,
+          0.8024691358024691,
+          1.0
+        ],
+        "cohortplane": {
+          "accuracy": 0.7852760736196319,
+          "log_loss": 0.4293585979168278,
+          "brier": 0.1352040664014429
+        },
+        "flower_aggregate_same_kernel": {
+          "accuracy": 0.7852760736196319,
+          "log_loss": 0.4293585979168278,
+          "brier": 0.1352040664014429
+        },
+        "centralized_same_total_epochs": {
+          "accuracy": 0.8404907975460123,
+          "log_loss": 0.3780124518724988,
+          "brier": 0.11587251292896626
+        },
+        "max_parameter_difference": 3.3306690738754696e-16,
+        "cohortplane_inprocess_durable_run_ms": 221.39154199976474,
+        "flower_direct_kernel_aggregate_ms_not_runtime_comparable": 18.398334010271356,
+        "jobs": 30
+      },
+      {
+        "nodes": 5,
+        "partition": "label_skew",
+        "seed": 1,
+        "site_train_counts": [
+          81,
+          81,
+          81,
+          81,
+          82
+        ],
+        "site_positive_rates": [
+          0.0,
+          0.0,
+          0.0,
+          0.8024691358024691,
+          1.0
+        ],
+        "cohortplane": {
+          "accuracy": 0.7852760736196319,
+          "log_loss": 0.42871368377925667,
+          "brier": 0.13493953236271328
+        },
+        "flower_aggregate_same_kernel": {
+          "accuracy": 0.7852760736196319,
+          "log_loss": 0.42871368377925667,
+          "brier": 0.13493953236271328
+        },
+        "centralized_same_total_epochs": {
+          "accuracy": 0.8404907975460123,
+          "log_loss": 0.3780124518724988,
+          "brier": 0.11587251292896626
+        },
+        "max_parameter_difference": 0.0,
+        "cohortplane_inprocess_durable_run_ms": 228.27083298761863,
+        "flower_direct_kernel_aggregate_ms_not_runtime_comparable": 17.944499995792285,
+        "jobs": 30
+      },
+      {
+        "nodes": 5,
+        "partition": "label_skew",
+        "seed": 2,
+        "site_train_counts": [
+          81,
+          81,
+          81,
+          81,
+          82
+        ],
+        "site_positive_rates": [
+          0.0,
+          0.0,
+          0.0,
+          0.8024691358024691,
+          1.0
+        ],
+        "cohortplane": {
+          "accuracy": 0.7914110429447853,
+          "log_loss": 0.4289076409453635,
+          "brier": 0.13494559021084998
+        },
+        "flower_aggregate_same_kernel": {
+          "accuracy": 0.7914110429447853,
+          "log_loss": 0.4289076409453635,
+          "brier": 0.13494559021084998
+        },
+        "centralized_same_total_epochs": {
+          "accuracy": 0.8404907975460123,
+          "log_loss": 0.3780124518724988,
+          "brier": 0.11587251292896626
+        },
+        "max_parameter_difference": 1.1102230246251565e-16,
+        "cohortplane_inprocess_durable_run_ms": 207.5564580009086,
+        "flower_direct_kernel_aggregate_ms_not_runtime_comparable": 17.91308299289085,
+        "jobs": 30
+      },
+      {
+        "nodes": 5,
+        "partition": "label_skew",
+        "seed": 3,
+        "site_train_counts": [
+          81,
+          81,
+          81,
+          81,
+          82
+        ],
+        "site_positive_rates": [
+          0.0,
+          0.0,
+          0.0,
+          0.8024691358024691,
+          1.0
+        ],
+        "cohortplane": {
+          "accuracy": 0.7914110429447853,
+          "log_loss": 0.42987793448124484,
+          "brier": 0.13527906741480422
+        },
+        "flower_aggregate_same_kernel": {
+          "accuracy": 0.7914110429447853,
+          "log_loss": 0.4298779344812448,
+          "brier": 0.1352790674148042
+        },
+        "centralized_same_total_epochs": {
+          "accuracy": 0.8404907975460123,
+          "log_loss": 0.3780124518724988,
+          "brier": 0.11587251292896626
+        },
+        "max_parameter_difference": 8.881784197001252e-16,
+        "cohortplane_inprocess_durable_run_ms": 210.50104200548958,
+        "flower_direct_kernel_aggregate_ms_not_runtime_comparable": 18.034708002232946,
+        "jobs": 30
+      },
+      {
+        "nodes": 5,
+        "partition": "label_skew",
+        "seed": 4,
+        "site_train_counts": [
+          81,
+          81,
+          81,
+          81,
+          82
+        ],
+        "site_positive_rates": [
+          0.0,
+          0.0,
+          0.0,
+          0.8024691358024691,
+          1.0
+        ],
+        "cohortplane": {
+          "accuracy": 0.7914110429447853,
+          "log_loss": 0.4298909272620115,
+          "brier": 0.13534071065990405
+        },
+        "flower_aggregate_same_kernel": {
+          "accuracy": 0.7914110429447853,
+          "log_loss": 0.4298909272620115,
+          "brier": 0.13534071065990405
+        },
+        "centralized_same_total_epochs": {
+          "accuracy": 0.8404907975460123,
+          "log_loss": 0.3780124518724988,
+          "brier": 0.11587251292896626
+        },
+        "max_parameter_difference": 0.0,
+        "cohortplane_inprocess_durable_run_ms": 209.59191699512303,
+        "flower_direct_kernel_aggregate_ms_not_runtime_comparable": 17.841124994447455,
+        "jobs": 30
+      }
+    ]
+  },
+  "recovery": [
+    {
+      "trial": 0,
+      "results": {
+        "uninterrupted": {
+          "wall_ms": 90.8028339908924,
+          "restart_to_health_ms": null,
+          "completed_jobs": 12,
+          "preserved_completed_jobs": 2,
+          "weights": [
+            3.5955080424730332,
+            1.8534354932015527
+          ],
+          "intercept": 0.09254746795357341
+        },
+        "controller_sigkill_after_round_1": {
+          "wall_ms": 233.9570000040112,
+          "restart_to_health_ms": 147.47875000466593,
+          "completed_jobs": 12,
+          "preserved_completed_jobs": 2,
+          "weights": [
+            3.5955080424730332,
+            1.8534354932015527
+          ],
+          "intercept": 0.09254746795357341
+        }
+      },
+      "recovered_model_exactly_matches": true
+    },
+    {
+      "trial": 1,
+      "results": {
+        "uninterrupted": {
+          "wall_ms": 90.59274999890476,
+          "restart_to_health_ms": null,
+          "completed_jobs": 12,
+          "preserved_completed_jobs": 2,
+          "weights": [
+            3.5955080424730332,
+            1.8534354932015527
+          ],
+          "intercept": 0.09254746795357341
+        },
+        "controller_sigkill_after_round_1": {
+          "wall_ms": 234.0413339989027,
+          "restart_to_health_ms": 146.48291599587537,
+          "completed_jobs": 12,
+          "preserved_completed_jobs": 2,
+          "weights": [
+            3.5955080424730332,
+            1.8534354932015527
+          ],
+          "intercept": 0.09254746795357341
+        }
+      },
+      "recovered_model_exactly_matches": true
+    },
+    {
+      "trial": 2,
+      "results": {
+        "uninterrupted": {
+          "wall_ms": 82.43483299156651,
+          "restart_to_health_ms": null,
+          "completed_jobs": 12,
+          "preserved_completed_jobs": 2,
+          "weights": [
+            3.5955080424730332,
+            1.8534354932015527
+          ],
+          "intercept": 0.09254746795357341
+        },
+        "controller_sigkill_after_round_1": {
+          "wall_ms": 235.82362500019372,
+          "restart_to_health_ms": 149.531000002753,
+          "completed_jobs": 12,
+          "preserved_completed_jobs": 2,
+          "weights": [
+            3.5955080424730332,
+            1.8534354932015527
+          ],
+          "intercept": 0.09254746795357341
+        }
+      },
+      "recovered_model_exactly_matches": true
+    },
+    {
+      "trial": 3,
+      "results": {
+        "uninterrupted": {
+          "wall_ms": 81.59341699501965,
+          "restart_to_health_ms": null,
+          "completed_jobs": 12,
+          "preserved_completed_jobs": 2,
+          "weights": [
+            3.5955080424730332,
+            1.8534354932015527
+          ],
+          "intercept": 0.09254746795357341
+        },
+        "controller_sigkill_after_round_1": {
+          "wall_ms": 232.4580410058843,
+          "restart_to_health_ms": 148.0686249997234,
+          "completed_jobs": 12,
+          "preserved_completed_jobs": 2,
+          "weights": [
+            3.5955080424730332,
+            1.8534354932015527
+          ],
+          "intercept": 0.09254746795357341
+        }
+      },
+      "recovered_model_exactly_matches": true
+    },
+    {
+      "trial": 4,
+      "results": {
+        "uninterrupted": {
+          "wall_ms": 107.0876669982681,
+          "restart_to_health_ms": null,
+          "completed_jobs": 12,
+          "preserved_completed_jobs": 2,
+          "weights": [
+            3.5955080424730332,
+            1.8534354932015527
+          ],
+          "intercept": 0.09254746795357341
+        },
+        "controller_sigkill_after_round_1": {
+          "wall_ms": 252.09049999830313,
+          "restart_to_health_ms": 160.14487500069663,
+          "completed_jobs": 12,
+          "preserved_completed_jobs": 2,
+          "weights": [
+            3.5955080424730332,
+            1.8534354932015527
+          ],
+          "intercept": 0.09254746795357341
+        }
+      },
+      "recovered_model_exactly_matches": true
+    }
+  ],
+  "wall_seconds": 8.21349416700832,
+  "scope": "Matched Flower aggregation, not runtime ranking. Five between-round controller SIGKILL trials on loopback."
+}

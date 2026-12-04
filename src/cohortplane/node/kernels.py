@@ -23,12 +23,15 @@ def load_dataset(path, features, expected=None):
         raise NodeRefusal("dataset_changed")
     try:
         reader = csv.DictReader(io.StringIO(raw.decode("utf-8")))
-        if reader.fieldnames != ["subject_id", "split", *features, "label"]:
+        if reader.fieldnames not in (
+            ["record_id", "split", *features, "label"],
+            ["subject_id", "split", *features, "label"],
+        ):
             raise ValueError("schema")
         data = {"train": [], "test": []}
         subjects = {}
         for row in reader:
-            sid, split = row["subject_id"], row["split"]
+            sid, split = row[reader.fieldnames[0]], row["split"]
             if not sid or len(sid) > 128 or split not in data:
                 raise ValueError("subject or split")
             if sid in subjects and subjects[sid] != split:
@@ -86,6 +89,13 @@ def execute(task, dataset, policy):
         return result
     if kind != "train" or task["epochs"] * n * len(model["weights"]) > 2_000_000:
         raise NodeRefusal("policy_denied")
+    backend = dataset.get("compute_backend", "scalar")
+    if backend not in {"scalar", "numpy"}:
+        raise NodeRefusal("policy_denied")
+    if backend == "numpy":
+        from cohortplane.node.vector import train
+
+        return {**base, **train(model, rows, task["epochs"], task["learning_rate"])}
     for _ in range(task["epochs"]):
         grad = [0.0] * len(model["weights"])
         bias = 0.0

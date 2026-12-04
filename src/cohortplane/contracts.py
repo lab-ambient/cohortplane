@@ -35,7 +35,7 @@ class ModelSpec(Contract):
     def shape(self):
         if len(self.features) != len(self.weights) or len(set(self.features)) != len(self.features):
             raise ValueError("Unique feature names and one weight per feature are required")
-        if set(self.features) & {"subject_id", "split", "label"}:
+        if set(self.features) & {"subject_id", "record_id", "split", "label"}:
             raise ValueError("Reserved dataset columns cannot be model features")
         return self
 

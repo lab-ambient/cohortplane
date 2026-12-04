@@ -11,8 +11,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: uv sync --frozen --extra dev --extra agent
-      - run: uv run --extra dev --extra agent pytest -q
+      - run: uv sync --frozen --extra dev --extra agent --extra accelerated
+      - run: uv run --extra dev --extra agent --extra accelerated pytest -q
       - run: uv run ruff check .
       - run: uv run python scripts/check_contracts.py
       - run: uv run ruff format --check src scripts tests examples
@@ -22,8 +22,15 @@ jobs:
       - run: npm run --prefix sdk/typescript typecheck
       - run: npm install --no-save playwright
       - run: npx playwright install --with-deps chromium
+      - run: uv run python scripts/publish_results.py
+      - run: git diff --exit-code -- website/assets/experiments.json
+      - run: |
+          python3 -m http.server 8796 --bind 127.0.0.1 --directory website > /tmp/cohortplane-site.log 2>&1 &
+          curl --retry 5 --retry-connrefused --retry-delay 1 --silent --fail http://127.0.0.1:8796/ > /dev/null
+          node tests/site-browser.mjs
       - run: uv run python scripts/demo.py
       - run: node tests/browser.mjs
+      - run: uv run python benchmarks/general.py --output .state/general-ci.json
       - run: uv run python scripts/evidence_demo.py --directory .state/evidence-ci --port 8800 --inference-port 8801
       - run: node tests/evidence-browser.mjs
         env:

@@ -1,10 +1,10 @@
 # Cohortplane
 
-**Health AI infrastructure by Lab Ambient.**
+**Distributed AI infrastructure by Lab Ambient.**
 
 [Product website](https://lab-ambient.github.io/cohortplane/) · [Platform](https://lab-ambient.github.io/cohortplane/platform.html) · [Competitive landscape](docs/research/competitive-landscape.md)
 
-Self-hosted infrastructure for distributed health AI evaluation, federated training and node-local inference. One control plane coordinates independent data nodes through signed tasks and explicit output policies.
+Self-hosted infrastructure for distributed AI evaluation, federated training and node-local inference. One control plane coordinates independent data nodes through signed tasks and explicit output policies.
 
 Cohortplane is separate from Somafold. Its core objects are models, nodes, experiments and deployments—not personal health dashboards. The architecture draws on EveryApp's gateway, declarative capability and developer-tooling principles, adapted to numerical workloads and independent data owners.
 
@@ -52,6 +52,19 @@ uv run python scripts/evidence_demo.py --directory .state/evidence-demo --port 8
 ```
 
 The public-data demonstration verifies **allow → invalidate → block → revalidate → allow**, including per-site checks and a deliberately failing scope. [Protocol, API, trust boundaries and reproduction](docs/evidence.md).
+
+## Cross-domain experiments and acceleration
+
+Health, document authentication and product quality use the same scheduling, evidence and serving protocol. Generic datasets use `record_id`; legacy `subject_id` remains supported. Current execution supports bounded logistic binary classification, not arbitrary uploaded models.
+
+```sh
+uv sync --extra dev --extra agent --extra accelerated
+uv run python benchmarks/general.py
+```
+
+Set `compute_backend: "numpy"` on a local dataset to enable the optional accelerated trainer. Scalar remains the dependency-light default. Both paths enforce the same schema, hashes, local permissions and work limits. Pin a backend per node journal; switching numerical implementations during retries can change the exact result digest.
+
+[Cross-domain results and performance](docs/research/general-infrastructure.md) · [Interactive experiments](https://lab-ambient.github.io/cohortplane/experiments.html)
 
 ## Architecture and measured evidence
 

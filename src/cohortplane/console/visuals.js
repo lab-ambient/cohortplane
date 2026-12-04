@@ -74,7 +74,7 @@ export function resultCharts(run,data,feature='0',round) {
  const selected=Number(round)||Math.max(1,...completedRounds);
  const jobs=run.jobs.filter(j=>j.round===selected);
  const complete=jobs.filter(j=>j.status==='succeeded' && j.result);
- const contributions=panel(`Node contributions · round ${selected}`,`${run.operation==='train'?'Training':'Test'} records from completed jobs in this round; repeated rounds are not summed.`,complete.length ? bars(complete.map(j=>({label:name(data.nodes,j.node),value:j.result.n,note:`${j.result.subjects} distinct local subjects`}))) : placeholder('Waiting for node results.'));
+ const contributions=panel(`Node contributions · round ${selected}`,`${run.operation==='train'?'Training':'Test'} records from completed jobs in this round; repeated rounds are not summed.`,complete.length ? bars(complete.map(j=>({label:name(data.nodes,j.node),value:j.result.n,note:`${j.result.subjects} distinct local entities`}))) : placeholder('Waiting for node results.'));
  if(run.operation==='train')return trainingChart(run,data.models,feature,selected)+contributions;
  const s=run.summary;
  if(!s)return contributions;

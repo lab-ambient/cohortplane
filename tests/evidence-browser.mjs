@@ -30,7 +30,7 @@ try{
  await plan.getByRole('button',{name:'Launch selected evaluations'}).click();await plan.getByRole('button',{name:'Inspect evaluation'}).waitFor();
  await plan.getByRole('button',{name:'Inspect evaluation'}).click();await page.getByRole('heading',{name:'Execution timeline'}).waitFor();
  await page.locator('nav a[href="#evidence"]').click();await page.getByRole('button',{name:'Register measurement',exact:true}).click();
- await page.getByLabel('Name',{exact:true}).fill('Browser measurement');await page.getByLabel('Device / source',{exact:true}).fill('Synthetic browser source');await page.getByLabel('Firmware / transform version',{exact:true}).fill('v1');
+ await page.getByLabel('Name',{exact:true}).fill('Browser measurement');await page.getByLabel('Data source',{exact:true}).fill('Synthetic browser source');await page.getByLabel('Source / transform version',{exact:true}).fill('v1');
  await page.getByRole('button',{name:'Save',exact:true}).click();await page.locator('.definition-list summary').filter({hasText:'Browser measurement'}).last().waitFor();
  await page.locator('nav a[href="#deployments"]').click();await page.getByRole('button',{name:'Create deployment'}).click();assert.equal(await page.getByLabel('Evidence scope').getAttribute('required'),'');
  assert.deepEqual(errors,[]);console.log('Evidence browser PASS: applicability states, checks, scope form, plan creation and real launch, run navigation, measurement registration, required deployment scope, 320/390/1440 layouts.');

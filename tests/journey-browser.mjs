@@ -22,7 +22,7 @@ try {
  }
  await page.goto(url);await page.evaluate(()=>document.fonts.ready);await capture('login');
  await page.locator('#credential').fill(credential);await page.getByRole('button',{name:'Open console'}).click();
- await page.getByRole('heading',{name:'Train models where health data lives.'}).waitFor();assert.equal(await page.locator('nav .icon').count(),10);
+ await page.getByRole('heading',{name:'Train models where your data lives.'}).waitFor();assert.equal(await page.locator('nav .icon').count(),10);
  for(const stage of ['nodes','evaluate','deploy','train']){
   await page.locator(`[data-action="workflow-stage"][data-id="${stage}"]`).click();
   assert.equal(await page.locator(`[data-action="workflow-stage"][data-id="${stage}"]`).getAttribute('aria-pressed'),'true');

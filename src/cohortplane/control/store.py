@@ -65,6 +65,19 @@ class Store:
         finally:
             db.close()
 
+    @contextmanager
+    def read(self):
+        """A WAL snapshot that cannot write or reserve the single writer."""
+        db = sqlite3.connect(self.path, timeout=15)
+        db.row_factory = sqlite3.Row
+        db.execute("PRAGMA query_only=ON")
+        db.execute("BEGIN")
+        try:
+            yield db
+        finally:
+            db.rollback()
+            db.close()
+
     @staticmethod
     def issue(db, project, role, name, node=None):
         token = "cp_" + secrets.token_urlsafe(32)
