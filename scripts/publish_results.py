@@ -105,6 +105,32 @@ def main():
     regression = json.loads((RESULTS / "general-regression.json").read_text())
     output["recovery_trials"] = len(regression["recovery"])
     output["algorithm_cases"] = len(regression["algorithm"]["cases"])
+    methods = json.loads((RESULTS / "method-comparison.json").read_text())
+    output["method_comparison"] = {
+        "flower_version": methods["flower_version"],
+        "cases": len(methods["cases"]),
+        "datasets": {},
+    }
+    for dataset in output["domains"]:
+        cases = [row for row in methods["cases"] if row["dataset"] == dataset]
+        output["method_comparison"]["datasets"][dataset] = []
+        for method in cases[0]["methods"]:
+            output["method_comparison"]["datasets"][dataset].append(
+                {
+                    "method": method,
+                    "accuracy": statistics.mean(row["methods"][method]["accuracy"] for row in cases),
+                    "min_accuracy": min(row["methods"][method]["accuracy"] for row in cases),
+                    "max_accuracy": max(row["methods"][method]["accuracy"] for row in cases),
+                    "log_loss": statistics.mean(row["methods"][method]["log_loss"] for row in cases),
+                    "brier": statistics.mean(row["methods"][method]["brier"] for row in cases),
+                }
+            )
+    policy = json.loads((RESULTS / "policy-comparison.json").read_text())
+    output["policy_comparison"] = {
+        "cases": len(policy["cases"]),
+        "mlflow_version": policy["mlflow_version"],
+        "events": [row for row in policy["cases"] if row["trial"] == 0],
+    }
     path = ROOT / "website/assets/experiments.json"
     path.write_text(json.dumps(output, indent=2) + "\n")
     print(path)

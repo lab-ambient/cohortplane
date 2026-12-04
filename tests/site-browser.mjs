@@ -21,6 +21,10 @@ try{
   }
  }
  await page.goto(base+'experiments.html');
+ await page.locator('.timing-comparison').first().waitFor({state:'attached'});
+ assert((await page.locator('#domain-results').innerText()).includes('Flower 1.45.0'));
+ assert((await page.locator('#policy-results').innerText()).includes('MLflow'));
+ await page.locator('.engineering-appendix summary').click();
  await page.locator('.timing-comparison').first().waitFor();
  assert.equal(await page.locator('.timing-comparison').count(),3);
  for(const value of ['banknote','wine','wdbc']){

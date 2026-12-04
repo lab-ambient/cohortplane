@@ -66,6 +66,10 @@ Set `compute_backend: "numpy"` on a local dataset to enable the optional acceler
 
 [Cross-domain results and performance](docs/research/general-infrastructure.md) · [Interactive experiments](https://lab-ambient.github.io/cohortplane/experiments.html)
 
+## Fair comparison and attribution
+
+The public records belong to UCI dataset creators. Lab Ambient authored the experiments and measured the results. A [36-case paired comparison](docs/research/fair-comparison.md) runs our FedAvg against official Flower FedAvg/FedAdam and centralized training; matched FedAvg results agree. In 39 synthetic policy cases, Cohortplane, an explicit reference and MLflow with a custom metadata adapter return equivalent decisions. These comparisons do not establish a competing-runtime speed or overall product advantage.
+
 ## Architecture and measured evidence
 
 [Architecture, language decisions and experiments](docs/research/architecture-and-performance.md) records 20 matched Flower aggregation cases, Python/NumPy/Go kernel timings and five real controller-restart trials. Raw results and reproduction scripts are included. These are bounded experiments, not a claim of overall superiority.

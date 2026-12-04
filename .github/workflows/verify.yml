@@ -50,3 +50,20 @@ jobs:
       - run: uv run python scripts/verify_compose.py
       - run: docker compose down
         if: always()
+
+  matched-comparisons:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv venv .state/comparison-env --python 3.12
+      - run: uv pip install --python .state/comparison-env/bin/python -r benchmarks/comparison-requirements.lock
+      - run: uv pip install --python .state/comparison-env/bin/python --no-deps -e .
+      - run: .state/comparison-env/bin/python benchmarks/method_comparison.py
+      - run: .state/comparison-env/bin/python benchmarks/policy_comparison.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paired-comparison-results
+          path: |
+            docs/research/results/method-comparison.json
+            docs/research/results/policy-comparison.json

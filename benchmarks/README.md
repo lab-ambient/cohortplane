@@ -28,3 +28,7 @@ Outputs retain every timing sample, partition seed, site count, metric and param
 ## Domain-neutral production-path suite
 
 See [the full method and reproduction commands](../docs/research/general-infrastructure.md). `general.py` runs 36 public-data domain cases, nine scale cases and scalar/NumPy production-call timing. `http_load.py` measures authenticated real HTTP reads/writes against an isolated source snapshot or the current tree. Run the four before/after scripts sequentially to avoid benchmark interference. `regression.py` reruns 20 Flower aggregation checks and five controller crash trials into a new report. `scripts/publish_results.py` derives website aggregates directly from those reports. These scripts overwrite their named outputs; preserve historical snapshots explicitly. No timing assertion is used in CI, only correctness and protocol assertions.
+
+## Paired methods and equivalent policy rules
+
+`method_comparison.py` executes actual Flower FedAvg/FedAdam strategies against the byte-identical site files generated for Cohortplane, plus centralized gradient descent at the same training-pass budget. `policy_comparison.py` executes Cohortplane decisions and MLflow validation against equivalent rules; the metadata adapter is explicitly custom code. Install the isolated comparison lock and follow [reproduction and attribution](../docs/research/fair-comparison.md). Neither script ranks unmatched runtime timings.

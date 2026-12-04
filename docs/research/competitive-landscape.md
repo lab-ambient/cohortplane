@@ -4,7 +4,7 @@ Reviewed December 4, 2026. This is a documentation comparison, not a performance
 
 ## Current conclusion
 
-Cohortplane is an early, focused research control plane. It does not currently outperform the established federated learning ecosystem overall. Its implemented runtime supports bounded binary logistic regression over numeric tables. No full-runtime cross-framework performance benchmark has been run. A matched Flower aggregation experiment and language microbenchmarks are now recorded in [Architecture and measured evidence](architecture-and-performance.md); they establish numerical equivalence and a kernel optimization opportunity, not platform superiority.
+Cohortplane is an early, focused research control plane. It does not currently outperform the established federated learning ecosystem overall. Its implemented runtime supports bounded binary logistic regression over numeric tables. No full-runtime cross-framework performance benchmark has been run. A [paired method and equivalent-policy comparison](fair-comparison.md) now executes official Flower FedAvg/FedAdam and MLflow validation. Matched FedAvg outputs and equivalent policy decisions agree; no overall platform superiority is established.
 
 | Platform | Documented scope | Implication for Cohortplane |
 | --- | --- | --- |
@@ -25,7 +25,7 @@ These are implemented product characteristics, not proven competitive wins. A de
 
 ## Differentiation to validate
 
-Our opportunity is a coherent health-research operations layer: connecting cohort definitions, data provenance, comparative evaluation and model deployment across organizations. The current numeric-dataset prototype does not yet provide that entire domain model. Integrating Flower or FLARE as execution engines could avoid rebuilding mature training infrastructure. These adapters are proposed, not shipped.
+Our opportunity is a domain-neutral operations layer connecting definitions, data provenance, evaluation and model deployment. Versioned definitions, applicability scopes and runtime evidence gates are implemented. Equivalent rules can also be assembled with external tools; lower operating effort has not been measured. Integrating Flower or FLARE as execution engines could avoid rebuilding mature training infrastructure. These adapters are proposed, not shipped.
 
 Missing production capabilities include general model runtimes, secure aggregation/differential privacy, enterprise SSO, high availability, broad hardware scheduling and external multi-organization validation. Local data residency does not rule out model leakage or establish compliance.
 

@@ -1,0 +1,1545 @@
+{
+  "scope": "Quality only: actual Flower strategies, not deployment runtime. Fixed configurations; no tuning or runtime speed ranking.",
+  "data_owner": "UCI dataset creators; CC BY 4.0, attribution in fair-comparison.md",
+  "experiment_author": "Lab Ambient",
+  "flower_version": "1.45.0",
+  "numpy_version": "2.5.5",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "training": {
+    "rounds": 6,
+    "local_epochs": 10,
+    "local_rate": 0.3,
+    "initialization": "zeros",
+    "threshold": 0.5,
+    "centralized_epochs": 60,
+    "fed_adam_server": {
+      "eta": 0.1,
+      "beta_1": 0.9,
+      "beta_2": 0.99,
+      "tau": 1e-09
+    }
+  },
+  "sources": {
+    "wdbc": [
+      17,
+      "breast+cancer+wisconsin+diagnostic",
+      "wdbc.data",
+      "bc154869ef13f753f9e2b5a17e248cfe1ba4b6721db7c4da9f4880e40b05d3af"
+    ],
+    "banknote": [
+      267,
+      "banknote+authentication",
+      "data_banknote_authentication.txt",
+      "1e2acd9a2085fadf3d8145c12d3d22af853320d52294a6590c2eaf75fdc05227"
+    ],
+    "wine": [
+      186,
+      "wine+quality",
+      "winequality-red.csv",
+      "3ed56667f4b828242bd732d7d1dd7f2861e54432239d7fa63877014cbb0304d4"
+    ]
+  },
+  "cases": [
+    {
+      "dataset": "wdbc",
+      "seed": 11,
+      "nodes": 2,
+      "partition": "iid",
+      "train_records": 386,
+      "test_records": 183,
+      "features": 30,
+      "methods": {
+        "cohortplane_fedavg": {
+          "n": 183,
+          "accuracy": 0.9890710382513661,
+          "brier": 0.01366332678295159,
+          "log_loss": 0.06033520469382946
+        },
+        "flower_fedavg": {
+          "n": 183,
+          "accuracy": 0.9890710382513661,
+          "brier": 0.01366332678295159,
+          "log_loss": 0.06033520469382946
+        },
+        "flower_fedadam": {
+          "n": 183,
+          "accuracy": 0.9836065573770492,
+          "brier": 0.0150657047960051,
+          "log_loss": 0.05892430994417148
+        },
+        "centralized_gradient_descent": {
+          "n": 183,
+          "accuracy": 0.9890710382513661,
+          "brier": 0.013677802190797185,
+          "log_loss": 0.06036463029933357
+        }
+      },
+      "fedavg_max_parameter_difference": 2.220446049250313e-16,
+      "site_file_sha256": [
+        "3456694a206b348ae5c6ae63623db3928cb71f55c5f176d2866577e9c686eebf",
+        "50d4592be4438b7f4247cbb631070b1d823ec18a1af927d11d2d1f171692f0ad"
+      ]
+    },
+    {
+      "dataset": "wdbc",
+      "seed": 11,
+      "nodes": 2,
+      "partition": "label_skew",
+      "train_records": 386,
+      "test_records": 183,
+      "features": 30,
+      "methods": {
+        "cohortplane_fedavg": {
+          "n": 183,
+          "accuracy": 0.9890710382513661,
+          "brier": 0.01405113960916622,
+          "log_loss": 0.062321880486066114
+        },
+        "flower_fedavg": {
+          "n": 183,
+          "accuracy": 0.9890710382513661,
+          "brier": 0.014051139609166216,
+          "log_loss": 0.062321880486066114
+        },
+        "flower_fedadam": {
+          "n": 183,
+          "accuracy": 0.9836065573770492,
+          "brier": 0.014902863423011684,
+          "log_loss": 0.05846470625722566
+        },
+        "centralized_gradient_descent": {
+          "n": 183,
+          "accuracy": 0.9890710382513661,
+          "brier": 0.013677802190797185,
+          "log_loss": 0.06036463029933357
+        }
+      },
+      "fedavg_max_parameter_difference": 2.220446049250313e-16,
+      "site_file_sha256": [
+        "311d61f0bd19a4145ed2410e952a90d4e7b9550908d62447caab62d48011c7d1",
+        "1411342b3673a6612b24f6d9e46a443a0c7235595f8a7c81a7586fe1d3ea80b1"
+      ]
+    },
+    {
+      "dataset": "wdbc",
+      "seed": 11,
+      "nodes": 5,
+      "partition": "iid",
+      "train_records": 386,
+      "test_records": 183,
+      "features": 30,
+      "methods": {
+        "cohortplane_fedavg": {
+          "n": 183,
+          "accuracy": 0.9890710382513661,
+          "brier": 0.014096342786605704,
+          "log_loss": 0.0616705837445804
+        },
+        "flower_fedavg": {
+          "n": 183,
+          "accuracy": 0.9890710382513661,
+          "brier": 0.014096342786605707,
+          "log_loss": 0.061670583744580405
+        },
+        "flower_fedadam": {
+          "n": 183,
+          "accuracy": 0.9781420765027322,
+          "brier": 0.01821580422080705,
+          "log_loss": 0.06615846343202444
+        },
+        "centralized_gradient_descent": {
+          "n": 183,
+          "accuracy": 0.9890710382513661,
+          "brier": 0.01367780219079718,
+          "log_loss": 0.06036463029933358
+        }
+      },
+      "fedavg_max_parameter_difference": 2.220446049250313e-16,
+      "site_file_sha256": [
+        "4ef8de3bd110db97e20d92cc702f3154734c868fdcd729de25f12633a158dcaa",
+        "ff69ae64d550a3662737b4a02dda802ee9e2b7086f48db5bc4259404d2518dd1",
+        "b370b15a0af7ec7bf9317ce3084c5f3da2519fc7e6dc4477f2f9f4c250e7dd0e",
+        "9365afdaa52bf38e60b0208024876944ae87d9682e9fbe1a44a5a95d6073dd96",
+        "eadf10ecd3e5b4918acd8ce738195daedaa640854cb3c4f9b3ae6ff653b52648"
+      ]
+    },
+    {
+      "dataset": "wdbc",
+      "seed": 11,
+      "nodes": 5,
+      "partition": "label_skew",
+      "train_records": 386,
+      "test_records": 183,
+      "features": 30,
+      "methods": {
+        "cohortplane_fedavg": {
+          "n": 183,
+          "accuracy": 0.9890710382513661,
+          "brier": 0.014540062884200447,
+          "log_loss": 0.06427092453604098
+        },
+        "flower_fedavg": {
+          "n": 183,
+          "accuracy": 0.9890710382513661,
+          "brier": 0.014540062884200447,
+          "log_loss": 0.064270924536041
+        },
+        "flower_fedadam": {
+          "n": 183,
+          "accuracy": 0.9781420765027322,
+          "brier": 0.017560433364367446,
+          "log_loss": 0.0646426984889801
+        },
+        "centralized_gradient_descent": {
+          "n": 183,
+          "accuracy": 0.9890710382513661,
+          "brier": 0.01367780219079718,
+          "log_loss": 0.06036463029933358
+        }
+      },
+      "fedavg_max_parameter_difference": 2.7755575615628914e-16,
+      "site_file_sha256": [
+        "fcca3f28fd31cfe991e51d1db96462404532f90d93783be33a99ed597121d25c",
+        "5f7b6e2515df750b44286f7866b4a4dfe49e1f30ad7aea94d5229dd8193f57b3",
+        "1c91a6f4c0566bda7b316f576bdf553ab0e764ab3c5fdbc7ed479b2df9fdfc29",
+        "518bf4f49b5c97d6ed81620e600f45e651160994f1e69189c6d7e38936416deb",
+        "3bb9bcc8e2bc9037de628a3dc93a9d372b45ca50b8d82c8ffd96c2caf12ab727"
+      ]
+    },
+    {
+      "dataset": "wdbc",
+      "seed": 29,
+      "nodes": 2,
+      "partition": "iid",
+      "train_records": 408,
+      "test_records": 161,
+      "features": 30,
+      "methods": {
+        "cohortplane_fedavg": {
+          "n": 161,
+          "accuracy": 0.9751552795031055,
+          "brier": 0.01989423878265105,
+          "log_loss": 0.07447719819667542
+        },
+        "flower_fedavg": {
+          "n": 161,
+          "accuracy": 0.9751552795031055,
+          "brier": 0.01989423878265105,
+          "log_loss": 0.07447719819667542
+        },
+        "flower_fedadam": {
+          "n": 161,
+          "accuracy": 0.9751552795031055,
+          "brier": 0.016237375423404515,
+          "log_loss": 0.06195097912046354
+        },
+        "centralized_gradient_descent": {
+          "n": 161,
+          "accuracy": 0.9751552795031055,
+          "brier": 0.019909282848849165,
+          "log_loss": 0.07446905859697342
+        }
+      },
+      "fedavg_max_parameter_difference": 2.220446049250313e-16,
+      "site_file_sha256": [
+        "293fd61c82de69ac2dda989a267906523a9412da5eb4178e6cb8a708bcac9c4d",
+        "802294ef749a75a568322b87db7d069e2f3b5169e83f4c3f90f7534b58494da4"
+      ]
+    },
+    {
+      "dataset": "wdbc",
+      "seed": 29,
+      "nodes": 2,
+      "partition": "label_skew",
+      "train_records": 408,
+      "test_records": 161,
+      "features": 30,
+      "methods": {
+        "cohortplane_fedavg": {
+          "n": 161,
+          "accuracy": 0.9751552795031055,
+          "brier": 0.020243402971286285,
+          "log_loss": 0.07623663133211886
+        },
+        "flower_fedavg": {
+          "n": 161,
+          "accuracy": 0.9751552795031055,
+          "brier": 0.020243402971286285,
+          "log_loss": 0.07623663133211886
+        },
+        "flower_fedadam": {
+          "n": 161,
+          "accuracy": 0.9751552795031055,
+          "brier": 0.016500343806222242,
+          "log_loss": 0.06255936751404538
+        },
+        "centralized_gradient_descent": {
+          "n": 161,
+          "accuracy": 0.9751552795031055,
+          "brier": 0.01990928284884916,
+          "log_loss": 0.0744690585969734
+        }
+      },
+      "fedavg_max_parameter_difference": 2.7755575615628914e-16,
+      "site_file_sha256": [
+        "a2c3b92c0b23ebdad1d02dad83ffb23c16278aef617bc894f14dd0842b52339b",
+        "0f033fdb82aed0ed59a402e0ead58e7f6ef2c128fffa8810efbcefc0ce86f1a7"
+      ]
+    },
+    {
+      "dataset": "wdbc",
+      "seed": 29,
+      "nodes": 5,
+      "partition": "iid",
+      "train_records": 408,
+      "test_records": 161,
+      "features": 30,
+      "methods": {
+        "cohortplane_fedavg": {
+          "n": 161,
+          "accuracy": 0.9751552795031055,
+          "brier": 0.020072118452059442,
+          "log_loss": 0.07524577963380792
+        },
+        "flower_fedavg": {
+          "n": 161,
+          "accuracy": 0.9751552795031055,
+          "brier": 0.020072118452059442,
+          "log_loss": 0.07524577963380792
+        },
+        "flower_fedadam": {
+          "n": 161,
+          "accuracy": 0.9751552795031055,
+          "brier": 0.01648004615329772,
+          "log_loss": 0.06250237512155442
+        },
+        "centralized_gradient_descent": {
+          "n": 161,
+          "accuracy": 0.9751552795031055,
+          "brier": 0.019909282848849165,
+          "log_loss": 0.07446905859697342
+        }
+      },
+      "fedavg_max_parameter_difference": 1.6653345369377348e-16,
+      "site_file_sha256": [
+        "fa47da8bf22e7809f9337e1c727eebf36c89d92d4ea061f83db546a225a5f1a4",
+        "4d22422f8d702cc7f19036c1abaa58d96df5d06500a2bf88db1859dd3620ebc2",
+        "c6d8d9f389b60aa2c8c59f9e9521e3745b1fccbd79e5b6607c42da3e0eb1e4fc",
+        "0bd18ed0c2e005918136b843609437ae4cabb455512e79d8ed8c57d1241ff1d9",
+        "54b738bb9d997c9689689e49e366ec70863849d6733f48fa10fa844d31ad0707"
+      ]
+    },
+    {
+      "dataset": "wdbc",
+      "seed": 29,
+      "nodes": 5,
+      "partition": "label_skew",
+      "train_records": 408,
+      "test_records": 161,
+      "features": 30,
+      "methods": {
+        "cohortplane_fedavg": {
+          "n": 161,
+          "accuracy": 0.9751552795031055,
+          "brier": 0.02020130626682768,
+          "log_loss": 0.0769905571213773
+        },
+        "flower_fedavg": {
+          "n": 161,
+          "accuracy": 0.9751552795031055,
+          "brier": 0.02020130626682768,
+          "log_loss": 0.0769905571213773
+        },
+        "flower_fedadam": {
+          "n": 161,
+          "accuracy": 0.9751552795031055,
+          "brier": 0.015989887303447914,
+          "log_loss": 0.06103173507905647
+        },
+        "centralized_gradient_descent": {
+          "n": 161,
+          "accuracy": 0.9751552795031055,
+          "brier": 0.019909282848849165,
+          "log_loss": 0.07446905859697342
+        }
+      },
+      "fedavg_max_parameter_difference": 1.6653345369377348e-16,
+      "site_file_sha256": [
+        "821150447855601954e290881871a4d780dbc9c80242e34b43749bc6859f25e7",
+        "5956be3efa95bc264c3dbda536556c91584b7c3b81e61a1a98f286e6fcc146e4",
+        "3caa671922d1adb99344fe88d5d3c1d15fc1f25d3410d180d52186a1b1058a0c",
+        "09c549762092a97e23af51213d9533defadd36fe40cbfef973f1c87996657d60",
+        "97be5f5cb60ca42da90122a73c96d1172654981d002f396207dde47c31e62fcd"
+      ]
+    },
+    {
+      "dataset": "wdbc",
+      "seed": 47,
+      "nodes": 2,
+      "partition": "iid",
+      "train_records": 396,
+      "test_records": 173,
+      "features": 30,
+      "methods": {
+        "cohortplane_fedavg": {
+          "n": 173,
+          "accuracy": 0.9710982658959537,
+          "brier": 0.018929435721879974,
+          "log_loss": 0.07663593532467462
+        },
+        "flower_fedavg": {
+          "n": 173,
+          "accuracy": 0.9710982658959537,
+          "brier": 0.018929435721879974,
+          "log_loss": 0.07663593532467462
+        },
+        "flower_fedadam": {
+          "n": 173,
+          "accuracy": 0.9826589595375722,
+          "brier": 0.01701138769104708,
+          "log_loss": 0.06599630618294725
+        },
+        "centralized_gradient_descent": {
+          "n": 173,
+          "accuracy": 0.9710982658959537,
+          "brier": 0.018909394553864232,
+          "log_loss": 0.0765393486118892
+        }
+      },
+      "fedavg_max_parameter_difference": 1.6653345369377348e-16,
+      "site_file_sha256": [
+        "684aa36fa6077c90bb45e76b22840e238732e812a0afbf4ffba69b6a1dc84f4e",
+        "89ec6c9bc51b384b046bc2ae11d990450eb59b1fb124332cb2dbdf22a8b0a6ea"
+      ]
+    },
+    {
+      "dataset": "wdbc",
+      "seed": 47,
+      "nodes": 2,
+      "partition": "label_skew",
+      "train_records": 396,
+      "test_records": 173,
+      "features": 30,
+      "methods": {
+        "cohortplane_fedavg": {
+          "n": 173,
+          "accuracy": 0.9710982658959537,
+          "brier": 0.019130370646192565,
+          "log_loss": 0.07837935227448165
+        },
+        "flower_fedavg": {
+          "n": 173,
+          "accuracy": 0.9710982658959537,
+          "brier": 0.019130370646192565,
+          "log_loss": 0.07837935227448165
+        },
+        "flower_fedadam": {
+          "n": 173,
+          "accuracy": 0.9826589595375722,
+          "brier": 0.016027619849379206,
+          "log_loss": 0.06393868349278058
+        },
+        "centralized_gradient_descent": {
+          "n": 173,
+          "accuracy": 0.9710982658959537,
+          "brier": 0.018909394553864232,
+          "log_loss": 0.0765393486118892
+        }
+      },
+      "fedavg_max_parameter_difference": 1.1102230246251565e-16,
+      "site_file_sha256": [
+        "e070fa8353f4bf2161d589fb3ecde884c7b2129b8fe62f6430b49c5f63894575",
+        "794ee77901879e230a5f4a1c69c220709305c505e34e5a61170dcca9c37c602a"
+      ]
+    },
+    {
+      "dataset": "wdbc",
+      "seed": 47,
+      "nodes": 5,
+      "partition": "iid",
+      "train_records": 396,
+      "test_records": 173,
+      "features": 30,
+      "methods": {
+        "cohortplane_fedavg": {
+          "n": 173,
+          "accuracy": 0.9710982658959537,
+          "brier": 0.01930923059846025,
+          "log_loss": 0.07775008331435841
+        },
+        "flower_fedavg": {
+          "n": 173,
+          "accuracy": 0.9710982658959537,
+          "brier": 0.01930923059846025,
+          "log_loss": 0.0777500833143584
+        },
+        "flower_fedadam": {
+          "n": 173,
+          "accuracy": 0.9826589595375722,
+          "brier": 0.01679431257000272,
+          "log_loss": 0.0654103285758179
+        },
+        "centralized_gradient_descent": {
+          "n": 173,
+          "accuracy": 0.9710982658959537,
+          "brier": 0.018909394553864232,
+          "log_loss": 0.07653934861188919
+        }
+      },
+      "fedavg_max_parameter_difference": 3.3306690738754696e-16,
+      "site_file_sha256": [
+        "88adbad9f89a18d26bce565dd922d6713828fda01ff2505be80be32615b86ef6",
+        "b72ddca57fefb2f44d14a3aeb7a90ad2a0bcba5d6c9ada06f5f8e9cb97e7d2bb",
+        "349f4c67fb0911161d7a606969a0b5d6596da98f16a240ad69713e93eec9e059",
+        "6d60dd31e9ef73fdcee58501207add5e9c8642e8c51a1aab7c8b435194003e4b",
+        "b3a67de831f27328e12c9f5c185e8ff5b2719e1ed11f54e75715ebeed6ab222b"
+      ]
+    },
+    {
+      "dataset": "wdbc",
+      "seed": 47,
+      "nodes": 5,
+      "partition": "label_skew",
+      "train_records": 396,
+      "test_records": 173,
+      "features": 30,
+      "methods": {
+        "cohortplane_fedavg": {
+          "n": 173,
+          "accuracy": 0.9710982658959537,
+          "brier": 0.019581550635777215,
+          "log_loss": 0.08016884559393869
+        },
+        "flower_fedavg": {
+          "n": 173,
+          "accuracy": 0.9710982658959537,
+          "brier": 0.019581550635777212,
+          "log_loss": 0.08016884559393869
+        },
+        "flower_fedadam": {
+          "n": 173,
+          "accuracy": 0.9826589595375722,
+          "brier": 0.0161902300503172,
+          "log_loss": 0.06429816083029612
+        },
+        "centralized_gradient_descent": {
+          "n": 173,
+          "accuracy": 0.9710982658959537,
+          "brier": 0.01890939455386423,
+          "log_loss": 0.07653934861188919
+        }
+      },
+      "fedavg_max_parameter_difference": 2.220446049250313e-16,
+      "site_file_sha256": [
+        "ebf17e745c87e1da48aa7c7021823147d438abbb529220780954444534641dfd",
+        "2461ebbbf457ced53a48e09cb86fc1500b897d7a907df5f2d4cb48330751c737",
+        "218eb94c8b5250ae297921fd079a74a5dc8f59d2b52a77927ce855c0c86bc553",
+        "5c6afcf664bd7072c00bc43c0053edbd3df11d4a6d39c6f0803ea8f52daf422d",
+        "d19257da8528b9a7bcc049e480b78f1d2d481506e42f75f737c4cac5eea877fa"
+      ]
+    },
+    {
+      "dataset": "banknote",
+      "seed": 11,
+      "nodes": 2,
+      "partition": "iid",
+      "train_records": 965,
+      "test_records": 407,
+      "features": 4,
+      "methods": {
+        "cohortplane_fedavg": {
+          "n": 407,
+          "accuracy": 0.9606879606879607,
+          "brier": 0.05191392136811549,
+          "log_loss": 0.21085579495603046
+        },
+        "flower_fedavg": {
+          "n": 407,
+          "accuracy": 0.9606879606879607,
+          "brier": 0.051913921368115484,
+          "log_loss": 0.2108557949560304
+        },
+        "flower_fedadam": {
+          "n": 407,
+          "accuracy": 0.9582309582309583,
+          "brier": 0.13605889889003234,
+          "log_loss": 0.4531394863684183
+        },
+        "centralized_gradient_descent": {
+          "n": 407,
+          "accuracy": 0.9606879606879607,
+          "brier": 0.051908782327109874,
+          "log_loss": 0.21081984248116953
+        }
+      },
+      "fedavg_max_parameter_difference": 4.440892098500626e-16,
+      "site_file_sha256": [
+        "07adedab56c1a2988ff23f161d7fe08c3c76d9898e935d807870e44fbaa8e4f9",
+        "4dc707d433ccecb413420f010c452919c107c466bc5581116279f5c9dc0e6394"
+      ]
+    },
+    {
+      "dataset": "banknote",
+      "seed": 11,
+      "nodes": 2,
+      "partition": "label_skew",
+      "train_records": 965,
+      "test_records": 407,
+      "features": 4,
+      "methods": {
+        "cohortplane_fedavg": {
+          "n": 407,
+          "accuracy": 0.9582309582309583,
+          "brier": 0.05778121544308242,
+          "log_loss": 0.2305583480934338
+        },
+        "flower_fedavg": {
+          "n": 407,
+          "accuracy": 0.9582309582309583,
+          "brier": 0.05778121544308244,
+          "log_loss": 0.2305583480934339
+        },
+        "flower_fedadam": {
+          "n": 407,
+          "accuracy": 0.9434889434889435,
+          "brier": 0.13686234912415848,
+          "log_loss": 0.45283949163660026
+        },
+        "centralized_gradient_descent": {
+          "n": 407,
+          "accuracy": 0.9606879606879607,
+          "brier": 0.051908782327109874,
+          "log_loss": 0.21081984248116947
+        }
+      },
+      "fedavg_max_parameter_difference": 4.440892098500626e-16,
+      "site_file_sha256": [
+        "52bd33b981617b049ea7ff981527ccb382533bd4ab11baa4d997db764919bcf8",
+        "e211d489b096f8147d7fccead1d312e9f69764f203c8c48e866d5aa133735e44"
+      ]
+    },
+    {
+      "dataset": "banknote",
+      "seed": 11,
+      "nodes": 5,
+      "partition": "iid",
+      "train_records": 965,
+      "test_records": 407,
+      "features": 4,
+      "methods": {
+        "cohortplane_fedavg": {
+          "n": 407,
+          "accuracy": 0.9606879606879607,
+          "brier": 0.05211867060809478,
+          "log_loss": 0.2112957200055521
+        },
+        "flower_fedavg": {
+          "n": 407,
+          "accuracy": 0.9606879606879607,
+          "brier": 0.052118670608094775,
+          "log_loss": 0.21129572000555208
+        },
+        "flower_fedadam": {
+          "n": 407,
+          "accuracy": 0.9582309582309583,
+          "brier": 0.13579311900558383,
+          "log_loss": 0.45263957819309847
+        },
+        "centralized_gradient_descent": {
+          "n": 407,
+          "accuracy": 0.9606879606879607,
+          "brier": 0.051908782327109895,
+          "log_loss": 0.2108198424811696
+        }
+      },
+      "fedavg_max_parameter_difference": 4.440892098500626e-16,
+      "site_file_sha256": [
+        "d6ed413e87b9e3bf7d60e83b9453cb3cde2cbbecdbf2944dc7ab52eed0cf84db",
+        "5c4b4abf90c1ab1e7e208616ec8c8233495f7e32597e2930c72de6a9dff0e65d",
+        "47c6434597be75b84fb7edab7f2de99e811a2c86ed06377194eb356e27fa5e2a",
+        "fcc4b50dc41e18c2d481b05ee59760a9e3d0b512da7d841f5eb9a3b29f567f2e",
+        "8e75d2ea7a2151ece7a6175492689f6000adb5a997b9e14f0310b7642fcee96f"
+      ]
+    },
+    {
+      "dataset": "banknote",
+      "seed": 11,
+      "nodes": 5,
+      "partition": "label_skew",
+      "train_records": 965,
+      "test_records": 407,
+      "features": 4,
+      "methods": {
+        "cohortplane_fedavg": {
+          "n": 407,
+          "accuracy": 0.9557739557739557,
+          "brier": 0.05829691854289707,
+          "log_loss": 0.23169907608187962
+        },
+        "flower_fedavg": {
+          "n": 407,
+          "accuracy": 0.9557739557739557,
+          "brier": 0.05829691854289706,
+          "log_loss": 0.2316990760818796
+        },
+        "flower_fedadam": {
+          "n": 407,
+          "accuracy": 0.918918918918919,
+          "brier": 0.1345301481186125,
+          "log_loss": 0.44702097424675585
+        },
+        "centralized_gradient_descent": {
+          "n": 407,
+          "accuracy": 0.9606879606879607,
+          "brier": 0.05190878232710988,
+          "log_loss": 0.21081984248116956
+        }
+      },
+      "fedavg_max_parameter_difference": 3.3306690738754696e-16,
+      "site_file_sha256": [
+        "113456b9a8abfbf5052c54997517a2a4019522efd36b1e95be77506ec0e47870",
+        "20e25dff2654425e9369d0d41321dd5712d92f6181894498a0ac9c1082b79f94",
+        "76db4a35e9afee2ed40d58d26d13a6906e88ee084aec6dbd8081488155ca33fa",
+        "40f05e7c71caffbd4da13dd41f2d948cd899e4fce33a2a7ebff897598bbcc6b2",
+        "2811ef5f8967fb3f17054b01df70721e01fc7c33dbccdf9f2dc54c106ebf2474"
+      ]
+    },
+    {
+      "dataset": "banknote",
+      "seed": 29,
+      "nodes": 2,
+      "partition": "iid",
+      "train_records": 963,
+      "test_records": 409,
+      "features": 4,
+      "methods": {
+        "cohortplane_fedavg": {
+          "n": 409,
+          "accuracy": 0.9633251833740831,
+          "brier": 0.04456754761477489,
+          "log_loss": 0.19159574862575557
+        },
+        "flower_fedavg": {
+          "n": 409,
+          "accuracy": 0.9633251833740831,
+          "brier": 0.04456754761477489,
+          "log_loss": 0.1915957486257555
+        },
+        "flower_fedadam": {
+          "n": 409,
+          "accuracy": 0.9877750611246944,
+          "brier": 0.13108532726854824,
+          "log_loss": 0.4443041316900263
+        },
+        "centralized_gradient_descent": {
+          "n": 409,
+          "accuracy": 0.9633251833740831,
+          "brier": 0.04452919518832728,
+          "log_loss": 0.19150674680020943
+        }
+      },
+      "fedavg_max_parameter_difference": 4.440892098500626e-16,
+      "site_file_sha256": [
+        "5a42ad4b9b4e1b42c7fa1b98d3176329bee15aa37f38f2c5ad6438396ca94b29",
+        "9415334f8d60ff40f2baa321b7b338ff1071adcbae0320f00a03952e0d04fd0c"
+      ]
+    },
+    {
+      "dataset": "banknote",
+      "seed": 29,
+      "nodes": 2,
+      "partition": "label_skew",
+      "train_records": 963,
+      "test_records": 409,
+      "features": 4,
+      "methods": {
+        "cohortplane_fedavg": {
+          "n": 409,
+          "accuracy": 0.9584352078239609,
+          "brier": 0.050755804202275955,
+          "log_loss": 0.21283347874232744
+        },
+        "flower_fedavg": {
+          "n": 409,
+          "accuracy": 0.9584352078239609,
+          "brier": 0.05075580420227594,
+          "log_loss": 0.21283347874232744
+        },
+        "flower_fedadam": {
+          "n": 409,
+          "accuracy": 0.9266503667481663,
+          "brier": 0.13028182694537352,
+          "log_loss": 0.43905181982538627
+        },
+        "centralized_gradient_descent": {
+          "n": 409,
+          "accuracy": 0.9633251833740831,
+          "brier": 0.04452919518832728,
+          "log_loss": 0.19150674680020943
+        }
+      },
+      "fedavg_max_parameter_difference": 2.220446049250313e-16,
+      "site_file_sha256": [
+        "76f9344217ba0da7ff940095ce85d17234baf1c774c6a16accf0569c4615ca4c",
+        "6684dba2a3e2bf55c3646bb86bb3e8e5bc2c4936067541254feab0be180a9491"
+      ]
+    },
+    {
+      "dataset": "banknote",
+      "seed": 29,
+      "nodes": 5,
+      "partition": "iid",
+      "train_records": 963,
+      "test_records": 409,
+      "features": 4,
+      "methods": {
+        "cohortplane_fedavg": {
+          "n": 409,
+          "accuracy": 0.960880195599022,
+          "brier": 0.044699859174425725,
+          "log_loss": 0.19180647596604258
+        },
+        "flower_fedavg": {
+          "n": 409,
+          "accuracy": 0.960880195599022,
+          "brier": 0.04469985917442571,
+          "log_loss": 0.19180647596604256
+        },
+        "flower_fedadam": {
+          "n": 409,
+          "accuracy": 0.9877750611246944,
+          "brier": 0.13101993231233472,
+          "log_loss": 0.44412269156841844
+        },
+        "centralized_gradient_descent": {
+          "n": 409,
+          "accuracy": 0.9633251833740831,
+          "brier": 0.04452919518832725,
+          "log_loss": 0.19150674680020946
+        }
+      },
+      "fedavg_max_parameter_difference": 4.440892098500626e-16,
+      "site_file_sha256": [
+        "1d39708bf57249db8f6875250a0f0fc96d064edf3054c6622cce465b6ad2c07d",
+        "e940923d4ca617afa9ea75e43dbafc93afec0fa70e46dd0aca023578cc1de0f8",
+        "c70a95dda10c29214895032f003a6b724f29dda46b1aeb47712f7c5b11984f25",
+        "046bd52794294c214a0ec0fb2f21a9c60e65667242f66eb5f7aec3a12deb765d",
+        "8b854931481a86e0bfdb70d5ef28ba96160e2f5142dd107e09042e2451ccc569"
+      ]
+    },
+    {
+      "dataset": "banknote",
+      "seed": 29,
+      "nodes": 5,
+      "partition": "label_skew",
+      "train_records": 963,
+      "test_records": 409,
+      "features": 4,
+      "methods": {
+        "cohortplane_fedavg": {
+          "n": 409,
+          "accuracy": 0.9584352078239609,
+          "brier": 0.050549718025546406,
+          "log_loss": 0.21215439879715403
+        },
+        "flower_fedavg": {
+          "n": 409,
+          "accuracy": 0.9584352078239609,
+          "brier": 0.0505497180255464,
+          "log_loss": 0.212154398797154
+        },
+        "flower_fedadam": {
+          "n": 409,
+          "accuracy": 0.960880195599022,
+          "brier": 0.13086437515356247,
+          "log_loss": 0.44168466600116707
+        },
+        "centralized_gradient_descent": {
+          "n": 409,
+          "accuracy": 0.9633251833740831,
+          "brier": 0.04452919518832726,
+          "log_loss": 0.1915067468002095
+        }
+      },
+      "fedavg_max_parameter_difference": 4.440892098500626e-16,
+      "site_file_sha256": [
+        "95eb9a00f3abed81b057adc3e81970983c5c70c12062c4f600b0752c66fb90cc",
+        "fd9c2e3747966cc3ee76f1d1810e17e65c3f16e7664614d1876fb27e9f28d812",
+        "d52193512846aeb8aadc1fa694598256f256ca87516903cf5a417a1d529593da",
+        "ec3ae8ced31159f23431c2166f218501d1e66d3e637e1a8266528f7641535160",
+        "a8567ab2d437f77a9a0b1c53a8ab25706c7e590803428237efc83e84baa24ad3"
+      ]
+    },
+    {
+      "dataset": "banknote",
+      "seed": 47,
+      "nodes": 2,
+      "partition": "iid",
+      "train_records": 908,
+      "test_records": 464,
+      "features": 4,
+      "methods": {
+        "cohortplane_fedavg": {
+          "n": 464,
+          "accuracy": 0.9439655172413793,
+          "brier": 0.053843770351826366,
+          "log_loss": 0.2178294715437144
+        },
+        "flower_fedavg": {
+          "n": 464,
+          "accuracy": 0.9439655172413793,
+          "brier": 0.05384377035182637,
+          "log_loss": 0.2178294715437144
+        },
+        "flower_fedadam": {
+          "n": 464,
+          "accuracy": 0.8599137931034483,
+          "brier": 0.14515577119194625,
+          "log_loss": 0.46841279977507894
+        },
+        "centralized_gradient_descent": {
+          "n": 464,
+          "accuracy": 0.9439655172413793,
+          "brier": 0.05382327474728045,
+          "log_loss": 0.2177172734397405
+        }
+      },
+      "fedavg_max_parameter_difference": 2.220446049250313e-16,
+      "site_file_sha256": [
+        "1cde7b23d6f2016e6c829862422444abd7130e75587dbfb0a561b6f343e67590",
+        "1ed39b0c8cd90c0dc90f726bdf5d2673c17c52719ff6a3a13eefabd345c1336f"
+      ]
+    },
+    {
+      "dataset": "banknote",
+      "seed": 47,
+      "nodes": 2,
+      "partition": "label_skew",
+      "train_records": 908,
+      "test_records": 464,
+      "features": 4,
+      "methods": {
+        "cohortplane_fedavg": {
+          "n": 464,
+          "accuracy": 0.9461206896551724,
+          "brier": 0.06005303900135168,
+          "log_loss": 0.23801415083432567
+        },
+        "flower_fedavg": {
+          "n": 464,
+          "accuracy": 0.9461206896551724,
+          "brier": 0.060053039001351685,
+          "log_loss": 0.23801415083432567
+        },
+        "flower_fedadam": {
+          "n": 464,
+          "accuracy": 0.8469827586206896,
+          "brier": 0.14639910600040318,
+          "log_loss": 0.4697389008641957
+        },
+        "centralized_gradient_descent": {
+          "n": 464,
+          "accuracy": 0.9439655172413793,
+          "brier": 0.05382327474728045,
+          "log_loss": 0.2177172734397405
+        }
+      },
+      "fedavg_max_parameter_difference": 2.220446049250313e-16,
+      "site_file_sha256": [
+        "b432410750ef1521e7a82f08de7f24e846753e04d0596c456dcda9b5dabdf453",
+        "080cfc0c1c4ca22dd6053f920d6889ff40b9ceb913f17fcd782a9a108749083d"
+      ]
+    },
+    {
+      "dataset": "banknote",
+      "seed": 47,
+      "nodes": 5,
+      "partition": "iid",
+      "train_records": 908,
+      "test_records": 464,
+      "features": 4,
+      "methods": {
+        "cohortplane_fedavg": {
+          "n": 464,
+          "accuracy": 0.9439655172413793,
+          "brier": 0.054086045243704486,
+          "log_loss": 0.21827934372188643
+        },
+        "flower_fedavg": {
+          "n": 464,
+          "accuracy": 0.9439655172413793,
+          "brier": 0.05408604524370449,
+          "log_loss": 0.21827934372188645
+        },
+        "flower_fedadam": {
+          "n": 464,
+          "accuracy": 0.8577586206896551,
+          "brier": 0.1456375340868681,
+          "log_loss": 0.46916898459150613
+        },
+        "centralized_gradient_descent": {
+          "n": 464,
+          "accuracy": 0.9439655172413793,
+          "brier": 0.053823274747280464,
+          "log_loss": 0.21771727343974057
+        }
+      },
+      "fedavg_max_parameter_difference": 2.220446049250313e-16,
+      "site_file_sha256": [
+        "815f413ca9a82fc9c2c1a9951844fafe810143371a48154b435de95f25a9e138",
+        "fd480d87d72f13c881ebc6d6886d3140f4b26b9c7387999110d38f1e2713347e",
+        "192b864b0f635a8ed22a0b442c2214c109d71072500e2854763003a5c69d408b",
+        "43f3ab75de2411aea6d8d7a57180513dd883d2f3a2422bf3ce7c6ef6d38715c1",
+        "2a4ff08645f3b5820d6f96a8c5a72f14ab28a064e92f9065bc5ccd66708f2835"
+      ]
+    },
+    {
+      "dataset": "banknote",
+      "seed": 47,
+      "nodes": 5,
+      "partition": "label_skew",
+      "train_records": 908,
+      "test_records": 464,
+      "features": 4,
+      "methods": {
+        "cohortplane_fedavg": {
+          "n": 464,
+          "accuracy": 0.9461206896551724,
+          "brier": 0.06114237104418628,
+          "log_loss": 0.24123755700192448
+        },
+        "flower_fedavg": {
+          "n": 464,
+          "accuracy": 0.9461206896551724,
+          "brier": 0.061142371044186294,
+          "log_loss": 0.2412375570019245
+        },
+        "flower_fedadam": {
+          "n": 464,
+          "accuracy": 0.8491379310344828,
+          "brier": 0.1468959539740127,
+          "log_loss": 0.4704730977354349
+        },
+        "centralized_gradient_descent": {
+          "n": 464,
+          "accuracy": 0.9439655172413793,
+          "brier": 0.05382327474728048,
+          "log_loss": 0.21771727343974062
+        }
+      },
+      "fedavg_max_parameter_difference": 4.440892098500626e-16,
+      "site_file_sha256": [
+        "39631e45a77739910fc6791856a71c540e8ae84d70e4cd4ccf88a0df7583f5f1",
+        "8d9d396ccd59ae1e0798e6b3305b499f2367228a84e9738a8fda50512af59106",
+        "a60160db260a6cfd0d7d46d1f4f144fb3135069bdcc36d00ad7b4824a21f0449",
+        "24349deb6097d9f4de2c252020cc758653e5be9885032a31514a157056dc16aa",
+        "df2933f059af24119c901dd4676bafda6916f27dc01a561a1a2b45a4e6570cde"
+      ]
+    },
+    {
+      "dataset": "wine",
+      "seed": 11,
+      "nodes": 2,
+      "partition": "iid",
+      "train_records": 1085,
+      "test_records": 514,
+      "features": 11,
+      "methods": {
+        "cohortplane_fedavg": {
+          "n": 514,
+          "accuracy": 0.7276264591439688,
+          "brier": 0.1775078554041727,
+          "log_loss": 0.5266132237285097
+        },
+        "flower_fedavg": {
+          "n": 514,
+          "accuracy": 0.7276264591439688,
+          "brier": 0.1775078554041727,
+          "log_loss": 0.5266132237285098
+        },
+        "flower_fedadam": {
+          "n": 514,
+          "accuracy": 0.7159533073929961,
+          "brier": 0.1847956404472031,
+          "log_loss": 0.5440748863979593
+        },
+        "centralized_gradient_descent": {
+          "n": 514,
+          "accuracy": 0.72568093385214,
+          "brier": 0.17738317596064976,
+          "log_loss": 0.5263913721795521
+        }
+      },
+      "fedavg_max_parameter_difference": 2.220446049250313e-16,
+      "site_file_sha256": [
+        "6a4871881fe46355f657ed108ae9072a7ada4acbc27f2d985a4eb7f37cb8f6a3",
+        "b47834a71d079b8c888d5924d69ba0596a6a4b68c9c51389dfdf76c7ae079259"
+      ]
+    },
+    {
+      "dataset": "wine",
+      "seed": 11,
+      "nodes": 2,
+      "partition": "label_skew",
+      "train_records": 1085,
+      "test_records": 514,
+      "features": 11,
+      "methods": {
+        "cohortplane_fedavg": {
+          "n": 514,
+          "accuracy": 0.7334630350194552,
+          "brier": 0.17754095122530442,
+          "log_loss": 0.5285957931407871
+        },
+        "flower_fedavg": {
+          "n": 514,
+          "accuracy": 0.7334630350194552,
+          "brier": 0.17754095122530442,
+          "log_loss": 0.5285957931407871
+        },
+        "flower_fedadam": {
+          "n": 514,
+          "accuracy": 0.7140077821011673,
+          "brier": 0.18156276297044924,
+          "log_loss": 0.5363153045364962
+        },
+        "centralized_gradient_descent": {
+          "n": 514,
+          "accuracy": 0.72568093385214,
+          "brier": 0.17738317596064976,
+          "log_loss": 0.5263913721795521
+        }
+      },
+      "fedavg_max_parameter_difference": 5.551115123125783e-17,
+      "site_file_sha256": [
+        "164d1bc1435c7e517a3acf0fe6bf0643c6a27b6ad594ee0190dcd7e955ab7637",
+        "b822bb3bae592146368cdd8c8cdcc318a34af3eb012829304f2af05c3c755eaa"
+      ]
+    },
+    {
+      "dataset": "wine",
+      "seed": 11,
+      "nodes": 5,
+      "partition": "iid",
+      "train_records": 1085,
+      "test_records": 514,
+      "features": 11,
+      "methods": {
+        "cohortplane_fedavg": {
+          "n": 514,
+          "accuracy": 0.7276264591439688,
+          "brier": 0.17753940474652552,
+          "log_loss": 0.5265315088064623
+        },
+        "flower_fedavg": {
+          "n": 514,
+          "accuracy": 0.7276264591439688,
+          "brier": 0.17753940474652552,
+          "log_loss": 0.5265315088064624
+        },
+        "flower_fedadam": {
+          "n": 514,
+          "accuracy": 0.7140077821011673,
+          "brier": 0.18490084270641088,
+          "log_loss": 0.5441382443914198
+        },
+        "centralized_gradient_descent": {
+          "n": 514,
+          "accuracy": 0.72568093385214,
+          "brier": 0.17738317596064984,
+          "log_loss": 0.5263913721795521
+        }
+      },
+      "fedavg_max_parameter_difference": 1.1102230246251565e-16,
+      "site_file_sha256": [
+        "affcc49f1764c3e03b7ec34a55e4cf4b8a53c1be9e72f422e5114bf441ce0257",
+        "bab9d70f34779edbd12cd3b2e6a4fe4b4e7c4765a70309eb89e2eb017e67cecb",
+        "d634ea7e3b6354f382ca3cebcb4ccdf4fe6ae2bede2ec79fe53063c8e9af53af",
+        "24c1fce9616aaf7642d10cbc5a4e36d32695710fef8b74a76be43de32cc62e80",
+        "3c9596c04e1434eade9841d0dd611cb7d772a590c4307571e27c8d848cf0ea4e"
+      ]
+    },
+    {
+      "dataset": "wine",
+      "seed": 11,
+      "nodes": 5,
+      "partition": "label_skew",
+      "train_records": 1085,
+      "test_records": 514,
+      "features": 11,
+      "methods": {
+        "cohortplane_fedavg": {
+          "n": 514,
+          "accuracy": 0.7354085603112841,
+          "brier": 0.1778233803495351,
+          "log_loss": 0.5289644450852815
+        },
+        "flower_fedavg": {
+          "n": 514,
+          "accuracy": 0.7354085603112841,
+          "brier": 0.1778233803495351,
+          "log_loss": 0.5289644450852815
+        },
+        "flower_fedadam": {
+          "n": 514,
+          "accuracy": 0.72568093385214,
+          "brier": 0.18262768578881036,
+          "log_loss": 0.5390084063165431
+        },
+        "centralized_gradient_descent": {
+          "n": 514,
+          "accuracy": 0.72568093385214,
+          "brier": 0.17738317596064984,
+          "log_loss": 0.5263913721795521
+        }
+      },
+      "fedavg_max_parameter_difference": 1.3877787807814457e-16,
+      "site_file_sha256": [
+        "856ffbfcb150415ee905659b3c44d30b7c99c1ee95756f7162a2fea9612ffb72",
+        "6581e95336fd40d59cb8a949bb43c08a2487c90c6fa1c53fd4cb5a30ecfe12e1",
+        "8807c038cf0144d87b5983a21add324de70061a4a3e4e3d3764a719d11b2f56a",
+        "4bff926ad98fcc5b0e7ce2ba49c09e03e2c4160b8e5eee562444116cdfffde77",
+        "0699e3fb960abffcbe5b52430a752b70976a11e8f1c247712067503ee21a3383"
+      ]
+    },
+    {
+      "dataset": "wine",
+      "seed": 29,
+      "nodes": 2,
+      "partition": "iid",
+      "train_records": 1103,
+      "test_records": 496,
+      "features": 11,
+      "methods": {
+        "cohortplane_fedavg": {
+          "n": 496,
+          "accuracy": 0.7076612903225806,
+          "brier": 0.18017364541851183,
+          "log_loss": 0.5336699107052764
+        },
+        "flower_fedavg": {
+          "n": 496,
+          "accuracy": 0.7076612903225806,
+          "brier": 0.18017364541851183,
+          "log_loss": 0.5336699107052764
+        },
+        "flower_fedadam": {
+          "n": 496,
+          "accuracy": 0.717741935483871,
+          "brier": 0.1770183665966653,
+          "log_loss": 0.5270093031959128
+        },
+        "centralized_gradient_descent": {
+          "n": 496,
+          "accuracy": 0.7076612903225806,
+          "brier": 0.18011942757118196,
+          "log_loss": 0.5335592320130553
+        }
+      },
+      "fedavg_max_parameter_difference": 2.220446049250313e-16,
+      "site_file_sha256": [
+        "39fab321686e82b14b5063f37e4d8caee0fe47f51e750696d3b235fe005b98c1",
+        "8b43059ca46e0fbe4851a26d663f1787510e7aee13591ed6db82ddd99ad37b03"
+      ]
+    },
+    {
+      "dataset": "wine",
+      "seed": 29,
+      "nodes": 2,
+      "partition": "label_skew",
+      "train_records": 1103,
+      "test_records": 496,
+      "features": 11,
+      "methods": {
+        "cohortplane_fedavg": {
+          "n": 496,
+          "accuracy": 0.7076612903225806,
+          "brier": 0.17942756511678867,
+          "log_loss": 0.5335840768364919
+        },
+        "flower_fedavg": {
+          "n": 496,
+          "accuracy": 0.7076612903225806,
+          "brier": 0.17942756511678867,
+          "log_loss": 0.5335840768364919
+        },
+        "flower_fedadam": {
+          "n": 496,
+          "accuracy": 0.7298387096774194,
+          "brier": 0.1753790260372086,
+          "log_loss": 0.522932098975752
+        },
+        "centralized_gradient_descent": {
+          "n": 496,
+          "accuracy": 0.7076612903225806,
+          "brier": 0.18011942757118196,
+          "log_loss": 0.5335592320130553
+        }
+      },
+      "fedavg_max_parameter_difference": 1.1102230246251565e-16,
+      "site_file_sha256": [
+        "4ff0c9dcfea24dfa30d6db41f4f3c80edb39a2e89e2b66b37454cf3caed9bda1",
+        "390fa7bf76d0c34ce93eb85ce6cbd43ef61639e33cc0da7cdab797e2e7c5fb70"
+      ]
+    },
+    {
+      "dataset": "wine",
+      "seed": 29,
+      "nodes": 5,
+      "partition": "iid",
+      "train_records": 1103,
+      "test_records": 496,
+      "features": 11,
+      "methods": {
+        "cohortplane_fedavg": {
+          "n": 496,
+          "accuracy": 0.7096774193548387,
+          "brier": 0.18006286924978912,
+          "log_loss": 0.5333440039495388
+        },
+        "flower_fedavg": {
+          "n": 496,
+          "accuracy": 0.7096774193548387,
+          "brier": 0.18006286924978912,
+          "log_loss": 0.5333440039495388
+        },
+        "flower_fedadam": {
+          "n": 496,
+          "accuracy": 0.7217741935483871,
+          "brier": 0.17698887332884986,
+          "log_loss": 0.5269144885735277
+        },
+        "centralized_gradient_descent": {
+          "n": 496,
+          "accuracy": 0.7076612903225806,
+          "brier": 0.18011942757118202,
+          "log_loss": 0.5335592320130552
+        }
+      },
+      "fedavg_max_parameter_difference": 2.220446049250313e-16,
+      "site_file_sha256": [
+        "321fa30cd0e3a1c68aeddde37783238527a0af3e17e9f55b54d8dd60f3f372e8",
+        "9a832beb4ba809f4fada7aea6b5a3cf86241b645c84cd29a2c3404c90a52414b",
+        "1b23f6441d9d96247839237ca204c8daa3823a041989d312ebbe88167d40835d",
+        "04cc9dc71c8b18329bd9298c0c6b45274fd6f0e0646e539ee19e2d119fcddcff",
+        "a5cda9cd60b5a613682203e7b0d5161d446e9158fe779b6723fb68a4cbb2a9a2"
+      ]
+    },
+    {
+      "dataset": "wine",
+      "seed": 29,
+      "nodes": 5,
+      "partition": "label_skew",
+      "train_records": 1103,
+      "test_records": 496,
+      "features": 11,
+      "methods": {
+        "cohortplane_fedavg": {
+          "n": 496,
+          "accuracy": 0.7096774193548387,
+          "brier": 0.1797882143084956,
+          "log_loss": 0.5340674258024937
+        },
+        "flower_fedavg": {
+          "n": 496,
+          "accuracy": 0.7096774193548387,
+          "brier": 0.1797882143084956,
+          "log_loss": 0.5340674258024937
+        },
+        "flower_fedadam": {
+          "n": 496,
+          "accuracy": 0.7217741935483871,
+          "brier": 0.1760799560164904,
+          "log_loss": 0.5246383332662251
+        },
+        "centralized_gradient_descent": {
+          "n": 496,
+          "accuracy": 0.7076612903225806,
+          "brier": 0.18011942757118202,
+          "log_loss": 0.5335592320130552
+        }
+      },
+      "fedavg_max_parameter_difference": 1.1102230246251565e-16,
+      "site_file_sha256": [
+        "3c6318eb8f23a488fa3413f46f9f58921353f146fa8b73ad918ba30fe652352a",
+        "c1d8ea5d439b6e1d80205fa5949455d874a875aa67b0417de9a738e85968b550",
+        "95e4554a13b09cc42f18f4e4bae276c7956a43df35f7b26ccd6bf4623d444360",
+        "6077e62a1ae51beaf87fa12d8d5f65c4f28e4497eea48ba4fff5e5ec587f9b07",
+        "d69ae79bae7c6fd2ec39dc1991c5daf899789386ec95d064618985cedf592084"
+      ]
+    },
+    {
+      "dataset": "wine",
+      "seed": 47,
+      "nodes": 2,
+      "partition": "iid",
+      "train_records": 1133,
+      "test_records": 466,
+      "features": 11,
+      "methods": {
+        "cohortplane_fedavg": {
+          "n": 466,
+          "accuracy": 0.7188841201716738,
+          "brier": 0.1859039292698572,
+          "log_loss": 0.5487489105029985
+        },
+        "flower_fedavg": {
+          "n": 466,
+          "accuracy": 0.7188841201716738,
+          "brier": 0.1859039292698572,
+          "log_loss": 0.5487489105029985
+        },
+        "flower_fedadam": {
+          "n": 466,
+          "accuracy": 0.7124463519313304,
+          "brier": 0.18792955203620654,
+          "log_loss": 0.5554736022841477
+        },
+        "centralized_gradient_descent": {
+          "n": 466,
+          "accuracy": 0.7188841201716738,
+          "brier": 0.18569382100418502,
+          "log_loss": 0.5482454306049761
+        }
+      },
+      "fedavg_max_parameter_difference": 1.6653345369377348e-16,
+      "site_file_sha256": [
+        "0aaa06f57fb9a7121438c4349733d745d52df6f54b3b9722d52b7625cb4f4bad",
+        "d300f82f4d4adedb0d481617221879945b6593872791d05c50819351fd07a1a3"
+      ]
+    },
+    {
+      "dataset": "wine",
+      "seed": 47,
+      "nodes": 2,
+      "partition": "label_skew",
+      "train_records": 1133,
+      "test_records": 466,
+      "features": 11,
+      "methods": {
+        "cohortplane_fedavg": {
+          "n": 466,
+          "accuracy": 0.7188841201716738,
+          "brier": 0.1845944856737168,
+          "log_loss": 0.5461432163971127
+        },
+        "flower_fedavg": {
+          "n": 466,
+          "accuracy": 0.7188841201716738,
+          "brier": 0.1845944856737168,
+          "log_loss": 0.5461432163971127
+        },
+        "flower_fedadam": {
+          "n": 466,
+          "accuracy": 0.7145922746781116,
+          "brier": 0.18533211307940395,
+          "log_loss": 0.5483701886096466
+        },
+        "centralized_gradient_descent": {
+          "n": 466,
+          "accuracy": 0.7188841201716738,
+          "brier": 0.18569382100418502,
+          "log_loss": 0.5482454306049761
+        }
+      },
+      "fedavg_max_parameter_difference": 3.3306690738754696e-16,
+      "site_file_sha256": [
+        "efcb19944a8154ee7bcb3d3659edebd98fc4a1480af22beb4483b1a1025ef753",
+        "bd657e2b95aadef450c4fdb033f6611217b17940fa60aa660915b419eb43a52b"
+      ]
+    },
+    {
+      "dataset": "wine",
+      "seed": 47,
+      "nodes": 5,
+      "partition": "iid",
+      "train_records": 1133,
+      "test_records": 466,
+      "features": 11,
+      "methods": {
+        "cohortplane_fedavg": {
+          "n": 466,
+          "accuracy": 0.721030042918455,
+          "brier": 0.18584930795049545,
+          "log_loss": 0.5486139815593427
+        },
+        "flower_fedavg": {
+          "n": 466,
+          "accuracy": 0.721030042918455,
+          "brier": 0.18584930795049545,
+          "log_loss": 0.5486139815593427
+        },
+        "flower_fedadam": {
+          "n": 466,
+          "accuracy": 0.7060085836909872,
+          "brier": 0.18813699944183696,
+          "log_loss": 0.5560026052845431
+        },
+        "centralized_gradient_descent": {
+          "n": 466,
+          "accuracy": 0.7188841201716738,
+          "brier": 0.18569382100418502,
+          "log_loss": 0.5482454306049763
+        }
+      },
+      "fedavg_max_parameter_difference": 1.1102230246251565e-16,
+      "site_file_sha256": [
+        "38ae8aeceeab7ac3edad9c0c7a18f35ec151582c72fce7244f2743370cc65f28",
+        "2e69d698c06b7b1e6d232eebe5196df17c6ab6e399cfcb9ff02447ad1d5d6156",
+        "28f0d56353fcadb65f743f644e21af3309d52d6c4371471e8ef874c925cdaa62",
+        "0bcd5b45fe461f8b2aa63877397bde9b380ecec9ec7cf4ab850bf6f2b30b8ed4",
+        "fea5319e30e42a94d6a60300444b99448d9df364146ed9eae082090e01f761b3"
+      ]
+    },
+    {
+      "dataset": "wine",
+      "seed": 47,
+      "nodes": 5,
+      "partition": "label_skew",
+      "train_records": 1133,
+      "test_records": 466,
+      "features": 11,
+      "methods": {
+        "cohortplane_fedavg": {
+          "n": 466,
+          "accuracy": 0.7167381974248928,
+          "brier": 0.18477913168170143,
+          "log_loss": 0.5462930954641213
+        },
+        "flower_fedavg": {
+          "n": 466,
+          "accuracy": 0.7167381974248928,
+          "brier": 0.18477913168170143,
+          "log_loss": 0.5462930954641213
+        },
+        "flower_fedadam": {
+          "n": 466,
+          "accuracy": 0.7103004291845494,
+          "brier": 0.18585252384813333,
+          "log_loss": 0.5500482963648996
+        },
+        "centralized_gradient_descent": {
+          "n": 466,
+          "accuracy": 0.7188841201716738,
+          "brier": 0.18569382100418502,
+          "log_loss": 0.5482454306049763
+        }
+      },
+      "fedavg_max_parameter_difference": 1.1102230246251565e-16,
+      "site_file_sha256": [
+        "1c8128f972ea373507ab93340e26b634aaebf10c2bbb1bc8dafefa6c32de5522",
+        "ec76a7b8db39f0d94eab5406dba0093db5a848414330d39cfdb66e14f388f035",
+        "10b7bb622da3e90455949f41e54220ef92780550055139c452da547b22b1a948",
+        "db05ec7cf13bb75a171056ff64e4cb91b53f46d3cbad3c481a3aa9ef36468193",
+        "afa1536e9f9ea1a6d28f12d0bb3ce3534fdcc9d13cf108590d1c92d3bbce2041"
+      ]
+    }
+  ],
+  "source_sha256": {
+    "benchmarks/method_comparison.py": "56ae888f1aaea485cf4e6f8856513b6209cb2482f6d435e0c3b08f0d82400207",
+    "benchmarks/general.py": "33a2c445dbf3df10a4b5152353c12e47ff0272333671ef6c8ae64ff619e81805",
+    "src/cohortplane/node/kernels.py": "899f85cf0c4b9a7d5db146b1ea430605d1e464a9bdbdd092f2cca1589d7e5c0e",
+    "src/cohortplane/node/vector.py": "22ea68df4a560ca67d4fe78b694ea579c684666b407c9676134b4b00844a6685",
+    "src/cohortplane/control/service.py": "fbc1fe554481a4beb57df346f6b5732eb702ee6a50bc3ce4cad39dd9959ba745"
+  }
+}
