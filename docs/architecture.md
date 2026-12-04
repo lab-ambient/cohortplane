@@ -47,3 +47,7 @@ Evaluation sums compatible confusion counts and loss sums, then divides by total
 The supported controller is a single instance with a local SQLite WAL volume. Node datasets and journals are independent. Compose supplies separate control, A and B volumes; runtime nodes never mount control state or each other's data. Only the gateway and optional local inference ports bind to loopback. Bootstrap is trusted setup code with access to all new demo volumes; it is not a runtime worker.
 
 Horizontal controller replicas, Postgres migration, shared job queues and Kubernetes scheduling are production extensions, not implemented capabilities. Remote nodes can connect via HTTPS to one controller without inbound ports.
+
+## Evidence governance
+
+The [evidence subsystem](evidence.md) adds a protocol/core/HTTP adapter boundary above existing runs and local serving. Definitions and scopes bind signed jobs; completed evaluations generate evidence transactionally. Project policy and current dependency decisions gate every deployment resolution.

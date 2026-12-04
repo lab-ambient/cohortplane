@@ -9,6 +9,7 @@ The repository provides a working, self-hosted distributed research platform. It
 | Data boundary | Node-local paths, pinned hashes, local policy, schema/subject checks | Cross-site subject deduplication, institution connectors, richer data contracts |
 | Models | Immutable bounded logistic versions and lineage | Independently reviewed ONNX/PyTorch runners and model-specific contracts |
 | Evaluation | Per-node counts, pooled metrics, test splits, provenance | Additional tasks, confidence intervals, subgroup/privacy-aware reporting |
+| Evidence | Versioned measurement/cohort declarations, applicability scopes, per-site and pooled criteria, expiry/revocation, dependency graph, budgeted plans, project-wide serving enforcement | Verified cohort queries, attestation, learned test selection, statistical study design, clinical validation |
 | Training | Real multi-round FedAvg of bounded logistic models | Secure aggregation, differential privacy, robust aggregation, deep-model training |
 | Serving | Authorized node-local binary inference and deployment revocation | Autoscaling, latency budgets, batching, model rollout policies |
 | Apps | Enforced built-in capability modules | Independently deployed third-party applications and sandboxed plugins |

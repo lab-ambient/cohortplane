@@ -52,6 +52,8 @@ class Node:
             datasets.append(
                 {
                     "id": did,
+                    "measurement_id": source.get("measurement_id"),
+                    "cohort_id": source.get("cohort_id"),
                     "version": version,
                     "features": source["features"],
                     "synthetic": source.get("synthetic", False),

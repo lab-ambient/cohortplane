@@ -1,0 +1,35 @@
+{
+  "scope": "Public data on simulated sites. Version-only change deliberately invalidates evidence; not device validation or clinical proof.",
+  "before": {
+    "scope_id": "scope_0a7d4bf05ee24aa7a129",
+    "capability": "research-classification",
+    "status": "eligible",
+    "reasons": [],
+    "evidence_id": "evidence_73b262dbac4f4c23b9b2",
+    "expires_at": 1796977542.953152,
+    "next_action": "Use the governed deployment.",
+    "meaning": "Configured research criteria only; not clinical certification."
+  },
+  "after_revision": {
+    "scope_id": "scope_0a7d4bf05ee24aa7a129",
+    "capability": "research-classification",
+    "status": "blocked",
+    "reasons": [
+      "measurement_superseded"
+    ],
+    "evidence_id": "evidence_73b262dbac4f4c23b9b2",
+    "expires_at": 1796977542.953152,
+    "next_action": "Resolve dependency issues, then run a scoped evaluation.",
+    "meaning": "Configured research criteria only; not clinical certification."
+  },
+  "inference_statuses": [
+    200,
+    503,
+    200
+  ],
+  "current_scope_id": "scope_d3e7361da72a42b49481",
+  "strict_scope_id": "scope_2348e6dc784040809105",
+  "deployment_id": "deployment_d3f3f6b360d349838131",
+  "draft_plan_id": "plan_3d8ad91c61de4ebfac52",
+  "project_id": "project_29b8b0d6b4ed45179795"
+}

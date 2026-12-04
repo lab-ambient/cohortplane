@@ -45,16 +45,29 @@ async def main():
             async with ClientSession(read, write) as session:
                 await session.initialize()
                 listing = await session.list_tools()
-                assert {t.name for t in listing.tools} == {"list_resources", "inspect_run"}
+                assert {t.name for t in listing.tools} == {
+                    "list_resources",
+                    "inspect_run",
+                    "inspect_evidence",
+                    "check_capability",
+                }
                 result = await session.call_tool("list_resources", {"resource": "nodes"})
                 assert not result.isError
                 result = await session.call_tool("inspect_run", {"run_id": report["training_run"]})
                 assert not result.isError
+                result = await session.call_tool("inspect_evidence", {})
+                assert not result.isError
+                workspace = client.evidence_workspace()
+                if workspace["scope"]:
+                    result = await session.call_tool(
+                        "check_capability", {"scope_id": workspace["scope"][0]["id"]}
+                    )
+                    assert not result.isError
                 client.request("DELETE", client.resource("tokens/" + credential["id"]))
                 denied = await session.call_tool("list_resources", {"resource": "nodes"})
                 assert denied.isError
         print(
-            "MCP PASS: stdio negotiation, read-only catalog, node/run tools, immediate credential revocation."
+            "MCP PASS: stdio negotiation, read-only catalog, node/run/evidence tools, credential revocation."
         )
     finally:
         client.request("DELETE", client.resource("tokens/" + credential["id"]))

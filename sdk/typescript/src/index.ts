@@ -6,6 +6,7 @@ export type ModelSpec = {
   threshold: number;
 };
 export type RunSpec = {
+  scope_id?: string;
   name: string;
   operation: "evaluate" | "train";
   model_id: string;
@@ -73,4 +74,21 @@ export class Cohortplane {
       `/api/projects/${encodeURIComponent(this.project)}/runs/${encodeURIComponent(id)}/cancel`,
     );
   }
+  evidenceWorkspace<T>(): Promise<T> { return this.request("GET", this.evidencePath("evidence-workspace")); }
+  registerMeasurement<T>(spec: MeasurementSpec): Promise<T> { return this.request("POST", this.evidencePath("measurements"), spec); }
+  registerCohort<T>(spec: CohortSpec): Promise<T> { return this.request("POST", this.evidencePath("cohorts"), spec); }
+  registerScope<T>(spec: ScopeSpec): Promise<T> { return this.request("POST", this.evidencePath("scopes"), spec); }
+  capabilityDecision(scopeId: string): Promise<CapabilityDecision> { return this.request("GET", this.evidencePath(`scopes/${encodeURIComponent(scopeId)}/decision`)); }
+  planValidation<T>(name: string, scope_ids: string[], budget: number): Promise<T> { return this.request("POST", this.evidencePath("validation-plans"), {name, scope_ids, budget}); }
+  executePlan<T>(id: string): Promise<T> { return this.request("POST", this.evidencePath(`validation-plans/${encodeURIComponent(id)}/execute`)); }
+  setGovernance<T>(require_evidence: boolean): Promise<T> { return this.request("PUT", this.evidencePath("governance-policy"), {require_evidence}); }
+  deploy<T>(name: string, model_id: string, node_ids: string[], scope_id?: string): Promise<T> { return this.request("POST", this.evidencePath("deployments"), {name, model_id, node_ids, scope_id}); }
+  revokeEvidenceResource<T>(kind: "measurement"|"cohort"|"scope"|"evidence", id: string): Promise<T> { return this.request("POST", this.evidencePath(`evidence-resources/${kind}/${encodeURIComponent(id)}/revoke`)); }
+  private evidencePath(path: string): string { return `/api/projects/${encodeURIComponent(this.project)}/${path}`; }
+
 }
+
+export type MeasurementSpec = {name: string; device: string; firmware: string; fields: {name:string;unit:string;method:string;window_seconds:number}[]; supersedes?: string};
+export type CohortSpec = {name:string;definition:string;inclusion:string[];exclusion?:string[];supersedes?:string};
+export type ScopeSpec = {name:string;capability:string;model_id:string;measurement_id:string;cohort_id:string;dataset_id:string;node_ids:string[];rules:{metric:"accuracy"|"brier"|"log_loss";operator:"gte"|"lte";threshold:number}[];min_records_per_node?:number;valid_for_seconds?:number;priority?:number;cost_per_node?:number};
+export type CapabilityDecision = {scope_id:string;capability:string;status:"eligible"|"blocked";reasons:string[];evidence_id:string|null;expires_at:number|null;next_action:string;meaning:string};

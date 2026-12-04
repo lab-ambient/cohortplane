@@ -1,0 +1,45 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "scope_id": {
+      "anyOf": [
+        {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Scope Id"
+    },
+    "name": {
+      "pattern": "^[a-z][a-z0-9-]{1,47}$",
+      "title": "Name",
+      "type": "string"
+    },
+    "model_id": {
+      "maxLength": 80,
+      "title": "Model Id",
+      "type": "string"
+    },
+    "node_ids": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 32,
+      "minItems": 1,
+      "title": "Node Ids",
+      "type": "array"
+    }
+  },
+  "required": [
+    "name",
+    "model_id",
+    "node_ids"
+  ],
+  "title": "DeploymentInput",
+  "type": "object"
+}

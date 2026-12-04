@@ -98,6 +98,10 @@ def create_app(path):
             fail(403, "node_credential_required")
         return who["project"], who["node"]
 
+    from cohortplane.control.evidence_api import install
+
+    install(app, store, auth, require)
+
     @app.get("/healthz")
     def health():
         return {"status": "ok", "version": "0.1.0"}
@@ -342,6 +346,18 @@ def create_app(path):
             model = object_row(db, pid, "model", body.model_id)
             for nid in body.node_ids:
                 object_row(db, pid, "node", nid)
+            from cohortplane.control.evidence import governance
+
+            if governance(db, pid)["require_evidence"] and not body.scope_id:
+                fail(409, "governed_deployment_required")
+            if body.scope_id:
+                from cohortplane.control.evidence import assess
+
+                scope = object_row(db, pid, "scope", body.scope_id)
+                if scope["model_id"] != body.model_id or not set(body.node_ids) <= set(scope["node_ids"]):
+                    fail(409, "scope_deployment_mismatch")
+                if assess(db, pid, body.scope_id)["status"] != "eligible":
+                    fail(409, "evidence_required")
             did = Store.put(
                 db,
                 pid,
@@ -374,6 +390,24 @@ def create_app(path):
                 or not enabled(db, pid, "deploy")
             ):
                 fail(403, "deployment_unavailable")
+            from cohortplane.control.evidence import governance
+
+            if governance(db, pid)["require_evidence"] and not d.get("scope_id"):
+                fail(409, "governed_deployment_required")
+            if d.get("scope_id"):
+                from cohortplane.control.evidence import assess
+
+                decision = assess(db, pid, d["scope_id"])
+                if decision["status"] != "eligible":
+                    fail(409, "evidence_blocked: " + ", ".join(decision["reasons"]))
+                scope = object_row(db, pid, "scope", d["scope_id"])
+                d["evidence_gate"] = {
+                    **decision,
+                    "measurement_id": scope["measurement_id"],
+                    "cohort_id": scope["cohort_id"],
+                }
+            else:
+                d["evidence_gate"] = {"status": "unmanaged"}
             return d
 
     @app.get("/api/projects/{pid}/audit")

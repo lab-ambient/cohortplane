@@ -60,6 +60,9 @@ def execute(task, dataset, policy):
         raise NodeRefusal("policy_denied")
     if kind == "train" and not policy.get("allow_weight_export", False):
         raise NodeRefusal("policy_denied")
+    context = task.get("evidence_context")
+    if context and any(dataset.get(k) != context[k] for k in ["measurement_id", "cohort_id"]):
+        raise NodeRefusal("policy_denied")
     model = ModelSpec.model_validate(task["model"]).model_dump()
     if dataset["features"] != model["features"]:
         raise NodeRefusal("invalid_dataset")

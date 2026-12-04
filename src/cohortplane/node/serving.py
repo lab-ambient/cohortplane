@@ -27,11 +27,18 @@ def create_serving_app(node, inference_token):
             registered = node.request("GET", f"/api/node/deployments/{deployment}")
         except httpx.HTTPError as exc:
             raise HTTPException(503, "deployment_unavailable") from exc
+        gate = registered.get("evidence_gate", {"status": "unmanaged"})
+        if gate["status"] != "unmanaged":
+            if gate["status"] != "eligible" or any(
+                getattr(body, k) != gate[k] for k in ["measurement_id", "cohort_id"]
+            ):
+                raise HTTPException(409, "input_context_not_supported")
         model = ModelSpec.model_validate(registered["spec"]).model_dump()
         if digest(model) != registered["digest"] or set(body.features) != set(model["features"]):
             raise HTTPException(422, "feature_schema_mismatch")
         p = probability(model, [body.features[f] for f in model["features"]])
         return {
+            "evidence_gate": gate,
             "probability": p,
             "prediction": int(p >= model["threshold"]),
             "model_id": registered["model_id"],

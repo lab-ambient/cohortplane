@@ -1,3 +1,5 @@
+import * as evidenceUI from "./evidence.js";
+let selectedScope="";
 import * as journey from "./journey.js";
 import {icon, statusIcon} from "./icons.js";
 let workflowStage="train", selectedNode="", timelineRound, selectedJob="", onlyIssues=false;
@@ -19,6 +21,8 @@ let token = sessionStorage.getItem("cohortplane-token") || "",
   selectedRun = "",
   busy = false;
 const descriptions = {
+  evidence: "Connect measurement meaning, cohort definitions and evaluation evidence to runtime eligibility.",
+  validation: "Turn unresolved evidence into reviewable, budgeted evaluation jobs.",
   overview: "A shared workspace for distributed health AI research.",
   runs: "Trace every execution, from pinned input to permitted output.",
   nodes: "Data stays with the people who operate each node.",
@@ -29,6 +33,8 @@ const descriptions = {
   audit: "An ordered record of changes and execution decisions.",
 };
 const titles = {
+  evidence: "Evidence & applicability",
+  validation: "Validation plans",
   overview: "Train models where health data lives.",
   runs: "Runs",
   nodes: "Data nodes",
@@ -128,6 +134,7 @@ async function load() {
     kinds.map(async (k) => [k, await api(base() + "/" + k)]),
   );
   data = Object.fromEntries(results);
+  data.evidence = await api(base() + "/evidence-workspace");
 }
 async function refresh() {
   if (busy) return;
@@ -196,8 +203,10 @@ async function render() {
     return;
   }
   if (r === "overview") {
-    html = `<div id="workflow-root">${journey.workflow(data,workflowStage,writable(),admin())}</div>` + `<div id="comparison">${visuals.comparison(data, comparisonMetric, comparisonCohort)}</div><section class="section"><div class="section-head"><h2>Recent experiments</h2><a href="#runs">All runs</a></div>${runTable(data.runs.slice(0, 5))}</section>`;
+    html = evidenceUI.summary(data.evidence) + `<div id="workflow-root">${journey.workflow(data,workflowStage,writable(),admin())}</div>` + `<div id="comparison">${visuals.comparison(data, comparisonMetric, comparisonCohort)}</div><section class="section"><div class="section-head"><h2>Recent experiments</h2><a href="#runs">All runs</a></div>${runTable(data.runs.slice(0, 5))}</section>`;
   }
+  if (r === "evidence") html = evidenceUI.render(data,admin(),writable(),selectedScope);
+  if (r === "validation") html = evidenceUI.plans(data,writable());
   if (r === "runs") {
     html = `<div class="section-head"><h2>Experiment ledger</h2>${writable() ? button("New run", "form-run", "", "primary") : ""}</div>${runTable(data.runs)}<div class="run-analytics">${visuals.runStates(data)}<div id="comparison">${visuals.comparison(data, comparisonMetric, comparisonCohort)}</div></div>`;
   }
@@ -234,9 +243,9 @@ async function render() {
             data.deployments.map((d) =>
               row([
                 `<strong>${esc(d.name)}</strong><code>${esc(d.id)}</code>`,
-                esc(named("models", d.model_id)),
+                esc(named("models", d.model_id)) + `<br><small>${d.scope_id?"Evidence governed":"Unmanaged"}</small>`,
                 String(d.node_ids.length),
-                state(d.active ? "active" : "revoked"),
+                state(!d.active?"revoked":d.scope_id?(data.evidence.decisions.find(x=>x.scope_id===d.scope_id)?.status||"blocked"):data.evidence.governance.require_evidence?"blocked":"unmanaged"),
                 d.active && writable()
                   ? button("Revoke", "revoke-deployment", d.id)
                   : "",
@@ -329,11 +338,15 @@ function showForm(kind) {
     title = "Publish to nodes";
     fields = `<label>Deployment name<input name="name" required pattern="[a-z][a-z0-9-]{1,47}" placeholder="research-model"></label><label>Model<select name="model_id" required>${options("models")}</select></label>${checks()}`;
   }
+  if (["measurement","cohort","scope","plan"].includes(kind)) {
+    ({fields,title} = evidenceUI.form(kind,data));
+  }
   if (kind === "token") {
     title = "Issue a project credential";
     fields =
       '<label>Credential name<input name="name" required maxlength="80"></label><label>Role<select name="role"><option value="reader">Reader</option><option value="operator">Operator</option><option value="admin">Administrator</option></select></label>';
   }
+  if(kind==="deployment") fields += `<label class="wide">Evidence scope<select name="scope_id" ${data.evidence.governance.require_evidence?"required":""}><option value="">${data.evidence.governance.require_evidence?"Choose a required scope":"Unmanaged research deployment"}</option>${data.evidence.scope.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("")}</select></label>`;
   selectedRun="";
   $("main").classList.remove("inspecting-run");
   $("detail").hidden = false;
@@ -447,7 +460,12 @@ document.addEventListener("click", async (event) => {
       if (route() !== "runs") { history.replaceState(null, "", "#runs"); await render(); }
       return await inspect(id);
     }
+    if(a==="select-scope"){selectedScope=id;await render();document.querySelector(`[data-action="select-scope"][data-id="${CSS.escape(id)}"]`)?.focus({preventScroll:true});return;}
+    if(a==="evidence-run"){history.replaceState(null,"","#runs");await render();await inspect(id);return;}
     b.disabled = true;
+    if(a==="execute-plan") await api(base()+"/validation-plans/"+id+"/execute","POST",{});
+    if(a==="evidence-revoke") await api(base()+"/evidence-resources/"+id+"/revoke","POST",{});
+    if(a==="governance") await api(base()+"/governance-policy","PUT",{require_evidence:id==="true"});
     if (a === "cancel" || a === "retry")
       await api(base() + `/runs/${id}/${a}`, "POST");
     if (a === "node-toggle") {
@@ -484,6 +502,11 @@ document.addEventListener("submit", async (event) => {
   submit.disabled = true;
   try {
     let result;
+    if (["measurement","cohort","scope","plan"].includes(kind)) {
+      const endpoint=({measurement:"measurements",cohort:"cohorts",scope:"scopes",plan:"validation-plans"})[kind];
+      await api(base()+"/"+endpoint,"POST",evidenceUI.payload(kind,f));
+      if(kind==="plan") history.replaceState(null,"","#validation");
+    }
     if (kind === "project") {
       await api("/projects", "POST", { name: f.get("name") });
       project = "";
@@ -506,6 +529,7 @@ document.addEventListener("submit", async (event) => {
       await api(base() + "/deployments", "POST", {
         name: f.get("name"),
         model_id: f.get("model_id"),
+        scope_id: f.get("scope_id") || null,
         node_ids: f.getAll("nodes"),
       });
     if (kind === "run") {
@@ -577,7 +601,7 @@ setInterval(() => {
     token &&
     project &&
     !document.hidden &&
-    !document.activeElement?.closest("#detail, #workflow-root") &&
+    !document.activeElement?.closest("#detail, #workflow-root, .scope-layout, .definition-list, .validation-plan") &&
     !document.activeElement?.matches("[data-viz], [data-round]") &&
     !$("detail").querySelector("form") &&
     ["overview", "runs"].includes(route())

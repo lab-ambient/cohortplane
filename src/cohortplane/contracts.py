@@ -59,6 +59,8 @@ class NodeInput(Contract):
 
 
 class DatasetInfo(Contract):
+    measurement_id: str | None = Field(default=None, min_length=1, max_length=80)
+    cohort_id: str | None = Field(default=None, min_length=1, max_length=80)
     id: Slug
     version: str = Field(pattern=r"^[a-f0-9]{64}$")
     features: list[str] = Field(min_length=1, max_length=32)
@@ -73,6 +75,7 @@ class Heartbeat(Contract):
 
 
 class RunInput(Contract):
+    scope_id: str | None = Field(default=None, min_length=1, max_length=80)
     name: str = Field(min_length=1, max_length=100)
     operation: Literal["evaluate", "train"]
     model_id: str = Field(min_length=1, max_length=80)
@@ -123,12 +126,15 @@ class LeaseRenewal(Contract):
 
 
 class DeploymentInput(Contract):
+    scope_id: str | None = Field(default=None, min_length=1, max_length=80)
     name: Slug
     model_id: str = Field(max_length=80)
     node_ids: list[str] = Field(min_length=1, max_length=32)
 
 
 class PredictionInput(Contract):
+    measurement_id: str | None = Field(default=None, min_length=1, max_length=80)
+    cohort_id: str | None = Field(default=None, min_length=1, max_length=80)
     features: dict[str, Annotated[FiniteFloat, Field(ge=-10, le=10)]]
 
 

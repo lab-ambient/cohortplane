@@ -1,0 +1,136 @@
+{
+  "$defs": {
+    "EvidenceRule": {
+      "additionalProperties": false,
+      "properties": {
+        "metric": {
+          "enum": [
+            "accuracy",
+            "brier",
+            "log_loss"
+          ],
+          "title": "Metric",
+          "type": "string"
+        },
+        "operator": {
+          "enum": [
+            "gte",
+            "lte"
+          ],
+          "title": "Operator",
+          "type": "string"
+        },
+        "threshold": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Threshold",
+          "type": "number"
+        }
+      },
+      "required": [
+        "metric",
+        "operator",
+        "threshold"
+      ],
+      "title": "EvidenceRule",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "capability": {
+      "pattern": "^[a-z][a-z0-9-]{1,47}$",
+      "title": "Capability",
+      "type": "string"
+    },
+    "model_id": {
+      "maxLength": 80,
+      "minLength": 1,
+      "title": "Model Id",
+      "type": "string"
+    },
+    "measurement_id": {
+      "maxLength": 80,
+      "minLength": 1,
+      "title": "Measurement Id",
+      "type": "string"
+    },
+    "cohort_id": {
+      "maxLength": 80,
+      "minLength": 1,
+      "title": "Cohort Id",
+      "type": "string"
+    },
+    "dataset_id": {
+      "pattern": "^[a-z][a-z0-9-]{1,47}$",
+      "title": "Dataset Id",
+      "type": "string"
+    },
+    "node_ids": {
+      "items": {
+        "maxLength": 80,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 32,
+      "minItems": 1,
+      "title": "Node Ids",
+      "type": "array"
+    },
+    "rules": {
+      "items": {
+        "$ref": "#/$defs/EvidenceRule"
+      },
+      "maxItems": 10,
+      "minItems": 1,
+      "title": "Rules",
+      "type": "array"
+    },
+    "min_records_per_node": {
+      "default": 10,
+      "maximum": 10000,
+      "minimum": 5,
+      "title": "Min Records Per Node",
+      "type": "integer"
+    },
+    "valid_for_seconds": {
+      "default": 86400,
+      "maximum": 31536000,
+      "minimum": 60,
+      "title": "Valid For Seconds",
+      "type": "integer"
+    },
+    "priority": {
+      "default": 50,
+      "maximum": 100,
+      "minimum": 1,
+      "title": "Priority",
+      "type": "integer"
+    },
+    "cost_per_node": {
+      "default": 1,
+      "maximum": 10000,
+      "minimum": 1,
+      "title": "Cost Per Node",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "name",
+    "capability",
+    "model_id",
+    "measurement_id",
+    "cohort_id",
+    "dataset_id",
+    "node_ids",
+    "rules"
+  ],
+  "title": "ScopeInput",
+  "type": "object"
+}

@@ -56,6 +56,7 @@ def enqueue(db, project, rid, run, model):
     for node in run["node_ids"]:
         job = {
             "operation": run["operation"],
+            "evidence_context": run.get("evidence_context"),
             "model": model,
             "model_digest": digest(model),
             "dataset_id": run["dataset_id"],
@@ -82,6 +83,9 @@ def create_run(db, project, actor, spec, key=None):
             return old["run"]
     if not enabled(db, project, spec.operation):
         fail(403, "app_disabled")
+    from cohortplane.control.evidence import validate_run
+
+    evidence_context = validate_run(db, project, spec) if spec.scope_id else None
     model = object_row(db, project, "model", spec.model_id)
     versions = {}
     provenance = {}
@@ -102,6 +106,7 @@ def create_run(db, project, actor, spec, key=None):
         }
     body = {
         **raw,
+        "evidence_context": evidence_context,
         "datasets": versions,
         "dataset_provenance": provenance,
         "round": 1,
@@ -169,7 +174,12 @@ def advance(db, project, rid):
             run["output_model_id"] = register_model(
                 db, project, run["name"] + " / trained", spec, {"run_id": rid, "parent": run["model_id"]}
             )
+    if run["status"] == "succeeded":
+        run["completed_at"] = time.time()
     update(db, rid, run)
+    from cohortplane.control.evidence import record_result
+
+    record_result(db, project, rid, run)
     Store.audit(db, project, "scheduler", "run." + run["status"], rid, {"round": run["round"]})
 
 

@@ -16,7 +16,7 @@ docker compose up --build -d
 
 Open [the console](http://127.0.0.1:8788). Retrieve the owner credential locally with `docker compose exec control cat /state/owner.token`, and paste it into the sign-in form. Two independent nodes announce synthetic datasets and a baseline model is registered automatically. Launch an evaluation or a multi-round training run from **Runs**. Select the trained model for a subsequent evaluation or deployment.
 
-The console is English and includes Overview, Runs, Nodes, Models, Deployments, Applications, Access and Audit. Node containers mount only their own data volume; neither node receives the controller database, the other node's dataset, or the Docker socket.
+The console is English and includes Overview, Evidence, Validation, Runs, Nodes, Models, Deployments, Applications, Access and Audit. Node containers mount only their own data volume; neither node receives the controller database, the other node's dataset, or the Docker socket.
 
 ## Develop and reproduce the public-data run
 
@@ -42,6 +42,16 @@ The public experiment uses UCI WDBC: 569 records partitioned into two simulated 
 - Authenticated local inference with deployment revocation checked on every request.
 - Capability modules for evaluation, training and serving; Python/TypeScript SDKs, CLI and optional MCP bridge.
 - Durable SQLite state, hash-chained audit events, backup command and reproducible deployment.
+
+## Evidence-driven model use
+
+Version measurement and cohort definitions, bind model applicability to explicit criteria, plan validation within a budget, and enforce current evidence on every governed prediction. Project-wide enforcement prevents unmanaged deployments from bypassing the gate.
+
+```sh
+uv run python scripts/evidence_demo.py --directory .state/evidence-demo --port 8800 --inference-port 8801
+```
+
+The public-data demonstration verifies **allow → invalidate → block → revalidate → allow**, including per-site checks and a deliberately failing scope. [Protocol, API, trust boundaries and reproduction](docs/evidence.md).
 
 ## Architecture and measured evidence
 

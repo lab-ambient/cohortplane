@@ -3,6 +3,34 @@
     "DatasetInfo": {
       "additionalProperties": false,
       "properties": {
+        "measurement_id": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Measurement Id"
+        },
+        "cohort_id": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cohort Id"
+        },
         "id": {
           "pattern": "^[a-z][a-z0-9-]{1,47}$",
           "title": "Id",

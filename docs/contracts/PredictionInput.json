@@ -1,0 +1,47 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "measurement_id": {
+      "anyOf": [
+        {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Measurement Id"
+    },
+    "cohort_id": {
+      "anyOf": [
+        {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cohort Id"
+    },
+    "features": {
+      "additionalProperties": {
+        "maximum": 10,
+        "minimum": -10,
+        "type": "number"
+      },
+      "title": "Features",
+      "type": "object"
+    }
+  },
+  "required": [
+    "features"
+  ],
+  "title": "PredictionInput",
+  "type": "object"
+}

@@ -52,9 +52,44 @@ class Client:
     def cancel(self, run_id):
         return self.request("POST", self.resource(f"runs/{run_id}/cancel"))
 
-    def deploy(self, name, model_id, node_ids):
+    def deploy(self, name, model_id, node_ids, scope_id=None):
         return self.request(
             "POST",
             self.resource("deployments"),
-            json={"name": name, "model_id": model_id, "node_ids": node_ids},
+            json={"name": name, "model_id": model_id, "node_ids": node_ids, "scope_id": scope_id},
         )
+
+    def evidence_workspace(self):
+        return self.request("GET", self.resource("evidence-workspace"))
+
+    def register_measurement(self, spec):
+        return self.request("POST", self.resource("measurements"), json=spec)
+
+    def register_cohort(self, spec):
+        return self.request("POST", self.resource("cohorts"), json=spec)
+
+    def register_scope(self, spec):
+        return self.request("POST", self.resource("scopes"), json=spec)
+
+    def capability_decision(self, scope_id):
+        return self.request("GET", self.resource(f"scopes/{scope_id}/decision"))
+
+    def plan_validation(self, name, scope_ids, budget):
+        return self.request(
+            "POST",
+            self.resource("validation-plans"),
+            json={"name": name, "scope_ids": scope_ids, "budget": budget},
+        )
+
+    def execute_plan(self, plan_id):
+        return self.request("POST", self.resource(f"validation-plans/{plan_id}/execute"))
+
+    def set_governance(self, require_evidence):
+        return self.request(
+            "PUT", self.resource("governance-policy"), json={"require_evidence": require_evidence}
+        )
+
+    def revoke_evidence_resource(self, kind, oid):
+        if kind not in {"measurement", "cohort", "scope", "evidence"}:
+            raise ValueError("Unsupported evidence resource")
+        return self.request("POST", self.resource(f"evidence-resources/{kind}/{oid}/revoke"))

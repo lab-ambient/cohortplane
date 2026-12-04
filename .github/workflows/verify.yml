@@ -24,6 +24,10 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: uv run python scripts/demo.py
       - run: node tests/browser.mjs
+      - run: uv run python scripts/evidence_demo.py --directory .state/evidence-ci --port 8800 --inference-port 8801
+      - run: node tests/evidence-browser.mjs
+        env:
+          COHORTPLANE_DEMO: .state/evidence-ci
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

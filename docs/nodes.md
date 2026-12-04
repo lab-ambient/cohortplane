@@ -48,3 +48,7 @@ cohortplane inference --config /private/node.json --token-file /private/inferenc
 ```
 
 Call `POST http://127.0.0.1:8790/predict/{deployment_id}` with that inference bearer token and `{"features":{"radius":0.5,"texture":0.2}}`. The complete feature set must match the model. The response includes probability, thresholded prediction, model ID and digest. This is a model output, not a diagnosis. The node must be listed in the active deployment and be able to reach the controller.
+
+## Measurement bindings
+
+Dataset entries may declare `measurement_id` and `cohort_id`. Scoped evaluation requires exact agreement with those local bindings and the advertised dataset identity. Update node configuration and restart/reannounce after registering replacement definitions. See [the evidence lifecycle](evidence.md).

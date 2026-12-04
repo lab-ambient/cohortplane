@@ -1,0 +1,14 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "require_evidence": {
+      "title": "Require Evidence",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "require_evidence"
+  ],
+  "title": "GovernanceInput",
+  "type": "object"
+}

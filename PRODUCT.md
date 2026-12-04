@@ -10,3 +10,7 @@ Initial supported model is bounded binary logistic regression over numeric featu
 
 ## Visual authority
 Inherit Lab Ambient's porcelain, graphite, slate, Manrope and fine rules from Somafold/Kerneloom. New identity: connected planes, distinct from Somafold folded S. Operate mode: launch an experiment, inspect node results, and understand why a job failed. No invented metrics or fake live activity.
+
+## Evidence-driven execution
+
+Implemented applicability scopes connect versioned measurement and declared cohort definitions, actual node evaluations, budgeted validation plans and runtime deployment gates. Evidence and Validation are operator workspaces; all user-facing copy remains English. Deterministic planning and declared membership must not be presented as learned experimental design or verified clinical validity.

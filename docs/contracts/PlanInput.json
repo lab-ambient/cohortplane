@@ -1,0 +1,35 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "scope_ids": {
+      "items": {
+        "maxLength": 80,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 32,
+      "minItems": 1,
+      "title": "Scope Ids",
+      "type": "array"
+    },
+    "budget": {
+      "maximum": 320000,
+      "minimum": 1,
+      "title": "Budget",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "name",
+    "scope_ids",
+    "budget"
+  ],
+  "title": "PlanInput",
+  "type": "object"
+}

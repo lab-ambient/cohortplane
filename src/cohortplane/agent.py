@@ -26,7 +26,27 @@ def build_server(client, writes=False):
         """Inspect one run's aggregate results, lineage and node execution states."""
         return client.run(run_id)
 
+    @server.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False))
+    def inspect_evidence() -> dict:
+        """Inspect definitions, evidence, validation plans and current capability decisions."""
+        return client.evidence_workspace()
+
+    @server.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False))
+    def check_capability(scope_id: str) -> dict:
+        """Check configured research eligibility; never interpret this as clinical certification."""
+        return client.capability_decision(scope_id)
+
     if writes:
+
+        @server.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False))
+        def plan_validation(name: str, scope_ids: list[str], budget: int) -> dict:
+            """Create a budgeted draft. Does not launch jobs. Requires user authorization."""
+            return client.plan_validation(name, scope_ids, budget)
+
+        @server.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False))
+        def execute_validation(plan_id: str) -> dict:
+            """Launch a reviewed validation plan. Requires operator access and user authorization."""
+            return client.execute_plan(plan_id)
 
         @server.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False))
         def submit_run(spec: RunInput, idempotency_key: str) -> dict:

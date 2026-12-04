@@ -29,3 +29,7 @@ Hash-chained audit events detect edits when compared with an independently retai
 Perform an independent security review, define the disclosure agreement, establish identity and key lifecycle requirements, enforce TLS and network restrictions, use encrypted volumes and backups, and decide whether stronger privacy mechanisms are necessary. No HIPAA, GDPR, clinical-device or institutional compliance claim is made by this repository.
 
 The local Compose demonstration uses explicit development HTTP on its internal network. Do not expose those ports publicly without an appropriately configured TLS/authentication perimeter. The bootstrap owner credential is powerful: use project-scoped credentials for SDKs and agents.
+
+## Evidence trust
+
+[Evidence governance](evidence.md) does not attest measurements, cohort membership or node honesty. Context IDs are trusted declarations. Project enforcement is opt-in for backward compatibility; require evidence to block unmanaged deployments. Content digests are not clinical proof.

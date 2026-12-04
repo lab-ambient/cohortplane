@@ -1,0 +1,92 @@
+{
+  "$defs": {
+    "MeasurementField": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "pattern": "^[a-z][a-z0-9_]{0,47}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "unit": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Unit",
+          "type": "string"
+        },
+        "method": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Method",
+          "type": "string"
+        },
+        "window_seconds": {
+          "maximum": 31536000,
+          "minimum": 1,
+          "title": "Window Seconds",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "unit",
+        "method",
+        "window_seconds"
+      ],
+      "title": "MeasurementField",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "device": {
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Device",
+      "type": "string"
+    },
+    "firmware": {
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Firmware",
+      "type": "string"
+    },
+    "fields": {
+      "items": {
+        "$ref": "#/$defs/MeasurementField"
+      },
+      "maxItems": 32,
+      "minItems": 1,
+      "title": "Fields",
+      "type": "array"
+    },
+    "supersedes": {
+      "anyOf": [
+        {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Supersedes"
+    }
+  },
+  "required": [
+    "name",
+    "device",
+    "firmware",
+    "fields"
+  ],
+  "title": "MeasurementInput",
+  "type": "object"
+}

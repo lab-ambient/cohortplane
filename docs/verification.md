@@ -86,3 +86,11 @@ SITE_URL=https://lab-ambient.github.io/cohortplane/ node tests/site-browser.mjs
 ```
 
 The console journey browser checks, visual/journey data checks and 15 Python tests also passed after the ownership update. The existing Starlette/httpx deprecation warning remains.
+
+## Evidence lifecycle acceptance
+
+`tests/test_evidence.py` covers dependency supersession, expiry, latest-evidence revocation, dataset changes, exact run binding, per-site failure despite a passing pooled score, budget exclusions, stale-plan rollback, idempotent launch, project enforcement, cross-project isolation, reader denial and strict contracts. The complete backend suite contains 22 tests at this revision.
+
+Run `uv run python scripts/evidence_demo.py` in a fresh directory for the public-data allow/block/revalidate lifecycle. Then run `node tests/evidence-browser.mjs` (Playwright required); it defaults to that demo on port 8800. It creates actual definitions and plans, launches evaluations, navigates to source runs, checks required deployment scope and checks 320/390/1440 layouts. Set `COHORTPLANE_URL` and `COHORTPLANE_DEMO` for another disposable instance. CI includes this lifecycle and browser flow.
+
+The recorded lifecycle proves policy invalidation and recovery, not greater predictive accuracy or clinical validity. The planner is deterministic and uses operator estimates.

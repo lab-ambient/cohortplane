@@ -1,0 +1,59 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "definition": {
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Definition",
+      "type": "string"
+    },
+    "inclusion": {
+      "items": {
+        "maxLength": 300,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 20,
+      "minItems": 1,
+      "title": "Inclusion",
+      "type": "array"
+    },
+    "exclusion": {
+      "items": {
+        "maxLength": 300,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 20,
+      "title": "Exclusion",
+      "type": "array"
+    },
+    "supersedes": {
+      "anyOf": [
+        {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Supersedes"
+    }
+  },
+  "required": [
+    "name",
+    "definition",
+    "inclusion"
+  ],
+  "title": "CohortInput",
+  "type": "object"
+}

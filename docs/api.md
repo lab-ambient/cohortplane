@@ -55,4 +55,8 @@ uv run --extra agent python -m cohortplane.agent \
   --project project_ID --token-file /private/project-reader.token
 ```
 
-The stdio bridge exposes `list_resources` and `inspect_run`. It uses the official MCP Python SDK v1, pinned by the lockfile. `--allow-writes` additionally exposes `submit_run` and `cancel_run`; the gateway still requires operator permissions. Prefer a project reader credential unless writes are needed. Tool descriptions require caller authorization before mutations; this flag is capability exposure, not approval of any individual future action. No external credential is embedded in a tool description or result.
+The stdio bridge exposes `list_resources`, `inspect_run`, `inspect_evidence` and `check_capability`. It uses the official MCP Python SDK v1, pinned by the lockfile. `--allow-writes` additionally exposes `submit_run`, `cancel_run`, `plan_validation` and `execute_validation`; the gateway still requires operator permissions. Prefer a project reader credential unless writes are needed. Tool descriptions require caller authorization before mutations; this flag is capability exposure, not approval of any individual future action. No external credential is embedded in a tool description or result.
+
+## Evidence infrastructure
+
+[Evidence protocol and routes](evidence.md) covers definitions, scope decisions, budgeted plans, governance and per-request enforcement. Both SDKs expose these operations.
