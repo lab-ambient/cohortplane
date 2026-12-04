@@ -1,12 +1,12 @@
 # Cohortplane
 
-**Distributed AI infrastructure by Lab Ambient.**
+**The evidence and deployment control plane by Lab Ambient.**
 
 [Product website](https://lab-ambient.github.io/cohortplane/) · [Platform](https://lab-ambient.github.io/cohortplane/platform.html) · [Competitive landscape](docs/research/competitive-landscape.md)
 
-Self-hosted infrastructure for distributed AI evaluation, federated training and node-local inference. One control plane coordinates independent data nodes through signed tasks and explicit output policies.
+A self-hosted control plane connecting distributed model evaluation, evidence validity and governed deployment. One control plane coordinates independent data nodes through signed tasks and explicit output policies.
 
-Cohortplane is separate from Somafold. Its core objects are models, nodes, experiments and deployments—not personal health dashboards. The architecture draws on EveryApp's gateway, declarative capability and developer-tooling principles, adapted to numerical workloads and independent data owners.
+Cohortplane is separate from Somafold. Its core objects are models, nodes, experiments, evidence and deployments. The architecture draws on EveryApp's gateway, declarative capability and developer-tooling principles, adapted to numerical workloads and independent data owners.
 
 ## Run the complete local network
 
@@ -33,7 +33,7 @@ The public experiment uses UCI WDBC: 569 records partitioned into two simulated 
 
 ## What works
 
-- Project isolation; reader, operator, administrator and node credentials; immediate credential revocation.
+- Project isolation; reader, operator, administrator and node credentials; credential revocation enforced on subsequent authentication checks.
 - Independently deployed, outbound-polling nodes with private dataset configuration and local policy.
 - Immutable model specifications and pinned dataset hashes.
 - Signed, node-bound leases; atomic claims; bounded retries; idempotent submissions and completion; cancellation.
@@ -45,7 +45,7 @@ The public experiment uses UCI WDBC: 569 records partitioned into two simulated 
 
 ## Evidence-driven model use
 
-Version measurement and cohort definitions, bind model applicability to explicit criteria, plan validation within a budget, and enforce current evidence on every governed prediction. Project-wide enforcement prevents unmanaged deployments from bypassing the gate.
+Version measurement and cohort definitions, bind model applicability to explicit criteria, plan validation within a budget, and enforce current evidence on every governed prediction. When enabled, project-wide enforcement prevents unmanaged deployments from bypassing the gate. Checks use recorded control-plane state; node data changes become visible after reporting, and in-flight requests are not retroactively cancelled.
 
 ```sh
 uv run python scripts/evidence_demo.py --directory .state/evidence-demo --port 8800 --inference-port 8801

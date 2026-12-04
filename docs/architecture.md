@@ -11,7 +11,7 @@ flowchart LR
     B[Node B] -->|claim / heartbeat / aggregate| API
     A --- DA[(Private dataset A)]
     B --- DBB[(Private dataset B)]
-    APP[Health application] -->|authorized prediction| IA[Node-local inference]
+    APP[Client application] -->|authorized prediction| IA[Node-local inference]
     IA -->|resolve deployment| API
 ```
 
@@ -50,7 +50,7 @@ Horizontal controller replicas, Postgres migration, shared job queues and Kubern
 
 ## Evidence governance
 
-The [evidence subsystem](evidence.md) adds a protocol/core/HTTP adapter boundary above existing runs and local serving. Definitions and scopes bind signed jobs; completed evaluations generate evidence transactionally. Project policy and current dependency decisions gate every deployment resolution.
+The [evidence subsystem](evidence.md) adds a protocol/core/HTTP adapter boundary above existing runs and local serving. Definitions and scopes bind signed jobs; completed evaluations generate evidence transactionally. Project governance is checked during deployment resolution; scoped deployments also require eligible evidence. Unscoped deployments remain possible unless governance requires evidence. Checks use the controller snapshot and reported node metadata, not remote attestation or cancellation of in-flight predictions.
 
 ## Read concurrency and numeric execution
 

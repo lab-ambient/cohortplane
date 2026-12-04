@@ -1,6 +1,6 @@
 # Cohortplane
 
-A self-hosted control plane for distributed AI evaluation, bounded federated logistic training and node-local inference. Model teams coordinate work across independent data owners. Nodes retain raw records and enforce local policy. Somafold is a possible client, not a dependency.
+A self-hosted control plane connecting distributed model evaluation, evidence validity and governed deployment. The current runtime supports bounded federated logistic training and node-local inference. Model teams coordinate work across independent data owners. Nodes retain raw records and enforce local policy. Somafold is a possible client, not a dependency.
 
 ## Product contract
 English developer console, Python/TypeScript SDKs, CLI, authenticated HTTP API, durable jobs, signed leases, independently running outbound-polling nodes, immutable model versions, application manifests, aggregate-only result schemas and audit trail. Synthetic examples demonstrate infrastructure, not clinical performance. No arbitrary remote code execution; operators install trusted kernels.
@@ -18,3 +18,7 @@ Implemented applicability scopes connect versioned measurement and declared coho
 ## Domain-neutral infrastructure
 
 Cohortplane serves teams coordinating tabular AI across independent data owners. Health is one example domain alongside document authentication and product quality. Core policy, scheduling, evidence and serving have no clinical dependency. Generic record IDs retain the legacy subject_id format for compatibility. The shipped runtime is bounded logistic binary classification, with optional trusted NumPy training acceleration. It is not an arbitrary-model runtime. The Experiments site page publishes reproducible measured results and explicit test boundaries, with English interactive comparisons in the existing visual system.
+
+## Release positioning
+
+Audience: model teams working across independent data owners. Promise: evaluate locally, track where evidence applies, and enforce that recorded evidence when resolving scoped deployments. Category: self-hosted evidence and deployment control plane. Current strengths are integrated contracts and enforcement, not an exclusive learning algorithm or proven overall competitive lead. Do not describe this research release as general-purpose or enterprise-complete.
