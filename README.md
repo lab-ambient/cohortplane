@@ -43,6 +43,10 @@ The public experiment uses UCI WDBC: 569 records partitioned into two simulated 
 - Capability modules for evaluation, training and serving; Python/TypeScript SDKs, CLI and optional MCP bridge.
 - Durable SQLite state, hash-chained audit events, backup command and reproducible deployment.
 
+## Architecture and measured evidence
+
+[Architecture, language decisions and experiments](docs/research/architecture-and-performance.md) records 20 matched Flower aggregation cases, Python/NumPy/Go kernel timings and five real controller-restart trials. Raw results and reproduction scripts are included. These are bounded experiments, not a claim of overall superiority.
+
 ## Scope and trust
 
 This release executes **trusted, bounded logistic kernels** over numeric feature tables. It does not accept uploaded Python, pickle, arbitrary containers or remote shell commands. It is a working research platform foundation, not an arbitrary-model execution sandbox or a finished hospital production system.

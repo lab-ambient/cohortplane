@@ -1,0 +1,145 @@
+{
+  "scope": "Five sequential loopback trials. Real separate gateway process and HTTP; node execution driven synchronously, without the production idle polling sleep. Abrupt failure between rounds, not in-flight transaction or disk failure. No competitor recovery test.",
+  "trials": [
+    {
+      "trial": 0,
+      "results": {
+        "uninterrupted": {
+          "wall_ms": 84.92012500937562,
+          "restart_to_health_ms": null,
+          "completed_jobs": 12,
+          "preserved_completed_jobs": 2,
+          "weights": [
+            3.5955080424730332,
+            1.8534354932015527
+          ],
+          "intercept": 0.09254746795357341
+        },
+        "controller_sigkill_after_round_1": {
+          "wall_ms": 238.90191699319985,
+          "restart_to_health_ms": 151.57100000942592,
+          "completed_jobs": 12,
+          "preserved_completed_jobs": 2,
+          "weights": [
+            3.5955080424730332,
+            1.8534354932015527
+          ],
+          "intercept": 0.09254746795357341
+        }
+      },
+      "recovered_model_exactly_matches": true
+    },
+    {
+      "trial": 1,
+      "results": {
+        "uninterrupted": {
+          "wall_ms": 87.56820901180618,
+          "restart_to_health_ms": null,
+          "completed_jobs": 12,
+          "preserved_completed_jobs": 2,
+          "weights": [
+            3.5955080424730332,
+            1.8534354932015527
+          ],
+          "intercept": 0.09254746795357341
+        },
+        "controller_sigkill_after_round_1": {
+          "wall_ms": 238.4399580041645,
+          "restart_to_health_ms": 151.86525000899564,
+          "completed_jobs": 12,
+          "preserved_completed_jobs": 2,
+          "weights": [
+            3.5955080424730332,
+            1.8534354932015527
+          ],
+          "intercept": 0.09254746795357341
+        }
+      },
+      "recovered_model_exactly_matches": true
+    },
+    {
+      "trial": 2,
+      "results": {
+        "uninterrupted": {
+          "wall_ms": 99.60237500490621,
+          "restart_to_health_ms": null,
+          "completed_jobs": 12,
+          "preserved_completed_jobs": 2,
+          "weights": [
+            3.5955080424730332,
+            1.8534354932015527
+          ],
+          "intercept": 0.09254746795357341
+        },
+        "controller_sigkill_after_round_1": {
+          "wall_ms": 244.65524998959154,
+          "restart_to_health_ms": 151.59612499701325,
+          "completed_jobs": 12,
+          "preserved_completed_jobs": 2,
+          "weights": [
+            3.5955080424730332,
+            1.8534354932015527
+          ],
+          "intercept": 0.09254746795357341
+        }
+      },
+      "recovered_model_exactly_matches": true
+    },
+    {
+      "trial": 3,
+      "results": {
+        "uninterrupted": {
+          "wall_ms": 93.83995800453704,
+          "restart_to_health_ms": null,
+          "completed_jobs": 12,
+          "preserved_completed_jobs": 2,
+          "weights": [
+            3.5955080424730332,
+            1.8534354932015527
+          ],
+          "intercept": 0.09254746795357341
+        },
+        "controller_sigkill_after_round_1": {
+          "wall_ms": 236.4919160027057,
+          "restart_to_health_ms": 149.12395800638478,
+          "completed_jobs": 12,
+          "preserved_completed_jobs": 2,
+          "weights": [
+            3.5955080424730332,
+            1.8534354932015527
+          ],
+          "intercept": 0.09254746795357341
+        }
+      },
+      "recovered_model_exactly_matches": true
+    },
+    {
+      "trial": 4,
+      "results": {
+        "uninterrupted": {
+          "wall_ms": 88.18970900028944,
+          "restart_to_health_ms": null,
+          "completed_jobs": 12,
+          "preserved_completed_jobs": 2,
+          "weights": [
+            3.5955080424730332,
+            1.8534354932015527
+          ],
+          "intercept": 0.09254746795357341
+        },
+        "controller_sigkill_after_round_1": {
+          "wall_ms": 235.0495409918949,
+          "restart_to_health_ms": 146.24541699595284,
+          "completed_jobs": 12,
+          "preserved_completed_jobs": 2,
+          "weights": [
+            3.5955080424730332,
+            1.8534354932015527
+          ],
+          "intercept": 0.09254746795357341
+        }
+      },
+      "recovered_model_exactly_matches": true
+    }
+  ]
+}

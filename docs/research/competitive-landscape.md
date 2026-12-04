@@ -4,7 +4,7 @@ Reviewed December 4, 2026. This is a documentation comparison, not a performance
 
 ## Current conclusion
 
-Cohortplane is an early, focused research control plane. It does not currently outperform the established federated learning ecosystem overall. Its implemented runtime supports bounded binary logistic regression over numeric tables. No controlled cross-framework benchmark has been run.
+Cohortplane is an early, focused research control plane. It does not currently outperform the established federated learning ecosystem overall. Its implemented runtime supports bounded binary logistic regression over numeric tables. No full-runtime cross-framework performance benchmark has been run. A matched Flower aggregation experiment and language microbenchmarks are now recorded in [Architecture and measured evidence](architecture-and-performance.md); they establish numerical equivalence and a kernel optimization opportunity, not platform superiority.
 
 | Platform | Documented scope | Implication for Cohortplane |
 | --- | --- | --- |
