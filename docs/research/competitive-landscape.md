@@ -14,6 +14,8 @@ Cohortplane is an early, focused research control plane. It does not currently o
 
 Documentation lists capabilities, not independent certification of security, usability or performance. Configuration, feature maturity and threat models must be checked before adoption.
 
+See the [code-level architectural review](architectural-position.md) for the evidence-to-serving integration, snapshot semantics, measured lookup optimization and explicit limitations. Flower’s documented audit logging is an Enterprise feature; our local MIT-licensed audit log is not equivalent enterprise audit functionality.
+
 ## What exists in Cohortplane
 
 - One console follows nodes, dataset versions, runs, round jobs, immutable model ancestry, evaluations and deployments.

@@ -13,3 +13,6 @@
 - [Implemented scope and production gates](status.md)
 - [Public-data experiment](research/public-data.md)
 - [Verification](verification.md)
+
+- [Architectural strengths, competitor overlap and limits](research/architectural-position.md)
+- [Evidence lookup optimization, costs and future comparison gates](research/optimization-plan.md)

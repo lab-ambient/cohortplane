@@ -32,3 +32,7 @@ See [the full method and reproduction commands](../docs/research/general-infrast
 ## Paired methods and equivalent policy rules
 
 `method_comparison.py` executes actual Flower FedAvg/FedAdam strategies against the byte-identical site files generated for Cohortplane, plus centralized gradient descent at the same training-pass budget. `policy_comparison.py` executes Cohortplane decisions and MLflow validation against equivalent rules; the metadata adapter is explicitly custom code. Install the isolated comparison lock and follow [reproduction and attribution](../docs/research/fair-comparison.md). Neither script ranks unmatched runtime timings.
+
+### Evidence lookup scaling
+
+`uv run --extra dev --extra accelerated python benchmarks/evidence_lookup.py` compares the previous history scan with indexed selection through the same authenticated in-process decision route. It uses synthetic fixtures, alternating order and 30 measured requests per size, plus separate batch-write trials. Results go to `.state/evidence-lookup.json`; no website data is changed. This is an internal optimization experiment, not a competing-product benchmark. See [the measurements and tradeoffs](../docs/research/optimization-plan.md).

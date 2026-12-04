@@ -1,5 +1,6 @@
 """Evidence lifecycle, deterministic planning and fail-closed applicability decisions."""
 
+import json
 import time
 
 from cohortplane.contracts import RunInput, digest
@@ -148,11 +149,22 @@ def record_result(db, pid, rid, run):
     )
 
 
+def latest_evidence(db, pid, sid):
+    """Read the latest record in the caller's snapshot, including revoked records."""
+    row = db.execute(
+        "SELECT * FROM objects WHERE project=? AND kind='evidence' "
+        "AND json_extract(body,'$.scope_id')=? "
+        "ORDER BY json_extract(body,'$.evaluated_at') DESC, "
+        "COALESCE(json_extract(body,'$.created'),created) DESC, created DESC LIMIT 1",
+        (pid, sid),
+    ).fetchone()
+    return {"id": row["id"], "created": row["created"], **json.loads(row["body"])} if row else None
+
+
 def assess(db, pid, sid):
     scope = object_row(db, pid, "scope", sid)
     reasons, versions = dependencies(db, pid, scope)
-    entries = [e for e in objects(db, pid, "evidence") if e["scope_id"] == sid]
-    latest = max(entries, key=lambda e: (e["evaluated_at"], e["created"])) if entries else None
+    latest = latest_evidence(db, pid, sid)
     if not latest:
         reasons.append("evidence_missing")
     else:

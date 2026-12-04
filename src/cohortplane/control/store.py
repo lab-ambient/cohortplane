@@ -17,6 +17,10 @@ CREATE TABLE IF NOT EXISTS tokens (id TEXT PRIMARY KEY, hash TEXT UNIQUE NOT NUL
 CREATE TABLE IF NOT EXISTS objects (id TEXT PRIMARY KEY, project TEXT NOT NULL, kind TEXT NOT NULL,
     body TEXT NOT NULL, created REAL NOT NULL);
 CREATE INDEX IF NOT EXISTS object_scope ON objects(project,kind);
+CREATE INDEX IF NOT EXISTS evidence_latest ON objects(
+    project, json_extract(body,'$.scope_id'), json_extract(body,'$.evaluated_at') DESC,
+    COALESCE(json_extract(body,'$.created'),created) DESC, created DESC
+) WHERE kind='evidence';
 CREATE TABLE IF NOT EXISTS jobs (id TEXT PRIMARY KEY, project TEXT NOT NULL, run TEXT NOT NULL,
     node TEXT NOT NULL, round INTEGER NOT NULL, body TEXT NOT NULL, status TEXT NOT NULL,
     attempts INTEGER NOT NULL DEFAULT 0, lease TEXT, deadline REAL, result TEXT, error TEXT,

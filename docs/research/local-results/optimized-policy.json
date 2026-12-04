@@ -1,0 +1,470 @@
+{
+  "experiment_author": "Lab Ambient",
+  "input_owner": "Lab Ambient synthetic fixtures, not real user data",
+  "mlflow_version": "3.18.0",
+  "scope": "Decision-rule comparison only. Metadata adapter authored by Lab Ambient. MLflow validates provided metrics, not native metadata discovery or serving enforcement. No runtime latency or implementation-effort ranking.",
+  "cases": [
+    {
+      "trial": 0,
+      "event": "valid",
+      "expected_allow": true,
+      "cohortplane_allow": true,
+      "explicit_reference_allow": true,
+      "mlflow_with_adapter_allow": true,
+      "cohortplane_reasons": [],
+      "input_condition_count": 17
+    },
+    {
+      "trial": 0,
+      "event": "measurement_superseded",
+      "expected_allow": false,
+      "cohortplane_allow": false,
+      "explicit_reference_allow": false,
+      "mlflow_with_adapter_allow": false,
+      "cohortplane_reasons": [
+        "measurement_superseded"
+      ],
+      "input_condition_count": 17
+    },
+    {
+      "trial": 0,
+      "event": "measurement_revoked",
+      "expected_allow": false,
+      "cohortplane_allow": false,
+      "explicit_reference_allow": false,
+      "mlflow_with_adapter_allow": false,
+      "cohortplane_reasons": [
+        "measurement_revoked"
+      ],
+      "input_condition_count": 17
+    },
+    {
+      "trial": 0,
+      "event": "cohort_revoked",
+      "expected_allow": false,
+      "cohortplane_allow": false,
+      "explicit_reference_allow": false,
+      "mlflow_with_adapter_allow": false,
+      "cohortplane_reasons": [
+        "cohort_revoked"
+      ],
+      "input_condition_count": 17
+    },
+    {
+      "trial": 0,
+      "event": "scope_revoked",
+      "expected_allow": false,
+      "cohortplane_allow": false,
+      "explicit_reference_allow": false,
+      "mlflow_with_adapter_allow": false,
+      "cohortplane_reasons": [
+        "scope_revoked"
+      ],
+      "input_condition_count": 17
+    },
+    {
+      "trial": 0,
+      "event": "evidence_revoked",
+      "expected_allow": false,
+      "cohortplane_allow": false,
+      "explicit_reference_allow": false,
+      "mlflow_with_adapter_allow": false,
+      "cohortplane_reasons": [
+        "evidence_revoked"
+      ],
+      "input_condition_count": 17
+    },
+    {
+      "trial": 0,
+      "event": "expired",
+      "expected_allow": false,
+      "cohortplane_allow": false,
+      "explicit_reference_allow": false,
+      "mlflow_with_adapter_allow": false,
+      "cohortplane_reasons": [
+        "evidence_expired"
+      ],
+      "input_condition_count": 17
+    },
+    {
+      "trial": 0,
+      "event": "node_offline",
+      "expected_allow": false,
+      "cohortplane_allow": false,
+      "explicit_reference_allow": false,
+      "mlflow_with_adapter_allow": false,
+      "cohortplane_reasons": [
+        "node_offline:node_c4a674d2467649e48149"
+      ],
+      "input_condition_count": 17
+    },
+    {
+      "trial": 0,
+      "event": "node_disabled",
+      "expected_allow": false,
+      "cohortplane_allow": false,
+      "explicit_reference_allow": false,
+      "mlflow_with_adapter_allow": false,
+      "cohortplane_reasons": [
+        "node_disabled:node_1a569fa6c6ae40d48b7f"
+      ],
+      "input_condition_count": 17
+    },
+    {
+      "trial": 0,
+      "event": "dataset_changed",
+      "expected_allow": false,
+      "cohortplane_allow": false,
+      "explicit_reference_allow": false,
+      "mlflow_with_adapter_allow": false,
+      "cohortplane_reasons": [
+        "dataset_changed"
+      ],
+      "input_condition_count": 17
+    },
+    {
+      "trial": 0,
+      "event": "context_changed",
+      "expected_allow": false,
+      "cohortplane_allow": false,
+      "explicit_reference_allow": false,
+      "mlflow_with_adapter_allow": false,
+      "cohortplane_reasons": [
+        "measurement_mismatch:node_ad77c3fad634495791a9"
+      ],
+      "input_condition_count": 17
+    },
+    {
+      "trial": 0,
+      "event": "one_site_fails_pooled_passes",
+      "expected_allow": false,
+      "cohortplane_allow": false,
+      "explicit_reference_allow": false,
+      "mlflow_with_adapter_allow": false,
+      "cohortplane_reasons": [
+        "criteria_not_met"
+      ],
+      "input_condition_count": 17
+    },
+    {
+      "trial": 0,
+      "event": "refreshed_after_expiry",
+      "expected_allow": true,
+      "cohortplane_allow": true,
+      "explicit_reference_allow": true,
+      "mlflow_with_adapter_allow": true,
+      "cohortplane_reasons": [],
+      "input_condition_count": 17
+    },
+    {
+      "trial": 1,
+      "event": "valid",
+      "expected_allow": true,
+      "cohortplane_allow": true,
+      "explicit_reference_allow": true,
+      "mlflow_with_adapter_allow": true,
+      "cohortplane_reasons": [],
+      "input_condition_count": 17
+    },
+    {
+      "trial": 1,
+      "event": "measurement_superseded",
+      "expected_allow": false,
+      "cohortplane_allow": false,
+      "explicit_reference_allow": false,
+      "mlflow_with_adapter_allow": false,
+      "cohortplane_reasons": [
+        "measurement_superseded"
+      ],
+      "input_condition_count": 17
+    },
+    {
+      "trial": 1,
+      "event": "measurement_revoked",
+      "expected_allow": false,
+      "cohortplane_allow": false,
+      "explicit_reference_allow": false,
+      "mlflow_with_adapter_allow": false,
+      "cohortplane_reasons": [
+        "measurement_revoked"
+      ],
+      "input_condition_count": 17
+    },
+    {
+      "trial": 1,
+      "event": "cohort_revoked",
+      "expected_allow": false,
+      "cohortplane_allow": false,
+      "explicit_reference_allow": false,
+      "mlflow_with_adapter_allow": false,
+      "cohortplane_reasons": [
+        "cohort_revoked"
+      ],
+      "input_condition_count": 17
+    },
+    {
+      "trial": 1,
+      "event": "scope_revoked",
+      "expected_allow": false,
+      "cohortplane_allow": false,
+      "explicit_reference_allow": false,
+      "mlflow_with_adapter_allow": false,
+      "cohortplane_reasons": [
+        "scope_revoked"
+      ],
+      "input_condition_count": 17
+    },
+    {
+      "trial": 1,
+      "event": "evidence_revoked",
+      "expected_allow": false,
+      "cohortplane_allow": false,
+      "explicit_reference_allow": false,
+      "mlflow_with_adapter_allow": false,
+      "cohortplane_reasons": [
+        "evidence_revoked"
+      ],
+      "input_condition_count": 17
+    },
+    {
+      "trial": 1,
+      "event": "expired",
+      "expected_allow": false,
+      "cohortplane_allow": false,
+      "explicit_reference_allow": false,
+      "mlflow_with_adapter_allow": false,
+      "cohortplane_reasons": [
+        "evidence_expired"
+      ],
+      "input_condition_count": 17
+    },
+    {
+      "trial": 1,
+      "event": "node_offline",
+      "expected_allow": false,
+      "cohortplane_allow": false,
+      "explicit_reference_allow": false,
+      "mlflow_with_adapter_allow": false,
+      "cohortplane_reasons": [
+        "node_offline:node_2d95d6b1e16a40ee98e4"
+      ],
+      "input_condition_count": 17
+    },
+    {
+      "trial": 1,
+      "event": "node_disabled",
+      "expected_allow": false,
+      "cohortplane_allow": false,
+      "explicit_reference_allow": false,
+      "mlflow_with_adapter_allow": false,
+      "cohortplane_reasons": [
+        "node_disabled:node_ddb3ac09110c4c68aaa9"
+      ],
+      "input_condition_count": 17
+    },
+    {
+      "trial": 1,
+      "event": "dataset_changed",
+      "expected_allow": false,
+      "cohortplane_allow": false,
+      "explicit_reference_allow": false,
+      "mlflow_with_adapter_allow": false,
+      "cohortplane_reasons": [
+        "dataset_changed"
+      ],
+      "input_condition_count": 17
+    },
+    {
+      "trial": 1,
+      "event": "context_changed",
+      "expected_allow": false,
+      "cohortplane_allow": false,
+      "explicit_reference_allow": false,
+      "mlflow_with_adapter_allow": false,
+      "cohortplane_reasons": [
+        "measurement_mismatch:node_c5f8743b42564106997e"
+      ],
+      "input_condition_count": 17
+    },
+    {
+      "trial": 1,
+      "event": "one_site_fails_pooled_passes",
+      "expected_allow": false,
+      "cohortplane_allow": false,
+      "explicit_reference_allow": false,
+      "mlflow_with_adapter_allow": false,
+      "cohortplane_reasons": [
+        "criteria_not_met"
+      ],
+      "input_condition_count": 17
+    },
+    {
+      "trial": 1,
+      "event": "refreshed_after_expiry",
+      "expected_allow": true,
+      "cohortplane_allow": true,
+      "explicit_reference_allow": true,
+      "mlflow_with_adapter_allow": true,
+      "cohortplane_reasons": [],
+      "input_condition_count": 17
+    },
+    {
+      "trial": 2,
+      "event": "valid",
+      "expected_allow": true,
+      "cohortplane_allow": true,
+      "explicit_reference_allow": true,
+      "mlflow_with_adapter_allow": true,
+      "cohortplane_reasons": [],
+      "input_condition_count": 17
+    },
+    {
+      "trial": 2,
+      "event": "measurement_superseded",
+      "expected_allow": false,
+      "cohortplane_allow": false,
+      "explicit_reference_allow": false,
+      "mlflow_with_adapter_allow": false,
+      "cohortplane_reasons": [
+        "measurement_superseded"
+      ],
+      "input_condition_count": 17
+    },
+    {
+      "trial": 2,
+      "event": "measurement_revoked",
+      "expected_allow": false,
+      "cohortplane_allow": false,
+      "explicit_reference_allow": false,
+      "mlflow_with_adapter_allow": false,
+      "cohortplane_reasons": [
+        "measurement_revoked"
+      ],
+      "input_condition_count": 17
+    },
+    {
+      "trial": 2,
+      "event": "cohort_revoked",
+      "expected_allow": false,
+      "cohortplane_allow": false,
+      "explicit_reference_allow": false,
+      "mlflow_with_adapter_allow": false,
+      "cohortplane_reasons": [
+        "cohort_revoked"
+      ],
+      "input_condition_count": 17
+    },
+    {
+      "trial": 2,
+      "event": "scope_revoked",
+      "expected_allow": false,
+      "cohortplane_allow": false,
+      "explicit_reference_allow": false,
+      "mlflow_with_adapter_allow": false,
+      "cohortplane_reasons": [
+        "scope_revoked"
+      ],
+      "input_condition_count": 17
+    },
+    {
+      "trial": 2,
+      "event": "evidence_revoked",
+      "expected_allow": false,
+      "cohortplane_allow": false,
+      "explicit_reference_allow": false,
+      "mlflow_with_adapter_allow": false,
+      "cohortplane_reasons": [
+        "evidence_revoked"
+      ],
+      "input_condition_count": 17
+    },
+    {
+      "trial": 2,
+      "event": "expired",
+      "expected_allow": false,
+      "cohortplane_allow": false,
+      "explicit_reference_allow": false,
+      "mlflow_with_adapter_allow": false,
+      "cohortplane_reasons": [
+        "evidence_expired"
+      ],
+      "input_condition_count": 17
+    },
+    {
+      "trial": 2,
+      "event": "node_offline",
+      "expected_allow": false,
+      "cohortplane_allow": false,
+      "explicit_reference_allow": false,
+      "mlflow_with_adapter_allow": false,
+      "cohortplane_reasons": [
+        "node_offline:node_a5facfeae08c417093a3"
+      ],
+      "input_condition_count": 17
+    },
+    {
+      "trial": 2,
+      "event": "node_disabled",
+      "expected_allow": false,
+      "cohortplane_allow": false,
+      "explicit_reference_allow": false,
+      "mlflow_with_adapter_allow": false,
+      "cohortplane_reasons": [
+        "node_disabled:node_0aa74aab5649470db2eb"
+      ],
+      "input_condition_count": 17
+    },
+    {
+      "trial": 2,
+      "event": "dataset_changed",
+      "expected_allow": false,
+      "cohortplane_allow": false,
+      "explicit_reference_allow": false,
+      "mlflow_with_adapter_allow": false,
+      "cohortplane_reasons": [
+        "dataset_changed"
+      ],
+      "input_condition_count": 17
+    },
+    {
+      "trial": 2,
+      "event": "context_changed",
+      "expected_allow": false,
+      "cohortplane_allow": false,
+      "explicit_reference_allow": false,
+      "mlflow_with_adapter_allow": false,
+      "cohortplane_reasons": [
+        "measurement_mismatch:node_e00bb577623f4b45aed3"
+      ],
+      "input_condition_count": 17
+    },
+    {
+      "trial": 2,
+      "event": "one_site_fails_pooled_passes",
+      "expected_allow": false,
+      "cohortplane_allow": false,
+      "explicit_reference_allow": false,
+      "mlflow_with_adapter_allow": false,
+      "cohortplane_reasons": [
+        "criteria_not_met"
+      ],
+      "input_condition_count": 17
+    },
+    {
+      "trial": 2,
+      "event": "refreshed_after_expiry",
+      "expected_allow": true,
+      "cohortplane_allow": true,
+      "explicit_reference_allow": true,
+      "mlflow_with_adapter_allow": true,
+      "cohortplane_reasons": [],
+      "input_condition_count": 17
+    }
+  ],
+  "source_sha256": {
+    "benchmarks/policy_comparison.py": "b90e7ab66ac431a736322f324cc66527e1fa0aca6ced328195d7edee5b148828",
+    "tests/test_platform.py": "3335351776fba035341143ebcb00c599478abeb8dd7ec7b1c7f2775326842893",
+    "tests/test_evidence.py": "2628ef6a7cc4c53668b24dd36833f25fe1040a3d5e0f30089eb6b9ea9a1cd1ed",
+    "src/cohortplane/control/evidence.py": "589b4f63442d7c90ae728dcb5680c25ec8c411dae58ef5abc8154565744de553"
+  }
+}
