@@ -1,6 +1,8 @@
 # Cohortplane
 
-**Bring compute to the cohort.**
+**Health AI infrastructure by Lab Ambient.**
+
+[Product website](https://lab-ambient.github.io/cohortplane/) · [Platform](https://lab-ambient.github.io/cohortplane/platform.html) · [Competitive landscape](docs/research/competitive-landscape.md)
 
 Self-hosted infrastructure for distributed health AI evaluation, federated training and node-local inference. One control plane coordinates independent data nodes through signed tasks and explicit output policies.
 
