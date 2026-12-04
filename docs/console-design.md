@@ -60,3 +60,19 @@ The documenter verified these files exist; the coordinating agent supplied brows
 ## Verification scope
 
 The coordinating agent reports 15 passing Python tests, strict TypeScript checking, all eight browser routes at 320/390/1440px, a real HTTP experiment with two independent nodes and six UCI training rounds, and a Compose experiment with two nodes, three training rounds and authenticated inference. These checks were not rerun by the documenter. The coordinating agent also verified MCP stdio negotiation, tool calls and immediate credential revocation against the running gateway. Consult [verification](verification.md) for commands and [status](status.md) for remaining production gates. No cloud deployment or clinical readiness is claimed.
+
+## Workflow and inspection extension
+
+This ordinary extension preserves `DESIGN.md` and `.impeccable/design.json`. Existing Lab Ambient colors, Manrope, flat ruled surfaces and responsive conventions remain compatible; no normative tokens were added. All interface copy remains English. Authored outline icons use a 24px viewBox alongside visible labels, with decorative SVGs hidden from assistive technology.
+
+The overview explains the product purpose and maps Connect data → Train together → Evaluate results → Deploy locally. Stage selection reveals local data boundaries, permitted outputs and workspace records. Role-aware actions open forms or exploration routes. Training/evaluation forms prefill operation and rounds; missing prerequisites lead to setup. Stage changes and form opening never start execution.
+
+The node explorer exposes heartbeat, availability, reported kernels and expandable dataset provenance, features, synthetic/source status and pinned version. Capabilities do not override local policy; raw records are not browsable. Model ancestry connects baselines and trained versions with training runs, derived models and deployments. Model selection stays linked to signed-weight inspection, and unavailable earlier ancestry is labeled.
+
+Execution shows pinned inputs, round sequence, jobs and output state, not wall-clock durations. Select rounds and jobs, filter issues and inspect recovery guidance. Completed training rounds synchronize timeline, coefficient chart and contributions; incomplete rounds do not create chart points. Explicit refresh retains the selected round. Rerendered controls regain focus. Automatic overview/run polling pauses while focus is inside the workflow or inspector, chart controls are active, or a form is open. State transitions respect reduced motion.
+
+### Workflow evidence
+
+The coordinating agent reports passing journey browser checks at 320/390/1440px, journey and visualization Node checks, all 15 Python tests and the full eight-route mutation regression on an isolated synthetic demo. An independent finish review returned a scoped ship disposition with no findings across source and twelve captures. The documenter traced behavior against `journey.js`, `icons.js`, `app.js`, `style.css` and test sources and confirmed the capture inventory; these checks were not rerun by the documenter.
+
+The twelve captures at `.impeccable/review/journey/{login,overview,nodes,lineage,execution,deployments}-{1440,390}.png` are local ignored review artifacts, not shipped documentation assets. The detector launcher completed once through `sh` with output `[]`; this is a limited result, not a comprehensive audit. Local HTTP and Compose services were reported to serve byte-identical updated console assets, with Compose control healthy. No public cloud deployment is claimed. See [verification](verification.md#workflow-and-inspection-checks).

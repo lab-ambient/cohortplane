@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {ancestry,workflow,execution,nodeExplorer,lineage} from '../src/cohortplane/console/journey.js';
+const models=[{id:'root',name:'Baseline',digest:'abc'},{id:'child',name:'Trained',digest:'def',lineage:{parent:'root',run_id:'r'}}];
+assert.deepEqual(ancestry(models,'child').map(m=>m.id),['root','child']);
+assert.equal(ancestry([{id:'a',lineage:{parent:'b'}},{id:'b',lineage:{parent:'a'}}],'a').length,2);
+const empty={models:[],nodes:[],runs:[],deployments:[]};
+assert(workflow(empty,'train',false).includes('Explore training runs'));
+assert(!workflow(empty,'train',false).includes('Start a training run'));
+assert(nodeExplorer(empty).includes('Connect your first data node'));
+assert(lineage(empty).includes('Start a model lineage'));
+const run={created:1,operation:'train',status:'failed',dataset_id:'test',round:2,rounds:3,jobs:[{id:'j',node:'n',round:2,status:'failed',attempts:3,error:'policy_denied',result:null}]};
+const view=execution(run,{nodes:[{id:'n',name:'<script>alert(1)</script>'}]},2,'j',true);
+assert(view.includes('Review the node’s local'));assert(view.includes('Not produced'));assert(!view.includes('<script>'));assert(view.includes('disabled'));assert(view.includes('policy denied'));
+const queued=execution({...run,status:'running',jobs:[{...run.jobs[0],status:'queued',error:null}]},{nodes:[]},2);
+assert(queued.includes('<small>queued</small>'));
+console.log('Journey data PASS: ancestry ordering/cycle bounds, empty and reader states, escaped node names, policy recovery and pending/queued timeline states.');

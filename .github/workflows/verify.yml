@@ -17,6 +17,7 @@ jobs:
       - run: uv run python scripts/check_contracts.py
       - run: uv run ruff format --check src scripts tests examples
       - run: node tests/visuals.mjs
+      - run: node tests/journey.mjs
       - run: npm ci --prefix sdk/typescript
       - run: npm run --prefix sdk/typescript typecheck
       - run: npm install --no-save playwright

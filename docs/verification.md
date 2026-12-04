@@ -55,3 +55,19 @@ COHORTPLANE_URL=http://127.0.0.1:8789 COHORTPLANE_TOKEN_FILE=.state/reproduction
 The browser check covers displayed demo metrics and confusion counts, round selection, parameter changes retaining the selected round, model switching, seven visualization surfaces at 1440/390px without page overflow, a final 320px audit layout check and no JavaScript page errors. Captures are `.impeccable/review/visuals/{overview,evaluation,training,nodes,models,deployments,audit}-{1440,390}.png`; see [linked captures](console-design.md#visualization-evidence).
 
 The finish reviewer’s initial partial-round context finding was corrected and regression-tested, then resolved with a scoped ship verdict. The detector attempt returned permission denied; no detector result is available. This verifies scoped console behavior, not clinical performance, comprehensive accessibility or production readiness.
+
+## Workflow and inspection checks
+
+The coordinating agent reports `node tests/journey.mjs`, `node tests/visuals.mjs`, `node tests/journey-browser.mjs`, all 15 Python tests, Ruff and diff checks passing. The full eight-route browser mutation regression also passed on an isolated synthetic demo at port 8794, subsequently stopped; its temporary screenshot changes were restored. The documenter inspected source and capture inventory without rerunning the suites.
+
+The journey Node check covers ancestry ordering and cycle bounds, empty and reader states, escaped node names, policy recovery and pending/queued timeline states. The read-only journey browser check uses the populated six-round public-data demo described above. It exercises workflow transitions, guided training form prefill, expanded node metadata, ancestry navigation, linked model selection, round/job selection, issue filtering, completed-round chart synchronization and selected-round persistence after refresh. All six captured surfaces are checked for page overflow at 320/390/1440px, with no JavaScript page errors. Opening the guided form does not submit a run.
+
+```sh
+node tests/journey.mjs
+node tests/visuals.mjs
+COHORTPLANE_URL=http://127.0.0.1:8789 COHORTPLANE_TOKEN_FILE=.state/reproduction/owner.token node tests/journey-browser.mjs
+```
+
+Use the same Playwright setup and running public-data instance as the visualization checks. The twelve captures at `.impeccable/review/journey/{login,overview,nodes,lineage,execution,deployments}-{1440,390}.png` are local ignored review artifacts, not shipped assets. An independent finish review inspected them and the source and returned a scoped ship disposition with no findings. The detector launcher completed once through `sh` with output `[]`. Neither result establishes comprehensive accessibility, security, clinical performance or production readiness.
+
+The coordinating agent also verified byte-identical `app.js`, `journey.js`, `icons.js` and `style.css` from local services on ports 8787 and 8788, with Docker control healthy. This is local deployment evidence; no public cloud URL or remote deployment is configured.

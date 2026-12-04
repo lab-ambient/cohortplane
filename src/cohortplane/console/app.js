@@ -1,3 +1,6 @@
+import * as journey from "./journey.js";
+import {icon, statusIcon} from "./icons.js";
+let workflowStage="train", selectedNode="", timelineRound, selectedJob="", onlyIssues=false;
 import * as visuals from "./visuals.js";
 let comparisonMetric = "accuracy", comparisonCohort = "", modelView = "", trainingFeature = "0", trainingRound, inspectedRun;
 const $ = (id) => document.getElementById(id);
@@ -16,7 +19,7 @@ let token = sessionStorage.getItem("cohortplane-token") || "",
   selectedRun = "",
   busy = false;
 const descriptions = {
-  overview: "Coordinate models across independent data nodes.",
+  overview: "A shared workspace for distributed health AI research.",
   runs: "Trace every execution, from pinned input to permitted output.",
   nodes: "Data stays with the people who operate each node.",
   models: "Immutable versions. Explicit features. Traceable lineage.",
@@ -26,7 +29,7 @@ const descriptions = {
   audit: "An ordered record of changes and execution decisions.",
 };
 const titles = {
-  overview: "Your compute network",
+  overview: "Train models where health data lives.",
   runs: "Runs",
   nodes: "Data nodes",
   models: "Model registry",
@@ -88,9 +91,9 @@ const date = (x) =>
     hour: "2-digit",
     minute: "2-digit",
   });
-const state = (s) => `<span class="status ${esc(s)}">${esc(s)}</span>`;
+const state = (s) => `<span class="status ${esc(s)}">${statusIcon(s)}${esc(s)}</span>`;
 const button = (label, action, id = "", style = "secondary") =>
-  `<button class="${style}" data-action="${action}" data-id="${esc(id)}">${esc(label)}</button>`;
+  `<button class="${style}" data-action="${action}" data-id="${esc(id)}">${icon(({inspect:"inspect",close:"close",cancel:"close",retry:"refresh","node-toggle":"nodes","app-toggle":"apps","revoke-token":"lock","revoke-deployment":"lock","refresh-nodes":"refresh"})[action] || "plus")}<span>${esc(label)}</span></button>`;
 const empty = (title, body) =>
   `<div class="empty"><h2>${title}</h2><p>${body}</p></div>`;
 function table(headers, rows) {
@@ -193,45 +196,16 @@ async function render() {
     return;
   }
   if (r === "overview") {
-    html = visuals.topology(data) + `<div id="comparison">${visuals.comparison(data, comparisonMetric, comparisonCohort)}</div><section class="section"><div class="section-head"><h2>Recent experiments</h2><a href="#runs">All runs</a></div>${runTable(data.runs.slice(0, 5))}</section>`;
+    html = `<div id="workflow-root">${journey.workflow(data,workflowStage,writable(),admin())}</div>` + `<div id="comparison">${visuals.comparison(data, comparisonMetric, comparisonCohort)}</div><section class="section"><div class="section-head"><h2>Recent experiments</h2><a href="#runs">All runs</a></div>${runTable(data.runs.slice(0, 5))}</section>`;
   }
   if (r === "runs") {
     html = `<div class="section-head"><h2>Experiment ledger</h2>${writable() ? button("New run", "form-run", "", "primary") : ""}</div>${runTable(data.runs)}<div class="run-analytics">${visuals.runStates(data)}<div id="comparison">${visuals.comparison(data, comparisonMetric, comparisonCohort)}</div></div>`;
   }
   if (r === "nodes") {
-    html = visuals.nodeMatrix(data) + `<div class="section-head"><h2>Local data, shared execution</h2>${admin() ? button("Enroll node", "form-node", "", "primary") : ""}</div>${
-      data.nodes.length
-        ? table(
-            ["Node", "Connection", "Datasets", "Policy", ""],
-            data.nodes.map((n) =>
-              row([
-                `<strong>${esc(n.name)}</strong><code>${esc(n.id)}</code>`,
-                state(n.online ? "online" : "offline"),
-                n.datasets
-                  .map(
-                    (d) =>
-                      `${esc(d.id)}${d.synthetic ? " · Synthetic" : ""}<br><small>${esc(d.features.join(", "))}</small>`,
-                  )
-                  .join("<br>") || "Awaiting heartbeat",
-                esc(n.kernels.join(", ")) || "Not reported",
-                admin()
-                  ? button(
-                      n.enabled ? "Disable" : "Enable",
-                      "node-toggle",
-                      n.id,
-                    )
-                  : "",
-              ]),
-            ),
-          )
-        : empty(
-            "No nodes enrolled",
-            "Enrollment creates a node credential. The node then reports its own datasets and capabilities.",
-          )
-    }`;
+    html = `<div class="section-head"><h2>Data stays with its owner</h2>${admin()?button("Enroll node","form-node","","primary"):""}</div><div id="node-explorer">${journey.nodeExplorer(data,selectedNode,admin())}</div><details class="supporting-detail"><summary>${icon("nodes")}Compare all node capabilities</summary>${visuals.nodeMatrix(data)}</details>`;
   }
   if (r === "models") {
-    html = `<div id="model-visual">${visuals.modelWeights(data, modelView)}</div>` + `<div class="section-head"><h2>Versioned model artifacts</h2>${writable() ? button("Register model", "form-model", "", "primary") : ""}</div>${
+    html = `<div id="lineage-root">${journey.lineage(data,modelView)}</div><div id="model-visual">${visuals.modelWeights(data, modelView)}</div>` + `<div class="section-head"><h2>Versioned model artifacts</h2>${writable() ? button("Register model", "form-model", "", "primary") : ""}</div>${
       data.models.length
         ? table(
             ["Model", "Features", "Version", "Origin"],
@@ -280,7 +254,7 @@ async function render() {
       data.apps
         .map(
           (a) =>
-            `<section class="app-row"><div><h2>${esc(a.name)}</h2>${state(a.enabled ? "enabled" : "disabled")}</div><p>${esc(a.description)}</p><div class="actions">${admin() ? button(a.enabled ? "Disable" : "Enable", "app-toggle", a.app) : ""}</div></section>`,
+            `<section class="app-row"><div><h2>${icon(a.app === "federation" ? "train" : a.app === "serving" ? "deployments" : "evaluate")}${esc(a.name)}</h2>${state(a.enabled ? "enabled" : "disabled")}</div><p>${esc(a.description)}</p><div class="actions">${admin() ? button(a.enabled ? "Disable" : "Enable", "app-toggle", a.app) : ""}</div></section>`,
         )
         .join("") +
       '<p class="notice">Applications are enforced capability modules in this release, not independently sandboxed third-party code.</p>';
@@ -360,6 +334,8 @@ function showForm(kind) {
     fields =
       '<label>Credential name<input name="name" required maxlength="80"></label><label>Role<select name="role"><option value="reader">Reader</option><option value="operator">Operator</option><option value="admin">Administrator</option></select></label>';
   }
+  selectedRun="";
+  $("main").classList.remove("inspecting-run");
   $("detail").hidden = false;
   $("detail").innerHTML =
     `<form class="form-panel" data-form="${kind}"><h2>${title}</h2><div class="fields">${fields}</div><div class="actions"><button>${kind === "run" ? "Launch run" : "Save"}</button>${kind === "run" ? button("Refresh node status", "refresh-nodes") : ""}${button("Close", "close")}</div></form>`;
@@ -367,7 +343,7 @@ function showForm(kind) {
   $("detail").querySelector("input,select,textarea")?.focus();
 }
 async function inspect(id, focus = true) {
-  if (selectedRun !== id) { trainingFeature = "0"; trainingRound = undefined; }
+  if (selectedRun !== id) { trainingFeature = "0"; trainingRound = undefined; timelineRound = undefined; selectedJob=""; onlyIssues=false; }
   selectedRun = id;
   const run = await api(base() + "/runs/" + id);
   inspectedRun = run;
@@ -379,7 +355,7 @@ async function inspect(id, focus = true) {
     metrics = `<div class="measurements"><div><strong>${s.n}</strong><span>Records across ${s.nodes} nodes</span></div>${s.accuracy !== undefined ? `<div><strong>${(100 * s.accuracy).toFixed(1)}%</strong><span>Pooled test accuracy</span></div><div><strong>${s.brier.toFixed(4)}</strong><span>Brier score</span></div><div><strong>${s.log_loss.toFixed(4)}</strong><span>Log loss</span></div>` : `<div><strong>${s.rounds_completed}</strong><span>Completed training rounds</span></div>`}</div>`;
   }
   $("detail").innerHTML =
-    `<div class="section-head"><div><h2>${esc(run.name)}</h2>${state(run.status)}</div><div class="actions">${writable() && run.status === "running" ? button("Cancel run", "cancel", id) : ""}${writable() && run.status === "failed" ? button("Retry failed jobs", "retry", id) : ""}${button("Close", "close")}</div></div><p>Dataset: <strong>${esc(run.dataset_id)}</strong> · Model: ${esc(named("models", run.model_id))}</p>${Object.values(run.dataset_provenance || {}).length ? `<p class="notice">${[...new Set(Object.values(run.dataset_provenance).map((p) => p.text))].map(esc).join("<br>")}</p>` : `<p class="notice">Dataset provenance was not recorded for this historical run. Verify the source before interpreting its metrics.</p>`}${metrics}<div id="result-visuals">${visuals.resultCharts(run,data,trainingFeature,trainingRound)}</div>${run.output_model_id ? `<p>Trained model: <code>${esc(run.output_model_id)}</code></p>` : ""}<div class="section">${table(
+    `<div class="section-head"><div><h2>${esc(run.name)}</h2>${state(run.status)}</div><div class="actions">${writable() && run.status === "running" ? button("Cancel run", "cancel", id) : ""}${writable() && run.status === "failed" ? button("Retry failed jobs", "retry", id) : ""}${button("Close", "close")}</div></div><p>Dataset: <strong>${esc(run.dataset_id)}</strong> · Model: ${esc(named("models", run.model_id))}</p>${Object.values(run.dataset_provenance || {}).length ? `<p class="notice">${[...new Set(Object.values(run.dataset_provenance).map((p) => p.text))].map(esc).join("<br>")}</p>` : `<p class="notice">Dataset provenance was not recorded for this historical run. Verify the source before interpreting its metrics.</p>`}<div id="execution-root">${journey.execution(run,data,timelineRound,selectedJob,onlyIssues)}</div>${metrics}<div id="result-visuals">${visuals.resultCharts(run,data,trainingFeature,trainingRound)}</div>${run.output_model_id ? `<p>Trained model: <code>${esc(run.output_model_id)}</code></p>` : ""}<div class="section">${table(
       ["Node", "Round", "State", "Attempts", "Result / reason"],
       run.jobs.map((j) =>
         row([
@@ -405,8 +381,50 @@ document.addEventListener("click", async (event) => {
   const a = b.dataset.action,
     id = b.dataset.id;
   try {
+    if (a === "workflow-stage") {
+      workflowStage=id;
+      $("workflow-root").innerHTML=journey.workflow(data,workflowStage,writable(),admin());
+      document.querySelector(`[data-action="workflow-stage"][data-id="${id}"]`)?.focus({preventScroll:true});
+      return;
+    }
+    if (["guided-train","guided-evaluate","guided-deploy"].includes(a)) {
+      if (!data.models.length || !data.nodes.length) {
+        history.replaceState(null,"",data.models.length?"#nodes":"#models"); await render();
+        notify(data.models.length?"Enroll and start a node before launching work.":"Register a baseline model before launching work."); return;
+      }
+      const deploy=a==="guided-deploy";
+      history.replaceState(null,"",deploy?"#deployments":"#runs"); await render(); showForm(deploy?"deployment":"run");
+      if (!deploy) { const f=$("detail").querySelector("form"); f.elements.operation.value=a==="guided-train"?"train":"evaluate"; f.elements.rounds.value=a==="guided-train"?"6":"1"; }
+      return;
+    }
+    if (a === "open-node" || a === "select-node") {
+      selectedNode=id;
+      if(route()!=="nodes") { history.replaceState(null,"","#nodes"); await render(); $("main").scrollIntoView({block:"start"}); }
+      else $("node-explorer").innerHTML=journey.nodeExplorer(data,selectedNode,admin());
+      document.querySelector(`[data-action="select-node"][data-id="${id}"]`)?.focus({preventScroll:true});
+      return;
+    }
+    if (a === "select-model") {
+      modelView=id;
+      $("lineage-root").innerHTML=journey.lineage(data,modelView);
+      $("model-visual").innerHTML=visuals.modelWeights(data,modelView);
+      document.querySelector(`[data-action="select-model"][data-id="${id}"]`)?.focus({preventScroll:true}); return;
+    }
+    if (a === "timeline-round" || a === "select-job") {
+      if(a==="timeline-round") {
+        timelineRound=Number(id);selectedJob="";
+        if(inspectedRun.operation==="train" && visuals.roundPoints(inspectedRun,trainingFeature).some(p=>p.round===timelineRound)) {
+          trainingRound=timelineRound;
+          $("result-visuals").innerHTML=visuals.resultCharts(inspectedRun,data,trainingFeature,trainingRound);
+        }
+      } else selectedJob=id;
+      $("execution-root").innerHTML=journey.execution(inspectedRun,data,timelineRound,selectedJob,onlyIssues);
+      document.querySelector(`[data-action="${a}"][data-id="${id}"]`)?.focus({preventScroll:true}); return;
+    }
     if (a === "viz-round") {
       trainingRound = Number(b.dataset.round);
+      timelineRound=trainingRound;selectedJob="";
+      $("execution-root").innerHTML=journey.execution(inspectedRun,data,timelineRound,selectedJob,onlyIssues);
       $("result-visuals").innerHTML = visuals.resultCharts(inspectedRun,data,trainingFeature,trainingRound);
       $("result-visuals").querySelector(`[data-round="${trainingRound}"]`)?.focus({preventScroll:true});
       return;
@@ -559,6 +577,7 @@ setInterval(() => {
     token &&
     project &&
     !document.hidden &&
+    !document.activeElement?.closest("#detail, #workflow-root") &&
     !document.activeElement?.matches("[data-viz], [data-round]") &&
     !$("detail").querySelector("form") &&
     ["overview", "runs"].includes(route())
@@ -581,9 +600,27 @@ document.addEventListener("change", event => {
  } else if (kind === "model") {
    modelView = event.target.value;
    $("model-visual").innerHTML = visuals.modelWeights(data,modelView);
+   $("lineage-root").innerHTML=journey.lineage(data,modelView);
  } else if (kind === "feature") {
    trainingFeature = event.target.value;
    $("result-visuals").innerHTML = visuals.resultCharts(inspectedRun,data,trainingFeature,trainingRound);
  }
  document.querySelector(`[data-viz="${kind}"]`)?.focus({preventScroll:true});
 });
+
+document.addEventListener("change", event => {
+ const kind=event.target.dataset.journey;
+ if(kind==="lineage") {
+   modelView=event.target.value;
+   $("lineage-root").innerHTML=journey.lineage(data,modelView);
+   $("model-visual").innerHTML=visuals.modelWeights(data,modelView);
+   document.querySelector('[data-journey="lineage"]')?.focus({preventScroll:true});
+ }
+ if(kind==="issues") {
+   onlyIssues=event.target.checked;
+   $("execution-root").innerHTML=journey.execution(inspectedRun,data,timelineRound,selectedJob,onlyIssues);
+   document.querySelector('[data-journey="issues"]')?.focus({preventScroll:true});
+ }
+});
+for(const a of document.querySelectorAll('nav a')) a.insertAdjacentHTML('afterbegin',icon(a.hash.slice(1)));
+for(const [id,glyph] of [['refresh','refresh'],['logout','exit']]) $(id).insertAdjacentHTML('afterbegin',icon(glyph));
