@@ -65,6 +65,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: paired-comparison-results
+          include-hidden-files: true
           path: |
             docs/research/results/method-comparison.json
             docs/research/results/policy-comparison.json
