@@ -96,7 +96,7 @@ npm run --prefix sdk/typescript typecheck
 
 Browser acceptance is in `tests/browser.mjs`; set `COHORTPLANE_URL` and `COHORTPLANE_TOKEN_FILE` for a disposable acceptance instance. It creates an isolated test workspace. See the verification guide for the complete command.
 
-MIT licensed. Locally bundled Manrope retains its SIL Open Font License. Public research data keeps its own attribution and license. No private Somafold code is included.
+Licensed under the [Apache License 2.0](LICENSE). Locally bundled Manrope retains its SIL Open Font License. Public research data keeps its own attribution and license. No private Somafold code is included.
 
 ### Architectural strengths and boundaries
 

@@ -1,1 +1,1 @@
-{"name":"@cohortplane/sdk","version":"0.1.0","private":true,"type":"module","exports":"./src/index.ts","scripts":{"typecheck":"tsc --noEmit --strict --target ES2022 --module NodeNext --moduleResolution NodeNext src/index.ts"},"devDependencies":{"typescript":"^5.7.0"}}
+{"name":"@cohortplane/sdk","version":"0.1.0","private":true,"type":"module","exports":"./src/index.ts","scripts":{"typecheck":"tsc --noEmit --strict --target ES2022 --module NodeNext --moduleResolution NodeNext src/index.ts"},"devDependencies":{"typescript":"^5.7.0"},"license":"Apache-2.0"}
