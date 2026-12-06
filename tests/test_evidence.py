@@ -233,3 +233,45 @@ def test_unknown_fields_and_fake_evidence_rejected(governed):
         ).status_code
         == 422
     )
+
+
+@pytest.mark.parametrize("mutation", ["bytes", "missing", "binding"])
+def test_local_changes_fail_before_heartbeat(governed, mutation):
+    from pathlib import Path
+
+    s, post, measurement, cohort, scope, _ = governed
+    evaluate(governed)
+    node = s[4][0]
+    deployment = post(
+        "/deployments",
+        {
+            "name": "local-freshness",
+            "model_id": s[3]["id"],
+            "node_ids": [n.config["node_id"] for n in s[4]],
+            "scope_id": scope["id"],
+        },
+    )
+    client = TestClient(create_serving_app(node, "a" * 40))
+
+    def predict():
+        return client.post(
+            "/predict/" + deployment["id"],
+            headers={"Authorization": "Bearer " + "a" * 40},
+            json={"features": {"x": 0.2}, "measurement_id": measurement["id"], "cohort_id": cohort["id"]},
+        )
+
+    assert predict().status_code == 200
+    source = node.datasets["test-data"]
+    path = Path(source["path"])
+    original = path.read_bytes()
+    if mutation == "bytes":
+        path.write_bytes(original + b"new-subject,test,0.2,1\n")
+    elif mutation == "missing":
+        path.unlink()
+    else:
+        source["measurement_id"] = "unreported-new-context"
+    assert decision(governed)["status"] == "eligible"  # controller has not heard the change
+    assert predict().status_code == 503
+    path.write_bytes(original)
+    source["measurement_id"] = measurement["id"]
+    assert predict().status_code == 200

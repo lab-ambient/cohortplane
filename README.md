@@ -126,3 +126,7 @@ Licensed under the [Apache License 2.0](LICENSE). Locally bundled Manrope retain
 ### Architectural strengths and boundaries
 
 Scoped predictions resolve current recorded evidence, definitions and site state through one control-plane workflow. Read the [code-level comparison](docs/research/architectural-position.md) and [lookup optimization with costs](docs/research/optimization-plan.md). This is implemented integration, not a demonstrated overall advantage over Flower, FLARE, MLflow or OPA.
+
+## Integration improvements
+
+[Check local dataset freshness before governed inference](docs/local-freshness.md). Includes reproducible checks, current limitations and an external comparison protocol that has not yet been run.

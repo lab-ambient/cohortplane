@@ -1,0 +1,32 @@
+{
+  "python": "3.12.13",
+  "packages": {
+    "fastapi": "0.165.1",
+    "httpx": "0.29.0",
+    "onnxruntime": "1.32.0",
+    "scikit-learn": "1.9.1",
+    "skl2onnx": "1.20.0"
+  },
+  "base_commit": "b7d38f64f8a6e36f92de062f8d3da2a9e278e9b9",
+  "implementation_sha256": {
+    "src/cohortplane/sdk.py": "543f0a30f61b97c1863a1874294e4b54259e6845eb6bd9ff74dfd35b65898237",
+    "src/cohortplane/__init__.py": "38fc7243ba8e27e43cdb7f461d5ef28b8e77875fa91aa0c88d9fa9f944a192ec",
+    "src/cohortplane/cli.py": "653313ac34eb474fff925b538e023b0a38e6df408bb072e64c8cd529c778352b",
+    "src/cohortplane/agent.py": "c039696c7ab6f236a0508ea4621b5df0ba3eb634c334c81741c922eca23fb162",
+    "src/cohortplane/contracts.py": "6da267343637daeb97b88a50614f9c9350d5583a5a2c22d4be887c3c95d412ee",
+    "src/cohortplane/evidence_contracts.py": "4f97aa849b17c0459c3303c1ef12579d04b24804f716eb5208f3c1e4e7cb1c7c",
+    "src/cohortplane/identity.py": "259599144e322405ce813bdd59382c5c3845c7160744ccba15b5f6a2f47d72c5",
+    "src/cohortplane/node/onnx_runtime.py": "27fccf6701b9da87b4b3890969053c5f8f6a61dc93190bf3fdd0f06951167e8a",
+    "src/cohortplane/node/vector.py": "22ea68df4a560ca67d4fe78b694ea579c684666b407c9676134b4b00844a6685",
+    "src/cohortplane/node/serving.py": "3cd550e76550342b13526a0b98ef98ced5280fe97247143d1803e1c2fb348c33",
+    "src/cohortplane/node/__init__.py": "ae8db5dec8236d6ef48e6bb19d8fc94d5306fa33ebea0cd95bf45061f6576fa5",
+    "src/cohortplane/node/runtime.py": "b2071144bc022051ea438de4804aba4910e69bb16bd4982823c2c31dd8fb0d70",
+    "src/cohortplane/node/kernels.py": "1ffcbdb20e6d441e97d697b910752595fe33c1321762b7965bfcfb838574ec60",
+    "src/cohortplane/control/store.py": "8bb046222fa7c17ee2204aa0397ea8ee5e823fe34550688429e769892f5b457f",
+    "src/cohortplane/control/service.py": "6b78257ad37080b44574672d7a5963039a9459a53364ae3e5a5f58871f0c2cca",
+    "src/cohortplane/control/__init__.py": "a2b412b337e0de92e7063f65aa195f4019b859b8c4850dc29add974027402676",
+    "src/cohortplane/control/api.py": "65a77d0830b8b3c48f7bb5573d19c87b0f597422cdc8cab251abc4724d17f493",
+    "src/cohortplane/control/evidence_api.py": "79ded8b1bb34748385086aa3e3e5850a40002670ae9da843ae07d2f03a93c259",
+    "src/cohortplane/control/evidence.py": "589b4f63442d7c90ae728dcb5680c25ec8c411dae58ef5abc8154565744de553"
+  }
+}

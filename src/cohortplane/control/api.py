@@ -405,6 +405,10 @@ def create_app(path):
                     **decision,
                     "measurement_id": scope["measurement_id"],
                     "cohort_id": scope["cohort_id"],
+                    "dataset_id": scope["dataset_id"],
+                    "dataset_version": object_row(db, pid, "evidence", decision["evidence_id"])["datasets"][
+                        nid
+                    ],
                 }
             else:
                 d["evidence_gate"] = {"status": "unmanaged"}

@@ -54,7 +54,7 @@ Test the evidence lifecycle with an independent research team and identify the m
 
 ## New workflow experiment
 
-12/12 reported invalidation cases blocked governed predictions. All three unchanged controls remained available. Six revalidations restored serving. All three unreported data changes remained allowed until the node heartbeat reported the new version; each then blocked.
+12/12 reported invalidation cases blocked governed predictions. All three unchanged controls remained available. Six revalidations restored serving. Historical audit: all three unreported data changes remained allowed until the node heartbeat reported the new version. Current local freshness checks now refuse serving-node changes before reporting; unreported other-node changes remain a limitation.
 
 Synthetic engineering cases. [Protocol and complete outcomes](positioning-experiment.md). External adoption and time-saving claims still need external validation.
 

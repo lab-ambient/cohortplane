@@ -4,7 +4,7 @@ import httpx
 from fastapi import FastAPI, Header, HTTPException
 
 from cohortplane.contracts import PredictionInput, digest, parse_model
-from cohortplane.node.kernels import NodeRefusal, probability
+from cohortplane.node.kernels import NodeRefusal, load_dataset, probability
 
 
 def create_serving_app(node, inference_token):
@@ -36,6 +36,21 @@ def create_serving_app(node, inference_token):
         model = parse_model(registered["spec"]).model_dump()
         if digest(model) != registered["digest"] or set(body.features) != set(model["features"]):
             raise HTTPException(422, "feature_schema_mismatch")
+        if gate["status"] != "unmanaged":
+            # Check the local snapshot now, including changes not yet heartbeated.
+            # This cannot attest another node's data or a malicious administrator.
+            source = node.datasets.get(gate.get("dataset_id"))
+            if (
+                source is None
+                or not gate.get("dataset_version")
+                or source["features"] != model["features"]
+                or any(source.get(k) != gate.get(k) for k in ("measurement_id", "cohort_id"))
+            ):
+                raise HTTPException(503, "local_evidence_binding_unavailable")
+            try:
+                load_dataset(source["path"], source["features"], gate["dataset_version"])
+            except (NodeRefusal, OSError) as exc:
+                raise HTTPException(503, "local_evidence_dataset_unavailable") from exc
         values = [body.features[f] for f in model["features"]]
         try:
             p = (

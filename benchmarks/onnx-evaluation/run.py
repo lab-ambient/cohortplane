@@ -43,7 +43,7 @@ def metrics(y, p):
     return dict(accuracy=accuracy_score(y, p >= 0.5), brier=brier_score_loss(y, p), log_loss=log_loss(y, p))
 
 
-def run(name, seed, cache):
+def run(name, seed, cache, *, check_local_freshness=False):
     values = dataset(name, cache)
     x = np.asarray([v[0] for v in values], dtype=np.float32)
     y = np.asarray([v[1] for v in values])
@@ -242,6 +242,34 @@ def run(name, seed, cache):
             record["gate"]["eligible_prediction_http"] = infer.post(
                 route, headers=headers, json=payload
             ).status_code
+            if check_local_freshness:
+                source = Path(next(iter(nodes[0].datasets.values()))["path"])
+                original = source.read_bytes()
+                timings = []
+                for _ in range(21):
+                    started = time.perf_counter()
+                    response = infer.post(route, headers=headers, json=payload)
+                    timings.append(time.perf_counter() - started)
+                    assert response.status_code == 200
+                record["local_freshness"] = {"dataset_bytes": len(original), "request_seconds": timings}
+                source.write_bytes(original + b"\n")
+                record["local_freshness"]["controller_before_heartbeat"] = call(
+                    "GET", prefix + "/scopes/" + scope["id"] + "/decision"
+                )["status"]
+                record["local_freshness"]["unreported_local_change_http"] = infer.post(
+                    route, headers=headers, json=payload
+                ).status_code
+                source.write_bytes(original)
+                record["local_freshness"]["restored_http"] = infer.post(
+                    route, headers=headers, json=payload
+                ).status_code
+                remote = Path(next(iter(nodes[1].datasets.values()))["path"])
+                old_remote = remote.read_bytes()
+                remote.write_bytes(old_remote + b"\n")
+                record["local_freshness"]["unreported_other_node_change_http"] = infer.post(
+                    route, headers=headers, json=payload
+                ).status_code
+                remote.write_bytes(old_remote)
             model_path.write_bytes(b"changed")
             record["gate"]["changed_artifact_http"] = infer.post(
                 route, headers=headers, json=payload

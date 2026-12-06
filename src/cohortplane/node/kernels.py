@@ -17,7 +17,10 @@ def load_dataset(path, features, expected=None):
     file = Path(path)
     if file.stat().st_size > 16 * 1024 * 1024:
         raise NodeRefusal("invalid_dataset")
-    raw = file.read_bytes()
+    with file.open("rb") as stream:
+        raw = stream.read(16 * 1024 * 1024 + 1)
+    if len(raw) > 16 * 1024 * 1024:
+        raise NodeRefusal("invalid_dataset")
     version = hashlib.sha256(raw).hexdigest()
     if expected and version != expected:
         raise NodeRefusal("dataset_changed")

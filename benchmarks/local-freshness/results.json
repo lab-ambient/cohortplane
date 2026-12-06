@@ -1,0 +1,624 @@
+{
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "scope": "Point-in-time local freshness; other nodes still require reporting",
+  "runs": [
+    {
+      "dataset": "wdbc",
+      "seed": 7,
+      "train_records": 398,
+      "test_records": 171,
+      "artifact_sha256": "e3129b944114c38d60916a22fe1a7a6a0133fe9cd1122c64fa9458515436dae3",
+      "artifact_bytes": 65231,
+      "split_sha256": "673a7b805a593e13dd4734b0959c3ba61d8faa1a8aca482576329d9e1c589dd4",
+      "sklearn": {
+        "accuracy": 0.935672514619883,
+        "brier": 0.045242924372531135,
+        "log_loss": 0.17765873485937705
+      },
+      "direct_ort": {
+        "accuracy": 0.935672514619883,
+        "brier": 0.045242924243211746,
+        "log_loss": 0.17765875160694122
+      },
+      "sklearn_ort_max_probability_difference": 3.9736429924275285e-08,
+      "direct_ort_seconds": 0.0014802090008743107,
+      "production_evaluation_seconds": 0.04285183301544748,
+      "cohortplane_summary": {
+        "accuracy": 0.935672514619883,
+        "brier": 0.04524292435952283,
+        "brier_sum": 7.736540065478405,
+        "fn": 8,
+        "fp": 3,
+        "log_loss": 0.17765873326684575,
+        "loss_sum": 30.379643388630626,
+        "n": 171,
+        "nodes": 3,
+        "scope": "pooled_record_weighted",
+        "tn": 104,
+        "tp": 56
+      },
+      "nodes": [
+        {
+          "n": 57,
+          "tp": 21,
+          "tn": 33,
+          "fp": 0,
+          "fn": 3
+        },
+        {
+          "n": 57,
+          "tp": 22,
+          "tn": 30,
+          "fp": 2,
+          "fn": 3
+        },
+        {
+          "n": 57,
+          "tp": 13,
+          "tn": 41,
+          "fp": 1,
+          "fn": 2
+        }
+      ],
+      "cohortplane": {
+        "accuracy": 0.935672514619883,
+        "brier": 0.045242924359522825,
+        "log_loss": 0.17765873326669374
+      },
+      "ort_cohortplane_max_probability_difference": 0.0,
+      "gate": {
+        "missing_evidence_http": 409,
+        "after_evaluation": "eligible",
+        "eligible_prediction_http": 200,
+        "changed_artifact_http": 503,
+        "revoked_prediction_http": 503
+      },
+      "local_freshness": {
+        "dataset_bytes": 35293,
+        "request_seconds": [
+          0.004189958999631926,
+          0.004391458991449326,
+          0.004752082983031869,
+          0.004218542017042637,
+          0.0037241249810904264,
+          0.0043883750040549785,
+          0.004732792003778741,
+          0.004538957990007475,
+          0.004263875016476959,
+          0.004484790988499299,
+          0.004046500020194799,
+          0.004135583993047476,
+          0.003884833015035838,
+          0.004044790985062718,
+          0.004136208997806534,
+          0.004136583011131734,
+          0.009645707992604002,
+          0.00430249999044463,
+          0.004436124989297241,
+          0.007517207995988429,
+          0.004372833005618304
+        ],
+        "controller_before_heartbeat": "eligible",
+        "unreported_local_change_http": 503,
+        "restored_http": 200,
+        "unreported_other_node_change_http": 200
+      },
+      "unconfigured_artifact_refused": true
+    },
+    {
+      "dataset": "wdbc",
+      "seed": 19,
+      "train_records": 398,
+      "test_records": 171,
+      "artifact_sha256": "06a35267a616025d0685009dee2de6e6b2a849765df3cad945306eb663cfe80e",
+      "artifact_bytes": 62968,
+      "split_sha256": "c947ff93937418c03bfaae216af38acc0e69cfc21d23199f196813ce5f321bf5",
+      "sklearn": {
+        "accuracy": 0.9239766081871345,
+        "brier": 0.04799085644634807,
+        "log_loss": 0.165608031755092
+      },
+      "direct_ort": {
+        "accuracy": 0.9239766081871345,
+        "brier": 0.04799085482954979,
+        "log_loss": 0.16560804843902588
+      },
+      "sklearn_ort_max_probability_difference": 4.20943692680531e-08,
+      "direct_ort_seconds": 0.0005214580160100013,
+      "production_evaluation_seconds": 0.04557091699098237,
+      "cohortplane_summary": {
+        "accuracy": 0.9239766081871345,
+        "brier": 0.04799085652104651,
+        "brier_sum": 8.206436465098953,
+        "fn": 6,
+        "fp": 7,
+        "log_loss": 0.16560803187981374,
+        "loss_sum": 28.31897345144815,
+        "n": 171,
+        "nodes": 3,
+        "scope": "pooled_record_weighted",
+        "tn": 100,
+        "tp": 58
+      },
+      "nodes": [
+        {
+          "n": 57,
+          "tp": 23,
+          "tn": 30,
+          "fp": 2,
+          "fn": 2
+        },
+        {
+          "n": 57,
+          "tp": 16,
+          "tn": 39,
+          "fp": 1,
+          "fn": 1
+        },
+        {
+          "n": 57,
+          "tp": 19,
+          "tn": 31,
+          "fp": 4,
+          "fn": 3
+        }
+      ],
+      "cohortplane": {
+        "accuracy": 0.9239766081871345,
+        "brier": 0.0479908565210465,
+        "log_loss": 0.16560803187963835
+      },
+      "ort_cohortplane_max_probability_difference": 0.0,
+      "gate": {
+        "missing_evidence_http": 409,
+        "after_evaluation": "eligible",
+        "eligible_prediction_http": 200,
+        "changed_artifact_http": 503,
+        "revoked_prediction_http": 503
+      },
+      "local_freshness": {
+        "dataset_bytes": 35318,
+        "request_seconds": [
+          0.004022417007945478,
+          0.004046957998070866,
+          0.003888957988237962,
+          0.004910584015306085,
+          0.004587458010064438,
+          0.004167125007370487,
+          0.00437858299119398,
+          0.004704958002548665,
+          0.004177041992079467,
+          0.004167750012129545,
+          0.0046931249962653965,
+          0.004532999999355525,
+          0.0041831669805105776,
+          0.00400345801608637,
+          0.00438945900532417,
+          0.004356292018201202,
+          0.004369999980553985,
+          0.004204124998068437,
+          0.0045009590103290975,
+          0.004458832991076633,
+          0.004279291984857991
+        ],
+        "controller_before_heartbeat": "eligible",
+        "unreported_local_change_http": 503,
+        "restored_http": 200,
+        "unreported_other_node_change_http": 200
+      },
+      "unconfigured_artifact_refused": true
+    },
+    {
+      "dataset": "wdbc",
+      "seed": 43,
+      "train_records": 398,
+      "test_records": 171,
+      "artifact_sha256": "38fd621595edf4437ed95ab0906f05a21d2338fc5f2f9024489f33c362c86e62",
+      "artifact_bytes": 68955,
+      "split_sha256": "d7f5caed34c66307111a2cd430a9bb5d29848a24a901ef9f77a6907c15a30a0d",
+      "sklearn": {
+        "accuracy": 0.9649122807017544,
+        "brier": 0.03280600607841668,
+        "log_loss": 0.11950400286413596
+      },
+      "direct_ort": {
+        "accuracy": 0.9649122807017544,
+        "brier": 0.03280600532889366,
+        "log_loss": 0.11950401216745377
+      },
+      "sklearn_ort_max_probability_difference": 5.724358997927226e-08,
+      "direct_ort_seconds": 0.0005067919846624136,
+      "production_evaluation_seconds": 0.04292812501080334,
+      "cohortplane_summary": {
+        "accuracy": 0.9649122807017544,
+        "brier": 0.032806005645508896,
+        "brier_sum": 5.609826965382021,
+        "fn": 3,
+        "fp": 3,
+        "log_loss": 0.1195040022837365,
+        "loss_sum": 20.43518439051894,
+        "n": 171,
+        "nodes": 3,
+        "scope": "pooled_record_weighted",
+        "tn": 104,
+        "tp": 61
+      },
+      "nodes": [
+        {
+          "n": 57,
+          "tp": 24,
+          "tn": 31,
+          "fp": 1,
+          "fn": 1
+        },
+        {
+          "n": 57,
+          "tp": 18,
+          "tn": 38,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "n": 57,
+          "tp": 19,
+          "tn": 35,
+          "fp": 2,
+          "fn": 1
+        }
+      ],
+      "cohortplane": {
+        "accuracy": 0.9649122807017544,
+        "brier": 0.032806005645508896,
+        "log_loss": 0.1195040022835552
+      },
+      "ort_cohortplane_max_probability_difference": 0.0,
+      "gate": {
+        "missing_evidence_http": 409,
+        "after_evaluation": "eligible",
+        "eligible_prediction_http": 200,
+        "changed_artifact_http": 503,
+        "revoked_prediction_http": 503
+      },
+      "local_freshness": {
+        "dataset_bytes": 35297,
+        "request_seconds": [
+          0.004037749982671812,
+          0.0038787499943282455,
+          0.004265832976670936,
+          0.004231958009768277,
+          0.004050249990541488,
+          0.0041628750041127205,
+          0.004264291987055913,
+          0.004025625006761402,
+          0.0035690839868038893,
+          0.003608333005104214,
+          0.003688333003083244,
+          0.004171542008407414,
+          0.00402104199747555,
+          0.003791291994275525,
+          0.0038727920036762953,
+          0.00404662499204278,
+          0.00405037502059713,
+          0.0040462909964844584,
+          0.003740707994438708,
+          0.0037472500116564333,
+          0.004132708010729402
+        ],
+        "controller_before_heartbeat": "eligible",
+        "unreported_local_change_http": 503,
+        "restored_http": 200,
+        "unreported_other_node_change_http": 200
+      },
+      "unconfigured_artifact_refused": true
+    },
+    {
+      "dataset": "banknote",
+      "seed": 7,
+      "train_records": 960,
+      "test_records": 412,
+      "artifact_sha256": "d4028e4d3ef0a68f74b8beabff568b19e587233286fe3d222c7f7cef48566428",
+      "artifact_bytes": 90928,
+      "split_sha256": "3668b6c51f9bdd6dd046a90edf549a07e6174b66f738382ef4007ae2b79e5934",
+      "sklearn": {
+        "accuracy": 0.9854368932038835,
+        "brier": 0.011543090129281185,
+        "log_loss": 0.05086722859180685
+      },
+      "direct_ort": {
+        "accuracy": 0.9854368932038835,
+        "brier": 0.011543091386556625,
+        "log_loss": 0.0508672371506691
+      },
+      "sklearn_ort_max_probability_difference": 1.0946491268981617e-07,
+      "direct_ort_seconds": 0.0011412920139264315,
+      "production_evaluation_seconds": 0.04317691599135287,
+      "cohortplane_summary": {
+        "accuracy": 0.9854368932038835,
+        "brier": 0.011543090358860494,
+        "brier_sum": 4.755753227850524,
+        "fn": 1,
+        "fp": 5,
+        "log_loss": 0.05086723061569029,
+        "loss_sum": 20.9572990136644,
+        "n": 412,
+        "nodes": 3,
+        "scope": "pooled_record_weighted",
+        "tn": 224,
+        "tp": 182
+      },
+      "nodes": [
+        {
+          "n": 137,
+          "tp": 59,
+          "tn": 78,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "n": 137,
+          "tp": 59,
+          "tn": 74,
+          "fp": 3,
+          "fn": 1
+        },
+        {
+          "n": 138,
+          "tp": 64,
+          "tn": 72,
+          "fp": 2,
+          "fn": 0
+        }
+      ],
+      "cohortplane": {
+        "accuracy": 0.9854368932038835,
+        "brier": 0.011543090358860496,
+        "log_loss": 0.05086723061561993
+      },
+      "ort_cohortplane_max_probability_difference": 0.0,
+      "gate": {
+        "missing_evidence_http": 409,
+        "after_evaluation": "eligible",
+        "eligible_prediction_http": 200,
+        "changed_artifact_http": 503,
+        "revoked_prediction_http": 503
+      },
+      "local_freshness": {
+        "dataset_bytes": 13202,
+        "request_seconds": [
+          0.003925500001059845,
+          0.0036820420064032078,
+          0.0038425840029958636,
+          0.0036950829962734133,
+          0.003999000007752329,
+          0.0035001669893972576,
+          0.0037090840050950646,
+          0.00356137499329634,
+          0.0034713750064838678,
+          0.004301541979657486,
+          0.0043047500075772405,
+          0.0037395409890450537,
+          0.00402324998867698,
+          0.0045639580057468265,
+          0.003886999998940155,
+          0.0038139579992275685,
+          0.0035423749941401184,
+          0.00363691701204516,
+          0.0036145840131212026,
+          0.0041509169968776405,
+          0.0037930409889668226
+        ],
+        "controller_before_heartbeat": "eligible",
+        "unreported_local_change_http": 503,
+        "restored_http": 200,
+        "unreported_other_node_change_http": 200
+      },
+      "unconfigured_artifact_refused": true
+    },
+    {
+      "dataset": "banknote",
+      "seed": 19,
+      "train_records": 960,
+      "test_records": 412,
+      "artifact_sha256": "2b36b65e72cec6941cccd953cd6fe3cb046538d00b7988da08c1e3d2c251fb5a",
+      "artifact_bytes": 92461,
+      "split_sha256": "beabea7f90a85e9289de02784237ba813666f5208cb68b4a89e0fb6e88d4f6e5",
+      "sklearn": {
+        "accuracy": 0.9902912621359223,
+        "brier": 0.008796623147481829,
+        "log_loss": 0.04756060954040623
+      },
+      "direct_ort": {
+        "accuracy": 0.9902912621359223,
+        "brier": 0.008796622976660728,
+        "log_loss": 0.047560639679431915
+      },
+      "sklearn_ort_max_probability_difference": 1.1532320542961827e-07,
+      "direct_ort_seconds": 0.0011414169857744128,
+      "production_evaluation_seconds": 0.04405562501051463,
+      "cohortplane_summary": {
+        "accuracy": 0.9902912621359223,
+        "brier": 0.00879662343917654,
+        "brier_sum": 3.6242088569407347,
+        "fn": 2,
+        "fp": 2,
+        "log_loss": 0.04756062021630571,
+        "loss_sum": 19.594975529117953,
+        "n": 412,
+        "nodes": 3,
+        "scope": "pooled_record_weighted",
+        "tn": 227,
+        "tp": 181
+      },
+      "nodes": [
+        {
+          "n": 137,
+          "tp": 52,
+          "tn": 83,
+          "fp": 1,
+          "fn": 1
+        },
+        {
+          "n": 137,
+          "tp": 63,
+          "tn": 73,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "n": 138,
+          "tp": 66,
+          "tn": 71,
+          "fp": 0,
+          "fn": 1
+        }
+      ],
+      "cohortplane": {
+        "accuracy": 0.9902912621359223,
+        "brier": 0.008796623439176542,
+        "log_loss": 0.04756062021612613
+      },
+      "ort_cohortplane_max_probability_difference": 0.0,
+      "gate": {
+        "missing_evidence_http": 409,
+        "after_evaluation": "eligible",
+        "eligible_prediction_http": 200,
+        "changed_artifact_http": 503,
+        "revoked_prediction_http": 503
+      },
+      "local_freshness": {
+        "dataset_bytes": 13178,
+        "request_seconds": [
+          0.004311875003622845,
+          0.004194000008283183,
+          0.0038904169923625886,
+          0.0036747089761774987,
+          0.003984500013757497,
+          0.0038863749941810966,
+          0.0038187500031199306,
+          0.0075562080019153655,
+          0.00409579198458232,
+          0.0037941659975331277,
+          0.0037049580132588744,
+          0.008362458000192419,
+          0.004058416001498699,
+          0.0035826660168822855,
+          0.003394374973140657,
+          0.003705374983837828,
+          0.003705292008817196,
+          0.0037954170256853104,
+          0.004246125026838854,
+          0.003768333001062274,
+          0.003373749990714714
+        ],
+        "controller_before_heartbeat": "eligible",
+        "unreported_local_change_http": 503,
+        "restored_http": 200,
+        "unreported_other_node_change_http": 200
+      },
+      "unconfigured_artifact_refused": true
+    },
+    {
+      "dataset": "banknote",
+      "seed": 43,
+      "train_records": 960,
+      "test_records": 412,
+      "artifact_sha256": "8c3821f674a0790222098be0a5e0289e8e728b4c9c5c92dbe0baa43ebb97e47d",
+      "artifact_bytes": 91366,
+      "split_sha256": "eda64a1b3548ab65647621516f51a7b2b12aa32b3171d882eaef6fe2989d6bec",
+      "sklearn": {
+        "accuracy": 0.9854368932038835,
+        "brier": 0.010599341924668746,
+        "log_loss": 0.04781432851093946
+      },
+      "direct_ort": {
+        "accuracy": 0.9854368932038835,
+        "brier": 0.010599342174828053,
+        "log_loss": 0.04781436175107956
+      },
+      "sklearn_ort_max_probability_difference": 1.5778833739599207e-07,
+      "direct_ort_seconds": 0.0011472500045783818,
+      "production_evaluation_seconds": 0.043594000017037615,
+      "cohortplane_summary": {
+        "accuracy": 0.9854368932038835,
+        "brier": 0.010599342302740265,
+        "brier_sum": 4.366929028728989,
+        "fn": 3,
+        "fp": 3,
+        "log_loss": 0.04781434109628893,
+        "loss_sum": 19.69950853167104,
+        "n": 412,
+        "nodes": 3,
+        "scope": "pooled_record_weighted",
+        "tn": 226,
+        "tp": 180
+      },
+      "nodes": [
+        {
+          "n": 138,
+          "tp": 61,
+          "tn": 75,
+          "fp": 1,
+          "fn": 1
+        },
+        {
+          "n": 137,
+          "tp": 56,
+          "tn": 79,
+          "fp": 1,
+          "fn": 1
+        },
+        {
+          "n": 137,
+          "tp": 63,
+          "tn": 72,
+          "fp": 1,
+          "fn": 1
+        }
+      ],
+      "cohortplane": {
+        "accuracy": 0.9854368932038835,
+        "brier": 0.010599342302740266,
+        "log_loss": 0.04781434109613363
+      },
+      "ort_cohortplane_max_probability_difference": 0.0,
+      "gate": {
+        "missing_evidence_http": 409,
+        "after_evaluation": "eligible",
+        "eligible_prediction_http": 200,
+        "changed_artifact_http": 503,
+        "revoked_prediction_http": 503
+      },
+      "local_freshness": {
+        "dataset_bytes": 13201,
+        "request_seconds": [
+          0.00412812500144355,
+          0.0039160000160336494,
+          0.00381279198336415,
+          0.0038396250165533274,
+          0.003602625016355887,
+          0.003707416995894164,
+          0.00387295798282139,
+          0.003872166998917237,
+          0.0040865420014597476,
+          0.003650250000646338,
+          0.0036822090041823685,
+          0.0038094170158728957,
+          0.0034839999862015247,
+          0.003530042013153434,
+          0.003770667011849582,
+          0.0037107499956618994,
+          0.003619583003455773,
+          0.0038992500049062073,
+          0.003461416985373944,
+          0.003290458000265062,
+          0.003455416008364409
+        ],
+        "controller_before_heartbeat": "eligible",
+        "unreported_local_change_http": 503,
+        "restored_http": 200,
+        "unreported_other_node_change_http": 200
+      },
+      "unconfigured_artifact_refused": true
+    }
+  ]
+}

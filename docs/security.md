@@ -20,7 +20,7 @@ A minimum cohort size is not differential privacy. Repeated aggregates can suppo
 
 A signed task proves what the trusted controller issued, not that the computation is clinically appropriate. A bearer-authenticated result identifies its node but does not prove honest execution. Hardware attestation and verifiable computation are not implemented.
 
-Raw records remain local under this protocol; that does not prevent a compromised operator, node process, filesystem or host from reading them. The trusted built-in kernel is not an arbitrary-code sandbox. Containers reduce operational exposure but do not provide a separate VM boundary.
+Raw records remain local under this protocol; that does not prevent a compromised operator, node process, filesystem or host from reading them. The trusted built-in kernel and opt-in administrator-provisioned ONNX runner are not arbitrary-code sandboxes. ONNX artifacts are hash-pinned and structurally restricted; see [ONNX model boundaries](onnx-models.md). Containers reduce operational exposure but do not provide a separate VM boundary.
 
 Hash-chained audit events detect edits when compared with an independently retained checkpoint. An administrator who controls the database can rewrite an entire chain. External append-only storage and signed export anchoring are not implemented.
 
@@ -33,3 +33,5 @@ The local Compose demonstration uses explicit development HTTP on its internal n
 ## Evidence trust
 
 [Evidence governance](evidence.md) does not attest measurements, cohort membership or node honesty. Context IDs are trusted declarations. Project enforcement is opt-in for backward compatibility; require evidence to block unmanaged deployments. Content digests are not clinical proof.
+
+Scoped predictions check the serving node’s local dataset bytes against accepted evidence before inference. This point-in-time check does not detect unreported changes on other nodes or attest a dishonest node; see [local freshness](local-freshness.md).

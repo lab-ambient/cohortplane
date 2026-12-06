@@ -11,7 +11,7 @@ The repository provides a working, self-hosted evidence and deployment control p
 | Evaluation | Per-node counts, pooled metrics, test splits, provenance | Additional tasks, confidence intervals, subgroup/privacy-aware reporting |
 | Evidence | Versioned measurement/cohort declarations, applicability scopes, per-site and pooled criteria, expiry/revocation, dependency graph, budgeted plans, project-wide serving enforcement | Verified cohort queries, attestation, learned test selection, statistical study design, clinical validation |
 | Training | Real multi-round FedAvg of bounded logistic models; optional NumPy acceleration | Secure aggregation, differential privacy, robust aggregation, deep-model training |
-| Serving | Authorized node-local binary inference and deployment revocation | Autoscaling, latency budgets, batching, model rollout policies |
+| Serving | Authorized node-local binary inference, deployment revocation and pre-prediction local dataset hash checks | Autoscaling, latency budgets, batching, model rollout policies |
 | Apps | Enforced built-in capability modules | Independently deployed third-party applications and sandboxed plugins |
 | Agents | Optional read-only MCP; explicit opt-in writes | Hosted OAuth MCP and per-tool consent system |
 | Operations | CLI, SDKs, Compose, backups, tests, audit chain; read-only WAL snapshots and indexed latest-evidence selection | HA database, managed cloud, external audit anchoring and independent security review |
