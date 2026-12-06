@@ -18,3 +18,5 @@
 - [Evidence lookup optimization, costs and future comparison gates](research/optimization-plan.md)
 
 - [Positioning, audience and reusable public copy](positioning.md)
+
+- [Positioning experiment: protocol and complete outcomes](positioning-experiment.md)

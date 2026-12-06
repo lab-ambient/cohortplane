@@ -11,6 +11,12 @@ The shipped workflow runs trusted, bounded binary logistic regression on numeric
 
 The distinctive workflow connects evaluation results to serving decisions: **allow → invalidate → block → revalidate → allow**. Training, node scheduling and the console support that experiment. Cohortplane runs independently of Somafold; [architecture references](docs/research/everyapp.md) document its design influences.
 
+## Workflow experiment
+
+12/12 reported invalidation cases blocked governed predictions. All three unchanged controls remained available. Six revalidations restored serving. All three unreported data changes remained allowed until the node heartbeat reported the new version; each then blocked.
+
+Synthetic engineering cases; no user-adoption or general superiority claim. [Protocol, all outcomes and reproduction](docs/positioning-experiment.md).
+
 ## Who this is for
 
 Research engineers exploring how model evaluations, dataset versions and applicability rules should govern deployment across independent data owners.

@@ -51,3 +51,9 @@ Describe implemented capabilities as implemented, repository measurements as sco
 ## Next validation priority
 
 Test the evidence lifecycle with an independent research team and identify the minimum interface needed to connect its existing model runner.
+
+## New workflow experiment
+
+12/12 reported invalidation cases blocked governed predictions. All three unchanged controls remained available. Six revalidations restored serving. All three unreported data changes remained allowed until the node heartbeat reported the new version; each then blocked.
+
+Synthetic engineering cases. [Protocol and complete outcomes](positioning-experiment.md). External adoption and time-saving claims still need external validation.
