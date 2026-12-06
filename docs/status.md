@@ -7,7 +7,7 @@ The repository provides a working, self-hosted evidence and deployment control p
 | Gateway | Project RBAC, node identity, revocation, strict API, browser console | SSO/OIDC, MFA, expiring user sessions, external rate limiting integration |
 | Execution | Signed leases, atomic claims, retries, idempotency, cancellation, persistence | Dedicated scheduler, quotas, fleet autoscaling, GPU scheduling |
 | Data boundary | Node-local paths, pinned hashes, local policy, schema/entity checks | Cross-site entity deduplication, source connectors, richer data contracts |
-| Models | Immutable bounded logistic versions and lineage | Independently reviewed ONNX/PyTorch runners and model-specific contracts |
+| Models | Immutable logistic versions and hash-pinned, administrator-provisioned ONNX binary classifiers | Multiclass, general PyTorch execution and independently reviewed runners |
 | Evaluation | Per-node counts, pooled metrics, test splits, provenance | Additional tasks, confidence intervals, subgroup/privacy-aware reporting |
 | Evidence | Versioned measurement/cohort declarations, applicability scopes, per-site and pooled criteria, expiry/revocation, dependency graph, budgeted plans, project-wide serving enforcement | Verified cohort queries, attestation, learned test selection, statistical study design, clinical validation |
 | Training | Real multi-round FedAvg of bounded logistic models; optional NumPy acceleration | Secure aggregation, differential privacy, robust aggregation, deep-model training |

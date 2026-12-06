@@ -20,7 +20,7 @@ Use it to study and extend evidence-to-serving rules in a runnable reference wor
 
 ## Current boundary
 
-Research software. The shipped runtime supports trusted, bounded binary logistic regression on numeric tables. It is not an arbitrary-model runner. Data staying at a node does not establish privacy: secure aggregation and differential privacy are not implemented.
+Research software. The shipped runtime supports trusted logistic models and opt-in, administrator-provisioned ONNX binary classifiers on numeric tables. It is not an arbitrary-model runner. Data staying at a node does not establish privacy: secure aggregation and differential privacy are not implemented.
 
 ## Evidence behind the claim
 
@@ -32,11 +32,11 @@ Public-data examples simulate sites from one dataset. Matched FedAvg and policy-
 
 Repository description:
 
-> Evaluate bounded logistic models across independent data nodes and block governed model use when recorded evidence expires, changes or is revoked.
+> Evaluate logistic and pinned ONNX binary models across independent data nodes and block governed model use when recorded evidence expires, changes or is revoked.
 
 Directory or launch introduction:
 
-> Connect per-site evaluations to explicit deployment decisions. Reproduce allow → invalidate → block → revalidate → allow, with versioned definitions, local node policies and an audit trail. Research software. The shipped runtime supports trusted, bounded binary logistic regression on numeric tables. It is not an arbitrary-model runner. Data staying at a node does not establish privacy: secure aggregation and differential privacy are not implemented.
+> Connect per-site evaluations to explicit deployment decisions. Reproduce allow → invalidate → block → revalidate → allow, with versioned definitions, local node policies and an audit trail. Research software. The shipped runtime supports trusted logistic models and opt-in, administrator-provisioned ONNX binary classifiers on numeric tables. It is not an arbitrary-model runner. Data staying at a node does not establish privacy: secure aggregation and differential privacy are not implemented.
 
 Feedback request:
 
@@ -57,3 +57,7 @@ Test the evidence lifecycle with an independent research team and identify the m
 12/12 reported invalidation cases blocked governed predictions. All three unchanged controls remained available. Six revalidations restored serving. All three unreported data changes remained allowed until the node heartbeat reported the new version; each then blocked.
 
 Synthetic engineering cases. [Protocol and complete outcomes](positioning-experiment.md). External adoption and time-saving claims still need external validation.
+
+## Implemented core improvement (December 6, 2026)
+
+See [onnx-models](onnx-models.md) for the shipped feature, real-data comparison, measured costs and explicit limits. Preserve the earlier synthetic audits as separate engineering evidence.

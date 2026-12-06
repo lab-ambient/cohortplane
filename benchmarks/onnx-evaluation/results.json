@@ -1,0 +1,464 @@
+{
+  "protocol_sha256": "4dbdbf36ebbdedfc2d8504b2c5259901dccf8190690863a212a1dc065957fb8c",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "versions": {
+    "sklearn": "1.9.1",
+    "skl2onnx": "1.20.0",
+    "onnxruntime": "1.32.0",
+    "numpy": "2.5.5"
+  },
+  "source_archives": {
+    "wdbc": [
+      17,
+      "breast+cancer+wisconsin+diagnostic",
+      "wdbc.data",
+      "bc154869ef13f753f9e2b5a17e248cfe1ba4b6721db7c4da9f4880e40b05d3af"
+    ],
+    "banknote": [
+      267,
+      "banknote+authentication",
+      "data_banknote_authentication.txt",
+      "1e2acd9a2085fadf3d8145c12d3d22af853320d52294a6590c2eaf75fdc05227"
+    ]
+  },
+  "runs": [
+    {
+      "dataset": "wdbc",
+      "seed": 7,
+      "train_records": 398,
+      "test_records": 171,
+      "artifact_sha256": "e3129b944114c38d60916a22fe1a7a6a0133fe9cd1122c64fa9458515436dae3",
+      "artifact_bytes": 65231,
+      "split_sha256": "673a7b805a593e13dd4734b0959c3ba61d8faa1a8aca482576329d9e1c589dd4",
+      "sklearn": {
+        "accuracy": 0.935672514619883,
+        "brier": 0.045242924372531135,
+        "log_loss": 0.17765873485937705
+      },
+      "direct_ort": {
+        "accuracy": 0.935672514619883,
+        "brier": 0.045242924243211746,
+        "log_loss": 0.17765875160694122
+      },
+      "sklearn_ort_max_probability_difference": 3.9736429924275285e-08,
+      "direct_ort_seconds": 0.0005602919845841825,
+      "production_evaluation_seconds": 0.04382741599692963,
+      "cohortplane_summary": {
+        "accuracy": 0.935672514619883,
+        "brier": 0.04524292435952283,
+        "brier_sum": 7.736540065478405,
+        "fn": 8,
+        "fp": 3,
+        "log_loss": 0.17765873326684575,
+        "loss_sum": 30.379643388630626,
+        "n": 171,
+        "nodes": 3,
+        "scope": "pooled_record_weighted",
+        "tn": 104,
+        "tp": 56
+      },
+      "nodes": [
+        {
+          "n": 57,
+          "tp": 13,
+          "tn": 41,
+          "fp": 1,
+          "fn": 2
+        },
+        {
+          "n": 57,
+          "tp": 22,
+          "tn": 30,
+          "fp": 2,
+          "fn": 3
+        },
+        {
+          "n": 57,
+          "tp": 21,
+          "tn": 33,
+          "fp": 0,
+          "fn": 3
+        }
+      ],
+      "cohortplane": {
+        "accuracy": 0.935672514619883,
+        "brier": 0.045242924359522825,
+        "log_loss": 0.17765873326669374
+      },
+      "ort_cohortplane_max_probability_difference": 0.0,
+      "gate": {
+        "missing_evidence_http": 409,
+        "after_evaluation": "eligible",
+        "eligible_prediction_http": 200,
+        "changed_artifact_http": 503,
+        "revoked_prediction_http": 503
+      },
+      "unconfigured_artifact_refused": true
+    },
+    {
+      "dataset": "wdbc",
+      "seed": 19,
+      "train_records": 398,
+      "test_records": 171,
+      "artifact_sha256": "06a35267a616025d0685009dee2de6e6b2a849765df3cad945306eb663cfe80e",
+      "artifact_bytes": 62968,
+      "split_sha256": "c947ff93937418c03bfaae216af38acc0e69cfc21d23199f196813ce5f321bf5",
+      "sklearn": {
+        "accuracy": 0.9239766081871345,
+        "brier": 0.04799085644634807,
+        "log_loss": 0.165608031755092
+      },
+      "direct_ort": {
+        "accuracy": 0.9239766081871345,
+        "brier": 0.04799085482954979,
+        "log_loss": 0.16560804843902588
+      },
+      "sklearn_ort_max_probability_difference": 4.20943692680531e-08,
+      "direct_ort_seconds": 0.0004843749920837581,
+      "production_evaluation_seconds": 0.04028275000746362,
+      "cohortplane_summary": {
+        "accuracy": 0.9239766081871345,
+        "brier": 0.04799085652104651,
+        "brier_sum": 8.206436465098953,
+        "fn": 6,
+        "fp": 7,
+        "log_loss": 0.16560803187981374,
+        "loss_sum": 28.31897345144815,
+        "n": 171,
+        "nodes": 3,
+        "scope": "pooled_record_weighted",
+        "tn": 100,
+        "tp": 58
+      },
+      "nodes": [
+        {
+          "n": 57,
+          "tp": 16,
+          "tn": 39,
+          "fp": 1,
+          "fn": 1
+        },
+        {
+          "n": 57,
+          "tp": 19,
+          "tn": 31,
+          "fp": 4,
+          "fn": 3
+        },
+        {
+          "n": 57,
+          "tp": 23,
+          "tn": 30,
+          "fp": 2,
+          "fn": 2
+        }
+      ],
+      "cohortplane": {
+        "accuracy": 0.9239766081871345,
+        "brier": 0.0479908565210465,
+        "log_loss": 0.16560803187963835
+      },
+      "ort_cohortplane_max_probability_difference": 0.0,
+      "gate": {
+        "missing_evidence_http": 409,
+        "after_evaluation": "eligible",
+        "eligible_prediction_http": 200,
+        "changed_artifact_http": 503,
+        "revoked_prediction_http": 503
+      },
+      "unconfigured_artifact_refused": true
+    },
+    {
+      "dataset": "wdbc",
+      "seed": 43,
+      "train_records": 398,
+      "test_records": 171,
+      "artifact_sha256": "38fd621595edf4437ed95ab0906f05a21d2338fc5f2f9024489f33c362c86e62",
+      "artifact_bytes": 68955,
+      "split_sha256": "d7f5caed34c66307111a2cd430a9bb5d29848a24a901ef9f77a6907c15a30a0d",
+      "sklearn": {
+        "accuracy": 0.9649122807017544,
+        "brier": 0.03280600607841668,
+        "log_loss": 0.11950400286413596
+      },
+      "direct_ort": {
+        "accuracy": 0.9649122807017544,
+        "brier": 0.03280600532889366,
+        "log_loss": 0.11950401216745377
+      },
+      "sklearn_ort_max_probability_difference": 5.724358997927226e-08,
+      "direct_ort_seconds": 0.0005404999828897417,
+      "production_evaluation_seconds": 0.04486029199324548,
+      "cohortplane_summary": {
+        "accuracy": 0.9649122807017544,
+        "brier": 0.032806005645508896,
+        "brier_sum": 5.609826965382021,
+        "fn": 3,
+        "fp": 3,
+        "log_loss": 0.1195040022837365,
+        "loss_sum": 20.43518439051894,
+        "n": 171,
+        "nodes": 3,
+        "scope": "pooled_record_weighted",
+        "tn": 104,
+        "tp": 61
+      },
+      "nodes": [
+        {
+          "n": 57,
+          "tp": 24,
+          "tn": 31,
+          "fp": 1,
+          "fn": 1
+        },
+        {
+          "n": 57,
+          "tp": 18,
+          "tn": 38,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "n": 57,
+          "tp": 19,
+          "tn": 35,
+          "fp": 2,
+          "fn": 1
+        }
+      ],
+      "cohortplane": {
+        "accuracy": 0.9649122807017544,
+        "brier": 0.032806005645508896,
+        "log_loss": 0.1195040022835552
+      },
+      "ort_cohortplane_max_probability_difference": 0.0,
+      "gate": {
+        "missing_evidence_http": 409,
+        "after_evaluation": "eligible",
+        "eligible_prediction_http": 200,
+        "changed_artifact_http": 503,
+        "revoked_prediction_http": 503
+      },
+      "unconfigured_artifact_refused": true
+    },
+    {
+      "dataset": "banknote",
+      "seed": 7,
+      "train_records": 960,
+      "test_records": 412,
+      "artifact_sha256": "d4028e4d3ef0a68f74b8beabff568b19e587233286fe3d222c7f7cef48566428",
+      "artifact_bytes": 90928,
+      "split_sha256": "3668b6c51f9bdd6dd046a90edf549a07e6174b66f738382ef4007ae2b79e5934",
+      "sklearn": {
+        "accuracy": 0.9854368932038835,
+        "brier": 0.011543090129281185,
+        "log_loss": 0.05086722859180685
+      },
+      "direct_ort": {
+        "accuracy": 0.9854368932038835,
+        "brier": 0.011543091386556625,
+        "log_loss": 0.0508672371506691
+      },
+      "sklearn_ort_max_probability_difference": 1.0946491268981617e-07,
+      "direct_ort_seconds": 0.0011839999933727086,
+      "production_evaluation_seconds": 0.047230166994268075,
+      "cohortplane_summary": {
+        "accuracy": 0.9854368932038835,
+        "brier": 0.011543090358860494,
+        "brier_sum": 4.755753227850524,
+        "fn": 1,
+        "fp": 5,
+        "log_loss": 0.05086723061569029,
+        "loss_sum": 20.9572990136644,
+        "n": 412,
+        "nodes": 3,
+        "scope": "pooled_record_weighted",
+        "tn": 224,
+        "tp": 182
+      },
+      "nodes": [
+        {
+          "n": 137,
+          "tp": 59,
+          "tn": 74,
+          "fp": 3,
+          "fn": 1
+        },
+        {
+          "n": 138,
+          "tp": 64,
+          "tn": 72,
+          "fp": 2,
+          "fn": 0
+        },
+        {
+          "n": 137,
+          "tp": 59,
+          "tn": 78,
+          "fp": 0,
+          "fn": 0
+        }
+      ],
+      "cohortplane": {
+        "accuracy": 0.9854368932038835,
+        "brier": 0.011543090358860496,
+        "log_loss": 0.05086723061561993
+      },
+      "ort_cohortplane_max_probability_difference": 0.0,
+      "gate": {
+        "missing_evidence_http": 409,
+        "after_evaluation": "eligible",
+        "eligible_prediction_http": 200,
+        "changed_artifact_http": 503,
+        "revoked_prediction_http": 503
+      },
+      "unconfigured_artifact_refused": true
+    },
+    {
+      "dataset": "banknote",
+      "seed": 19,
+      "train_records": 960,
+      "test_records": 412,
+      "artifact_sha256": "2b36b65e72cec6941cccd953cd6fe3cb046538d00b7988da08c1e3d2c251fb5a",
+      "artifact_bytes": 92461,
+      "split_sha256": "beabea7f90a85e9289de02784237ba813666f5208cb68b4a89e0fb6e88d4f6e5",
+      "sklearn": {
+        "accuracy": 0.9902912621359223,
+        "brier": 0.008796623147481829,
+        "log_loss": 0.04756060954040623
+      },
+      "direct_ort": {
+        "accuracy": 0.9902912621359223,
+        "brier": 0.008796622976660728,
+        "log_loss": 0.047560639679431915
+      },
+      "sklearn_ort_max_probability_difference": 1.1532320542961827e-07,
+      "direct_ort_seconds": 0.001152124983491376,
+      "production_evaluation_seconds": 0.041750250005861744,
+      "cohortplane_summary": {
+        "accuracy": 0.9902912621359223,
+        "brier": 0.00879662343917654,
+        "brier_sum": 3.6242088569407347,
+        "fn": 2,
+        "fp": 2,
+        "log_loss": 0.04756062021630571,
+        "loss_sum": 19.594975529117953,
+        "n": 412,
+        "nodes": 3,
+        "scope": "pooled_record_weighted",
+        "tn": 227,
+        "tp": 181
+      },
+      "nodes": [
+        {
+          "n": 137,
+          "tp": 52,
+          "tn": 83,
+          "fp": 1,
+          "fn": 1
+        },
+        {
+          "n": 137,
+          "tp": 63,
+          "tn": 73,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "n": 138,
+          "tp": 66,
+          "tn": 71,
+          "fp": 0,
+          "fn": 1
+        }
+      ],
+      "cohortplane": {
+        "accuracy": 0.9902912621359223,
+        "brier": 0.008796623439176542,
+        "log_loss": 0.04756062021612613
+      },
+      "ort_cohortplane_max_probability_difference": 0.0,
+      "gate": {
+        "missing_evidence_http": 409,
+        "after_evaluation": "eligible",
+        "eligible_prediction_http": 200,
+        "changed_artifact_http": 503,
+        "revoked_prediction_http": 503
+      },
+      "unconfigured_artifact_refused": true
+    },
+    {
+      "dataset": "banknote",
+      "seed": 43,
+      "train_records": 960,
+      "test_records": 412,
+      "artifact_sha256": "8c3821f674a0790222098be0a5e0289e8e728b4c9c5c92dbe0baa43ebb97e47d",
+      "artifact_bytes": 91366,
+      "split_sha256": "eda64a1b3548ab65647621516f51a7b2b12aa32b3171d882eaef6fe2989d6bec",
+      "sklearn": {
+        "accuracy": 0.9854368932038835,
+        "brier": 0.010599341924668746,
+        "log_loss": 0.04781432851093946
+      },
+      "direct_ort": {
+        "accuracy": 0.9854368932038835,
+        "brier": 0.010599342174828053,
+        "log_loss": 0.04781436175107956
+      },
+      "sklearn_ort_max_probability_difference": 1.5778833739599207e-07,
+      "direct_ort_seconds": 0.0011678340088110417,
+      "production_evaluation_seconds": 0.06471891701221466,
+      "cohortplane_summary": {
+        "accuracy": 0.9854368932038835,
+        "brier": 0.010599342302740265,
+        "brier_sum": 4.366929028728989,
+        "fn": 3,
+        "fp": 3,
+        "log_loss": 0.04781434109628893,
+        "loss_sum": 19.69950853167104,
+        "n": 412,
+        "nodes": 3,
+        "scope": "pooled_record_weighted",
+        "tn": 226,
+        "tp": 180
+      },
+      "nodes": [
+        {
+          "n": 137,
+          "tp": 56,
+          "tn": 79,
+          "fp": 1,
+          "fn": 1
+        },
+        {
+          "n": 138,
+          "tp": 61,
+          "tn": 75,
+          "fp": 1,
+          "fn": 1
+        },
+        {
+          "n": 137,
+          "tp": 63,
+          "tn": 72,
+          "fp": 1,
+          "fn": 1
+        }
+      ],
+      "cohortplane": {
+        "accuracy": 0.9854368932038835,
+        "brier": 0.010599342302740266,
+        "log_loss": 0.04781434109613363
+      },
+      "ort_cohortplane_max_probability_difference": 0.0,
+      "gate": {
+        "missing_evidence_http": 409,
+        "after_evaluation": "eligible",
+        "eligible_prediction_http": 200,
+        "changed_artifact_http": 503,
+        "revoked_prediction_http": 503
+      },
+      "unconfigured_artifact_refused": true
+    }
+  ]
+}

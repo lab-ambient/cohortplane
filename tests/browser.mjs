@@ -22,6 +22,14 @@ try{
  await page.locator('nav a[href="#access"]').click();await page.getByLabel('Workspace name').fill(workspace);await page.getByRole('button',{name:'Create workspace',exact:true}).click();await page.waitForTimeout(250);
  await page.locator('#project').selectOption({label:workspace});await page.waitForTimeout(200);
  await page.locator('nav a[href="#models"]').click();await page.getByRole('button',{name:'Register model',exact:true}).click();await page.getByLabel('Model name',{exact:true}).fill('Browser baseline');await page.getByRole('button',{name:'Save',exact:true}).click();await page.locator('.ledger').getByText('Browser baseline',{exact:true}).waitFor();
+ await page.getByRole('button',{name:'Register model',exact:true}).click();
+ await page.getByLabel('Model name',{exact:true}).fill('Browser ONNX');
+ await page.locator('textarea[name="spec"]').fill(JSON.stringify({kind:'onnx-binary-v1',features:['x'],artifact_sha256:'a'.repeat(64),input_name:'features',output_name:'probabilities'}));
+ await page.getByRole('button',{name:'Save',exact:true}).click();
+ await page.locator('.ledger').getByText('Browser ONNX',{exact:true}).waitFor();
+ await page.getByLabel('Inspect model').selectOption({label:'Browser ONNX'});
+ await page.getByRole('heading',{name:'Pinned ONNX classifier',exact:true}).waitFor();
+ for(const width of [1440,390,320]){await page.setViewportSize({width,height:1000});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`ONNX overflow ${width}`);}
  await page.locator('nav a[href="#nodes"]').click();await page.getByRole('button',{name:'Enroll node'}).click();await page.getByLabel('Node name',{exact:true}).fill('Browser node');await page.getByRole('button',{name:'Save',exact:true}).click();await page.getByRole('heading',{name:'Save this credential'}).waitFor();
  const enrollment=JSON.parse(await page.locator('#issued-secret').inputValue());assert(enrollment.token.startsWith('cp_'));
  await page.getByRole('button',{name:'Refresh',exact:true}).click();await page.getByRole('button',{name:'Disable',exact:true}).click();await page.getByRole('button',{name:'Enable',exact:true}).click();await page.getByRole('button',{name:'Disable',exact:true}).waitFor();

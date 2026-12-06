@@ -1,10 +1,20 @@
-export type ModelSpec = {
+export type LogisticModelSpec = {
   kind: "logistic-v1";
   features: string[];
   weights: number[];
   intercept: number;
   threshold: number;
 };
+export type OnnxModelSpec = {
+  kind: "onnx-binary-v1";
+  features: string[];
+  artifact_sha256: string;
+  input_name: string;
+  output_name: string;
+  positive_class_index?: 0 | 1;
+  threshold?: number;
+};
+export type ModelSpec = LogisticModelSpec | OnnxModelSpec;
 export type RunSpec = {
   scope_id?: string;
   name: string;

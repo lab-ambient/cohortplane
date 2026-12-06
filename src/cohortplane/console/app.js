@@ -231,7 +231,7 @@ async function render() {
           )
         : empty(
             "No models registered",
-            "Start with a bounded logistic model. Its numerical parameters are immutable once registered.",
+            "Register a bounded logistic model or a hash-pinned ONNX binary classifier provisioned by node administrators.",
           )
     }`;
   }
@@ -323,7 +323,7 @@ function showForm(kind) {
     title = "";
   if (kind === "run") {
     title = "Launch an experiment";
-    fields = `<label>Run name<input name="name" required maxlength="100" placeholder="Cross-node evaluation"></label><label>Operation<select name="operation"><option value="evaluate">Evaluate test cohorts</option><option value="train">Federated training</option></select></label><label>Model<select name="model_id" required>${options("models")}</select></label><label>Dataset ID<input name="dataset_id" required pattern="[a-z][a-z0-9-]{1,47}" value="${esc(data.nodes.flatMap(n=>n.datasets||[])[0]?.id || 'records')}"></label>${checks()}<label>Training rounds<input name="rounds" type="number" min="1" max="10" value="1" required></label><label>Minimum entities per node<input name="min_subjects" type="number" min="5" max="10000" value="10" required></label><p class="wide muted">Evaluation always uses the test split. Training uses the train split and requires at least two nodes with weight export enabled.</p>`;
+    fields = `<label>Run name<input name="name" required maxlength="100" placeholder="Cross-node evaluation"></label><label>Operation<select name="operation"><option value="evaluate">Evaluate test cohorts</option><option value="train">Federated training</option></select></label><label>Model<select name="model_id" required>${options("models")}</select></label><label>Dataset ID<input name="dataset_id" required pattern="[a-z][a-z0-9-]{1,47}" value="${esc(data.nodes.flatMap(n=>n.datasets||[])[0]?.id || 'records')}"></label>${checks()}<label>Training rounds<input name="rounds" type="number" min="1" max="10" value="1" required></label><label>Minimum entities per node<input name="min_subjects" type="number" min="5" max="10000" value="10" required></label><p class="wide muted">Evaluation always uses the test split. Training supports logistic models only, uses the train split and requires at least two nodes with weight export enabled.</p>`;
   }
   if (kind === "node") {
     title = "Enroll a data node";
@@ -332,7 +332,7 @@ function showForm(kind) {
   }
   if (kind === "model") {
     title = "Register an immutable model";
-    fields = `<label class="wide">Model name<input name="name" required maxlength="100"></label><label class="wide">Logistic model specification<textarea name="spec" required>{"kind":"logistic-v1","features":["radius","texture"],"weights":[0,0],"intercept":0,"threshold":0.5}</textarea></label>`;
+    fields = `<label class="wide">Model name<input name="name" required maxlength="100"></label><label class="wide">Model specification (logistic or pinned ONNX)<textarea name="spec" required>{"kind":"logistic-v1","features":["radius","texture"],"weights":[0,0],"intercept":0,"threshold":0.5}</textarea></label>`;
   }
   if (kind === "deployment") {
     title = "Publish to nodes";

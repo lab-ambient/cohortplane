@@ -25,7 +25,10 @@ def safe_gateway(url, development=False):
 
 class Node:
     def __init__(self, config, client=None):
+        from cohortplane.node.onnx_runtime import TrustedOnnxRuntime
+
         self.config = config
+        self.onnx_runtime = TrustedOnnxRuntime(config.get("model_artifacts", {}))
         self.base = safe_gateway(config["gateway"], config.get("development", False))
         self.client = client or httpx.Client(base_url=self.base, timeout=30, follow_redirects=False)
         self.headers = {"Authorization": "Bearer " + config["token"]}
@@ -65,7 +68,13 @@ class Node:
         self.request(
             "POST",
             "/api/node/heartbeat",
-            json={"datasets": datasets, "kernels": self.config["policy"].get("kernels", ["evaluate"])},
+            json={
+                "datasets": datasets,
+                "kernels": self.config["policy"].get("kernels", ["evaluate"]),
+                "runtime": "trusted-onnx-binary-v1"
+                if self.config.get("model_artifacts")
+                else "trusted-logistic-v1",
+            },
         )
 
     def once(self):
@@ -88,7 +97,9 @@ class Node:
                 raise NodeRefusal("policy_denied")
             # Re-enforce current local policy and pinned bytes on every retry.
             source = self.datasets[task["dataset_id"]]
-            result = Result.model_validate(execute(task, source, self.config["policy"])).model_dump()
+            result = Result.model_validate(
+                execute(task, source, self.config["policy"], self.onnx_runtime)
+            ).model_dump()
             with sqlite3.connect(self.journal) as db:
                 previous = db.execute("SELECT digest FROM results WHERE job=?", (jid,)).fetchone()
                 if previous and previous[0] != digest(result):

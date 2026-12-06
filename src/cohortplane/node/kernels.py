@@ -4,7 +4,7 @@ import io
 import math
 from pathlib import Path
 
-from cohortplane.contracts import ModelSpec
+from cohortplane.contracts import parse_model
 
 
 class NodeRefusal(Exception):
@@ -57,7 +57,7 @@ def probability(model, features):
     return e / (1 + e)
 
 
-def execute(task, dataset, policy):
+def execute(task, dataset, policy, onnx_runtime=None):
     kind = task["operation"]
     if kind not in policy.get("kernels", ["evaluate"]):
         raise NodeRefusal("policy_denied")
@@ -66,7 +66,15 @@ def execute(task, dataset, policy):
     context = task.get("evidence_context")
     if context and any(dataset.get(k) != context[k] for k in ["measurement_id", "cohort_id"]):
         raise NodeRefusal("policy_denied")
-    model = ModelSpec.model_validate(task["model"]).model_dump()
+    model = parse_model(task["model"]).model_dump()
+
+    def predict(x):
+        return probability(model, x)
+
+    if model["kind"] == "onnx-binary-v1":
+        if kind != "evaluate" or onnx_runtime is None:
+            raise NodeRefusal("policy_denied")
+        predict = onnx_runtime.prepare(model)
     if dataset["features"] != model["features"]:
         raise NodeRefusal("invalid_dataset")
     data, version = load_dataset(dataset["path"], model["features"], task["dataset_version"])
@@ -80,7 +88,7 @@ def execute(task, dataset, policy):
     if kind == "evaluate":
         result = {**base, "tp": 0, "tn": 0, "fp": 0, "fn": 0, "brier_sum": 0.0, "loss_sum": 0.0}
         for _, x, y in rows:
-            p = probability(model, x)
+            p = predict(x)
             predicted = int(p >= model["threshold"])
             result[{(1, 1): "tp", (0, 0): "tn", (1, 0): "fp", (0, 1): "fn"}[(predicted, y)]] += 1
             result["brier_sum"] += (p - y) ** 2

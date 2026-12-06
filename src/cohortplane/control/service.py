@@ -4,7 +4,7 @@ import time
 
 from fastapi import HTTPException
 
-from cohortplane.contracts import APPS, ModelSpec, canonical, digest
+from cohortplane.contracts import APPS, ModelSpec, canonical, digest, parse_model
 from cohortplane.control.store import Store, new_id
 from cohortplane.identity import sign
 
@@ -42,7 +42,7 @@ def enabled(db, project, operation):
 
 
 def register_model(db, project, name, spec, lineage=None):
-    spec = ModelSpec.model_validate(spec).model_dump()
+    spec = parse_model(spec).model_dump()
     checksum = digest(spec)
     for m in objects(db, project, "model"):
         if m["digest"] == checksum:
@@ -87,6 +87,8 @@ def create_run(db, project, actor, spec, key=None):
 
     evidence_context = validate_run(db, project, spec) if spec.scope_id else None
     model = object_row(db, project, "model", spec.model_id)
+    if spec.operation == "train" and model["spec"]["kind"] != "logistic-v1":
+        fail(409, "model_training_unsupported")
     versions = {}
     provenance = {}
     for nid in spec.node_ids:

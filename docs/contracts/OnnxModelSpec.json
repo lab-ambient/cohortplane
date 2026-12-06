@@ -1,0 +1,63 @@
+{
+  "additionalProperties": false,
+  "description": "A hash reference to administrator-provisioned bytes, never an upload or URL.",
+  "properties": {
+    "kind": {
+      "const": "onnx-binary-v1",
+      "title": "Kind",
+      "type": "string"
+    },
+    "features": {
+      "items": {
+        "pattern": "^[a-z][a-z0-9_]{0,47}$",
+        "type": "string"
+      },
+      "maxItems": 32,
+      "minItems": 1,
+      "title": "Features",
+      "type": "array"
+    },
+    "artifact_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Artifact Sha256",
+      "type": "string"
+    },
+    "input_name": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Input Name",
+      "type": "string"
+    },
+    "output_name": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Output Name",
+      "type": "string"
+    },
+    "positive_class_index": {
+      "default": 1,
+      "enum": [
+        0,
+        1
+      ],
+      "title": "Positive Class Index",
+      "type": "integer"
+    },
+    "threshold": {
+      "default": 0.5,
+      "exclusiveMaximum": 1,
+      "exclusiveMinimum": 0,
+      "title": "Threshold",
+      "type": "number"
+    }
+  },
+  "required": [
+    "kind",
+    "features",
+    "artifact_sha256",
+    "input_name",
+    "output_name"
+  ],
+  "title": "OnnxModelSpec",
+  "type": "object"
+}

@@ -3,8 +3,8 @@ import secrets
 import httpx
 from fastapi import FastAPI, Header, HTTPException
 
-from cohortplane.contracts import ModelSpec, PredictionInput, digest
-from cohortplane.node.kernels import probability
+from cohortplane.contracts import PredictionInput, digest, parse_model
+from cohortplane.node.kernels import NodeRefusal, probability
 
 
 def create_serving_app(node, inference_token):
@@ -33,10 +33,18 @@ def create_serving_app(node, inference_token):
                 getattr(body, k) != gate[k] for k in ["measurement_id", "cohort_id"]
             ):
                 raise HTTPException(409, "input_context_not_supported")
-        model = ModelSpec.model_validate(registered["spec"]).model_dump()
+        model = parse_model(registered["spec"]).model_dump()
         if digest(model) != registered["digest"] or set(body.features) != set(model["features"]):
             raise HTTPException(422, "feature_schema_mismatch")
-        p = probability(model, [body.features[f] for f in model["features"]])
+        values = [body.features[f] for f in model["features"]]
+        try:
+            p = (
+                node.onnx_runtime.prepare(model)(values)
+                if model["kind"] == "onnx-binary-v1"
+                else probability(model, values)
+            )
+        except NodeRefusal as exc:
+            raise HTTPException(503, "model_artifact_unavailable") from exc
         return {
             "evidence_gate": gate,
             "probability": p,

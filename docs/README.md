@@ -1,5 +1,7 @@
 # Cohortplane documentation
 
+New: [Administrator-provisioned ONNX binary classifiers](onnx-models.md), with real-data comparisons and explicit limitations.
+
 - [Evidence-driven execution and reproduction](evidence.md)
 - [Evidence workspace design](evidence-design.md)
 - [Fair method comparison and data ownership](research/fair-comparison.md)

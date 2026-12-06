@@ -2254,7 +2254,10 @@
           },
           "runtime": {
             "type": "string",
-            "const": "trusted-logistic-v1",
+            "enum": [
+              "trusted-logistic-v1",
+              "trusted-onnx-binary-v1"
+            ],
             "title": "Runtime",
             "default": "trusted-logistic-v1"
           }
@@ -2439,6 +2442,69 @@
         ],
         "title": "NodeInput"
       },
+      "OnnxModelSpec": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "onnx-binary-v1",
+            "title": "Kind"
+          },
+          "features": {
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,47}$"
+            },
+            "type": "array",
+            "maxItems": 32,
+            "minItems": 1,
+            "title": "Features"
+          },
+          "artifact_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Artifact Sha256"
+          },
+          "input_name": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Input Name"
+          },
+          "output_name": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Output Name"
+          },
+          "positive_class_index": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ],
+            "title": "Positive Class Index",
+            "default": 1
+          },
+          "threshold": {
+            "type": "number",
+            "exclusiveMaximum": 1.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Threshold",
+            "default": 0.5
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind",
+          "features",
+          "artifact_sha256",
+          "input_name",
+          "output_name"
+        ],
+        "title": "OnnxModelSpec",
+        "description": "A hash reference to administrator-provisioned bytes, never an upload or URL."
+      },
       "PlanInput": {
         "properties": {
           "name": {
@@ -2499,7 +2565,15 @@
             "title": "Name"
           },
           "spec": {
-            "$ref": "#/components/schemas/ModelSpec"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ModelSpec"
+              },
+              {
+                "$ref": "#/components/schemas/OnnxModelSpec"
+              }
+            ],
+            "title": "Spec"
           }
         },
         "additionalProperties": false,

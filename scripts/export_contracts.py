@@ -10,6 +10,7 @@ from cohortplane.contracts import (
     DeploymentInput,
     Heartbeat,
     ModelSpec,
+    OnnxModelSpec,
     PredictionInput,
     RunInput,
 )
@@ -25,6 +26,7 @@ from cohortplane.evidence_contracts import (
 MODELS = [
     RunInput,
     ModelSpec,
+    OnnxModelSpec,
     Completion,
     Heartbeat,
     PredictionInput,

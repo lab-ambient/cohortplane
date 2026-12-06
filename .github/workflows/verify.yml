@@ -11,8 +11,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: uv sync --frozen --extra dev --extra agent --extra accelerated
-      - run: uv run --extra dev --extra agent --extra accelerated pytest -q
+      - run: uv sync --frozen --extra dev --extra agent --extra accelerated --extra onnx
+      - run: uv run --extra dev --extra agent --extra accelerated --extra onnx pytest -q
       - run: uv run ruff check .
       - run: uv run python scripts/check_contracts.py
       - run: uv run ruff format --check src scripts tests examples

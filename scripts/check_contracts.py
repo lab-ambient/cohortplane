@@ -10,6 +10,7 @@ from cohortplane.contracts import (
     DeploymentInput,
     Heartbeat,
     ModelSpec,
+    OnnxModelSpec,
     PredictionInput,
     RunInput,
 )
@@ -27,6 +28,7 @@ for name, value in APPS.items():
 for model in [
     RunInput,
     ModelSpec,
+    OnnxModelSpec,
     Completion,
     Heartbeat,
     PredictionInput,

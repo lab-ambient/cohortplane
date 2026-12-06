@@ -7,11 +7,17 @@
 Cohortplane is a **research control plane for evaluation evidence and deployment gates**.
 Evaluate models at independent data nodes, record where the results apply, and block
 governed model use when evidence expires, is revoked or no longer matches reported data.
-The shipped workflow runs trusted, bounded binary logistic regression on numeric tables.
+The shipped workflow evaluates trusted logistic and administrator-provisioned ONNX binary models on numeric tables; federated training remains logistic only.
 
 The distinctive workflow connects evaluation results to serving decisions: **allow → invalidate → block → revalidate → allow**. Training, node scheduling and the console support that experiment. Cohortplane runs independently of Somafold; [architecture references](docs/research/everyapp.md) document its design influences.
 
-## Workflow experiment
+## Core improvement with real data
+
+New: **evaluate and serve administrator-provisioned ONNX binary classifiers** under the existing evidence controls. Six real trained forests on WDBC/Banknote matched direct ORT probabilities exactly. Missing/revoked evidence and changed/unconfigured artifacts were refused. ONNX training and arbitrary-model sandboxing are not supported.
+
+[Implementation, fair controls, full results and reproduction](docs/onnx-models.md).
+
+## Earlier workflow experiment
 
 12/12 reported invalidation cases blocked governed predictions. All three unchanged controls remained available. Six revalidations restored serving. All three unreported data changes remained allowed until the node heartbeat reported the new version; each then blocked.
 
@@ -23,7 +29,7 @@ Research engineers exploring how model evaluations, dataset versions and applica
 
 Use it to study and extend evidence-to-serving rules in a runnable reference workflow. If your primary need is general federated model training, choose an established execution framework; integrations with those engines are not shipped.
 
-**Current scope:** Research software. The shipped runtime supports trusted, bounded binary logistic regression on numeric tables. It is not an arbitrary-model runner. Data staying at a node does not establish privacy: secure aggregation and differential privacy are not implemented.
+**Current scope:** Research software. The shipped runtime supports trusted logistic models and opt-in, administrator-provisioned ONNX binary classifiers on numeric tables. It is not an arbitrary-model runner. Data staying at a node does not establish privacy: secure aggregation and differential privacy are not implemented.
 
 [Positioning and reusable public copy](docs/positioning.md)
 
@@ -74,7 +80,7 @@ The public-data demonstration verifies **allow → invalidate → block → reva
 
 ## Cross-domain experiments and acceleration
 
-Health, document authentication and product quality use the same scheduling, evidence and serving protocol. Generic datasets use `record_id`; legacy `subject_id` remains supported. Current execution supports bounded logistic binary classification, not arbitrary uploaded models.
+Health, document authentication and product quality use the same scheduling, evidence and serving protocol. Generic datasets use `record_id`; legacy `subject_id` remains supported. Current execution supports bounded logistic models and locally provisioned ONNX binary classifiers, not arbitrary uploaded models.
 
 ```sh
 uv sync --extra dev --extra agent --extra accelerated
@@ -95,7 +101,7 @@ The public records belong to UCI dataset creators. Lab Ambient authored the expe
 
 ## Scope and trust
 
-This release executes **trusted, bounded logistic kernels** over numeric feature tables. It does not accept uploaded Python, pickle, arbitrary containers or remote shell commands. It is a working research platform foundation, not an arbitrary-model execution sandbox or a finished hospital production system.
+This release executes **trusted logistic kernels and opt-in pinned ONNX binary classifiers** over numeric feature tables. It does not accept uploaded Python, pickle, arbitrary containers or remote shell commands. It is a working research platform foundation, not an arbitrary-model execution sandbox or a finished hospital production system.
 
 Raw dataset records are not uploaded by the node protocol. Aggregate results and trained weights can still reveal information. This implementation provides neither differential privacy nor secure aggregation, and it has no clinical or regulatory certification. Node operators remain trusted; the controller cannot prove that their reported results are truthful. [Threat model](docs/security.md) · [Implemented scope and production gates](docs/status.md).
 

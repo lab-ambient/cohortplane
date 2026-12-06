@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {roundPoints,comparison,resultCharts} from '../src/cohortplane/console/visuals.js';
+import {roundPoints,comparison,resultCharts,modelWeights} from '../src/cohortplane/console/visuals.js';
 // Unequal local cohorts must be record-weighted, and partial rounds excluded.
 const run={node_ids:['a','b'],jobs:[
  {round:1,status:'succeeded',result:{n:10,weights:[2],intercept:-1}},
@@ -24,3 +24,7 @@ const partialHtml=resultCharts(partialTraining,{nodes:[{id:'a',name:'A'},{id:'b'
 assert(partialHtml.includes('Node contributions · round 1'));
 assert(!partialHtml.includes('Node contributions · round 2'));
 console.log('Partial training round selection PASS: trajectory and contribution context remain aligned.');
+const onnxModel = {id:'onnx', name:'Forest', spec:{kind:'onnx-binary-v1',features:['x'],artifact_sha256:'a'.repeat(64),input_name:'input',output_name:'probabilities'}};
+const onnxView = modelWeights({models:[onnxModel]}, 'onnx');
+assert.match(onnxView, /Pinned ONNX classifier/);
+assert.match(onnxView, /a{64}/);

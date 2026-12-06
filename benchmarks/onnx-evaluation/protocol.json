@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "frozen_before_execution": true,
+  "question": "Can existing evidence-controlled nodes evaluate real trained ONNX classifiers with parity to direct inference?",
+  "datasets": [
+    "UCI WDBC",
+    "UCI banknote"
+  ],
+  "seeds": [
+    7,
+    19,
+    43
+  ],
+  "split": "Stratified 70/30 train/test. MinMaxScaler fitted train only to [-1,1]; test inputs clipped to [-10,10] identically in every arm. No tuning on test.",
+  "model": "sklearn RandomForestClassifier(n_estimators=64,max_depth=6,random_state=seed,n_jobs=1); ONNX export zipmap=False batch1; three node-local test partitions.",
+  "arms": [
+    "sklearn same fitted forest",
+    "direct ORT same graph",
+    "Cohortplane production control-node evaluation"
+  ],
+  "metrics": [
+    "test accuracy/Brier/logloss",
+    "max probability difference",
+    "per-node and aggregate counts",
+    "evaluation wall seconds",
+    "evidence gate eligible/missing/revoked results",
+    "changed and unconfigured graph refusal"
+  ],
+  "limitations": [
+    "Prediction quality belongs to the supplied forest, not a Cohortplane learning algorithm",
+    "No arbitrary ONNX uploads, multiclass, sandbox, or ONNX training",
+    "Evidence rules are operator-selected research acceptance thresholds, not clinical validation",
+    "In-process HTTP test clients exercise production routes but are not distributed network/throughput benchmarks"
+  ]
+}

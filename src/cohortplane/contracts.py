@@ -40,9 +40,39 @@ class ModelSpec(Contract):
         return self
 
 
+class OnnxModelSpec(Contract):
+    """A hash reference to administrator-provisioned bytes, never an upload or URL."""
+
+    kind: Literal["onnx-binary-v1"]
+    features: list[Annotated[str, Field(pattern=r"^[a-z][a-z0-9_]{0,47}$")]] = Field(
+        min_length=1, max_length=32
+    )
+    artifact_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    input_name: str = Field(min_length=1, max_length=128)
+    output_name: str = Field(min_length=1, max_length=128)
+    positive_class_index: Literal[0, 1] = 1
+    threshold: Annotated[FiniteFloat, Field(gt=0, lt=1)] = 0.5
+
+    @model_validator(mode="after")
+    def shape(self):
+        if len(set(self.features)) != len(self.features) or set(self.features) & {
+            "subject_id",
+            "record_id",
+            "split",
+            "label",
+        }:
+            raise ValueError("Unique non-reserved feature names are required")
+        return self
+
+
+def parse_model(value):
+    cls = OnnxModelSpec if value.get("kind") == "onnx-binary-v1" else ModelSpec
+    return cls.model_validate(value)
+
+
 class RegisterModel(Contract):
     name: str = Field(min_length=1, max_length=100)
-    spec: ModelSpec
+    spec: ModelSpec | OnnxModelSpec
 
 
 class ProjectInput(Contract):
@@ -71,7 +101,7 @@ class DatasetInfo(Contract):
 class Heartbeat(Contract):
     datasets: list[DatasetInfo] = Field(max_length=100)
     kernels: list[Literal["evaluate", "train"]] = Field(min_length=1, max_length=2)
-    runtime: Literal["trusted-logistic-v1"] = "trusted-logistic-v1"
+    runtime: Literal["trusted-logistic-v1", "trusted-onnx-binary-v1"] = "trusted-logistic-v1"
 
 
 class RunInput(Contract):
