@@ -95,6 +95,19 @@ class Client:
         return self.request("POST", self.resource(f"evidence-resources/{kind}/{oid}/revoke"))
 
 
+class FreshnessError(RuntimeError):
+    """Actionable check state without raw records or automatic bypass/reselection."""
+
+    def __init__(self, state):
+        self.state = state
+        blocked = [
+            n["node_id"] + ":" + n["state"] for n in state.get("nodes", []) if n["state"] != "confirmed"
+        ]
+        super().__init__(
+            "Freshness " + state["status"] + (" (" + ", ".join(blocked) + ")" if blocked else "")
+        )
+
+
 class InferenceClient(Client):
     """Connect to a node with its separate inference credential, not controller credentials."""
 
@@ -105,14 +118,22 @@ class InferenceClient(Client):
         if type(timeout) not in (int, float) or not 0 < timeout <= 30:
             raise ValueError("Freshness wait timeout must be in (0, 30]")
         did = quote(deployment, safe="")
-        check = self.request("POST", f"/freshness/{did}")
         deadline = time.monotonic() + timeout
+        check = self.request("POST", f"/freshness/{did}", timeout=timeout)
+        status = {**check, "status": "pending"}
         while True:
-            status = self.request("GET", f"/freshness/{did}/{quote(check['id'], safe='')}")
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise FreshnessError({**status, "status": "client_timeout"})
+            status = self.request("GET", f"/freshness/{did}/{quote(check['id'], safe='')}", timeout=remaining)
             if status["status"] == "ready":
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise FreshnessError({**status, "status": "client_timeout"})
                 return self.request(
                     "POST",
                     f"/predict/{did}",
+                    timeout=remaining,
                     json={
                         "features": features,
                         "measurement_id": measurement_id,
@@ -121,8 +142,8 @@ class InferenceClient(Client):
                     },
                 )
             if status["status"] != "pending":
-                raise RuntimeError("Freshness confirmation " + status["status"])
+                raise FreshnessError(status)
             remaining = deadline - time.monotonic()
             if remaining <= 0:
-                raise TimeoutError("Not all nodes confirmed before the client deadline")
+                raise FreshnessError({**status, "status": "client_timeout"})
             time.sleep(min(0.1, remaining))

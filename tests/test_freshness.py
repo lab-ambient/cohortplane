@@ -94,3 +94,34 @@ def test_inference_sdk_requests_confirms_and_consumes(governed):  # noqa: F811
     result = client.predict_fresh(did, **payload, timeout=2)
     assert result
     client.close()
+
+
+def test_sdk_deadline_retains_missing_peer_without_prediction(monkeypatch):
+    import time
+
+    import pytest
+
+    from cohortplane.sdk import FreshnessError, InferenceClient
+
+    clock = [0.0]
+    monkeypatch.setattr(time, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(time, "sleep", lambda seconds: clock.__setitem__(0, clock[0] + seconds))
+    client = InferenceClient("http://unused", "x" * 40)
+    calls = []
+
+    def request(method, path, **kwargs):
+        calls.append((method, path))
+        assert kwargs["timeout"] <= 0.2
+        if method == "POST":
+            assert path == "/freshness/deployment"
+            return {"id": "check"}
+        return {"id": "check", "status": "pending", "nodes": [{"node_id": "peer", "state": "waiting"}]}
+
+    client.request = request
+    with pytest.raises(FreshnessError) as error:
+        client.predict_fresh("deployment", {}, "measurement", "cohort", timeout=0.2)
+    assert error.value.state["status"] == "client_timeout"
+    assert error.value.state["nodes"] == [{"node_id": "peer", "state": "waiting"}]
+    assert "peer:waiting" in str(error.value)
+    assert not any(path.startswith("/predict/") for _, path in calls)
+    client.close()

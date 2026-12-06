@@ -1,0 +1,26 @@
+{
+  "transport": "actual loopback HTTP, separate OS processes",
+  "scenarios": [
+    {
+      "case": "unchanged",
+      "sdk": "allowed",
+      "manual": "allowed",
+      "outputs_equal": true
+    },
+    {
+      "case": "remote_process_stopped",
+      "status": "client_timeout",
+      "missing_nodes_identified": 1,
+      "expected_remote_identified": true,
+      "seconds": 3.0014584159944206,
+      "manual": "client_timeout; same remote identified"
+    },
+    {
+      "case": "remote_process_restarted",
+      "sdk": "allowed",
+      "manual": "allowed",
+      "outputs_equal": true
+    }
+  ],
+  "failures": []
+}

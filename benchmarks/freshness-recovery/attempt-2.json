@@ -1,0 +1,10 @@
+{
+  "transport": "actual loopback HTTP, separate OS processes",
+  "scenarios": [],
+  "failures": [
+    {
+      "type": "KeyError",
+      "message": "'scopes'"
+    }
+  ]
+}

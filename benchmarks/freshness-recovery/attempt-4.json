@@ -1,0 +1,10 @@
+{
+  "transport": "actual loopback HTTP, separate OS processes",
+  "scenarios": [],
+  "failures": [
+    {
+      "type": "HTTPStatusError",
+      "message": "Client error '422 Unprocessable Entity' for url 'http://127.0.0.1:8820/api/projects/project_6e591b217cd943cf8616/deployments'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/422"
+    }
+  ]
+}

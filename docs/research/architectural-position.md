@@ -1,6 +1,6 @@
 # Architectural position and verified strengths
 
-Reviewed December 4, 2026 against executable code and the official references below. This is a scoped architecture review, not a complete competitor deployment benchmark. Cohortplane has useful built-in choices; no exclusive algorithm, overall speed lead or security superiority has been established.
+Updated December 6, 2026 against executable code and the official references below. This is a scoped architecture review, not a complete competitor deployment benchmark. Cohortplane has useful built-in choices; no exclusive algorithm, overall speed lead or security superiority has been established.
 
 ## What the architecture actually gives a user
 
@@ -24,11 +24,11 @@ Flower and FLARE are broader execution platforms. It is inappropriate to use our
 ## Conditions that limit every claim
 
 - Evidence gating applies to scoped deployments. Legacy unscoped deployments remain possible unless project governance requires evidence; fresh projects must not be described as universally governed by default.
-- Node heartbeat data is the controller's view of dataset versions and declared context. A local data edit is not immediately observed at the controller until reported. Offline checks use a 120-second heartbeat threshold.
+- Node heartbeat data is the controller's view of dataset versions and declared context. The serving node checks current local bytes on each scoped prediction. Optional one-use cross-node confirmations request current remote hashes with bounded reply ages; without that option, unreported remote changes wait for heartbeats. Changes after confirmation can still pass inside the freshness window. See [cross-node freshness](../cross-node-freshness.md). Offline checks use a 120-second heartbeat threshold.
 - The request uses a read snapshot. Changes committed after it begins may affect the next request, not the current in-flight prediction. No global atomic revocation across remote execution is claimed.
 - Central resolution adds a request-time network dependency. Controller/network failure makes managed prediction unavailable; there is no offline availability claim or implemented high-availability cluster.
 - Definitions and provenance are operator-declared. Hashes detect byte changes; they do not attest truthful measurement semantics. No differential privacy, secure aggregation or regulatory certification follows from data staying local.
-- The runtime remains bounded binary logistic regression over numeric tables. Current SQLite storage is single-writer. General model execution, multi-controller HA and production-scale coordination remain gaps.
+- Training remains bounded binary logistic regression over numeric tables. Evaluation and serving also support administrator-provisioned, hash-pinned fixed-shape ONNX binary classifiers; arbitrary ONNX training is not implemented. Current SQLite storage is single-writer. General model execution, multi-controller HA and production-scale coordination remain gaps.
 - The audit hash chain is local and not externally anchored; a privileged database owner can rewrite it. It is not tamper-proof attestation.
 
 ## Why not rewrite the core language now?

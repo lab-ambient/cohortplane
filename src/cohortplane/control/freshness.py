@@ -134,9 +134,28 @@ def install(app, store, auth, node_identity):
             check = object_row(db, pid, "freshness", cid)
             if check["requester"] != nid or check["deployment_id"] != did:
                 fail(403, "not_the_requester")
+        now = time.time()
+        nodes = []
+        for participant in check["versions"]:
+            reply = check["replies"].get(participant)
+            state = "waiting"
+            age = None
+            if reply:
+                age = max(0.0, now - reply["at"])
+                state = (
+                    "confirmed"
+                    if reply["ok"] and reply["version"] == check["versions"][participant]
+                    else "mismatch"
+                )
+                if age > check["max_age"]:
+                    state = "expired"
+            nodes.append({"node_id": participant, "state": state, "reply_age_seconds": age})
         return {
             "id": cid,
             "status": status(check),
+            "nodes": nodes,
+            "max_age_seconds": check["max_age"],
+            "deadline": check["deadline"],
             "responded": len(check["replies"]),
             "required": len(check["versions"]),
         }

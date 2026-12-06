@@ -1,0 +1,10 @@
+{
+ "version":1,
+ "question":"Can an operator identify and recover a missing confirming node using real controller/node/serving processes?",
+ "data":"Public WDBC fixed split through existing evidence demo; research task, not clinical validation",
+ "scenarios":["all nodes running", "terminate remote node process while last heartbeat remains eligible", "requester sees missing node identity and client deadline", "restart same node with persisted configuration", "new one-use confirmation restores prediction"],
+ "baseline":"Manual HTTP request/poll/predict sequence using identical controller checks; compare decision and output, not operator effort",
+ "transport":"Separate OS processes, actual loopback HTTP; not a WAN or cross-organization deployment",
+ "limitations":["No measured human recovery time", "No HA claim", "No automatic bypass, stale-proof reuse or evidence replacement", "No inference accuracy improvement"],
+ "preserve_failures":true
+}
