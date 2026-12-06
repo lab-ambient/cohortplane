@@ -1,0 +1,752 @@
+{
+  "protocol_sha256": "e2510147d28f4af2385901d20bdfdb84580d3a3e0e4ce46e762f2895501e1ae8",
+  "source_commit": "7a302edee87d88ce89386207691145db470a9a09",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "scope": "Synthetic datasets and independent node objects with in-process HTTP transport. No remote-network latency, external-site validation, secure aggregation or arbitrary-model claim. Unreported data drift is deliberately retained as a blind spot.",
+  "rows": [
+    {
+      "seed": 7,
+      "case": "control_unchanged",
+      "before_evaluation": {
+        "accuracy": 1.0,
+        "brier": 0.09089104653453506,
+        "brier_sum": 7.271283722762805,
+        "fn": 0,
+        "fp": 0,
+        "log_loss": 0.3396533626357841,
+        "loss_sum": 27.172269010862728,
+        "n": 80,
+        "nodes": 2,
+        "scope": "pooled_record_weighted",
+        "tn": 50,
+        "tp": 30
+      },
+      "initial_decision": "eligible",
+      "before_http": 200,
+      "after_decision": "eligible",
+      "reasons": [],
+      "after_http": 200,
+      "after_response": {
+        "evidence_gate": {
+          "scope_id": "scope_8d3b9a24875540e5b047",
+          "capability": "audit-score",
+          "status": "eligible",
+          "reasons": [],
+          "evidence_id": "evidence_1f44cc6a2b3b4b668687",
+          "expires_at": 1796628996.973184,
+          "next_action": "Use the governed deployment.",
+          "meaning": "Configured research criteria only; not clinical certification.",
+          "measurement_id": "measurement_dc18f8c448a142b78092",
+          "cohort_id": "cohort_7cbb7f379c7a4e598595"
+        },
+        "probability": 0.598687660112452,
+        "prediction": 1,
+        "model_id": "model_cff9196c838c4b2c8b48",
+        "model_digest": "252119ce7070a696abb23a691e579f63a81d83b19d62f10fa69da6b42ba04963",
+        "deployment_id": "deployment_0ac488834d14428fa45e"
+      },
+      "static_approval_would_allow": true,
+      "expected_block": false,
+      "matches_declared_expectation": true
+    },
+    {
+      "seed": 7,
+      "case": "evidence_revoked",
+      "before_evaluation": {
+        "accuracy": 1.0,
+        "brier": 0.09089104653453506,
+        "brier_sum": 7.271283722762805,
+        "fn": 0,
+        "fp": 0,
+        "log_loss": 0.3396533626357841,
+        "loss_sum": 27.172269010862728,
+        "n": 80,
+        "nodes": 2,
+        "scope": "pooled_record_weighted",
+        "tn": 50,
+        "tp": 30
+      },
+      "initial_decision": "eligible",
+      "before_http": 200,
+      "after_decision": "blocked",
+      "reasons": [
+        "evidence_revoked"
+      ],
+      "after_http": 503,
+      "after_response": {
+        "detail": "deployment_unavailable"
+      },
+      "static_approval_would_allow": true,
+      "expected_block": true,
+      "revalidation": {
+        "accuracy": 1.0,
+        "brier": 0.09089104653453506,
+        "brier_sum": 7.271283722762805,
+        "fn": 0,
+        "fp": 0,
+        "log_loss": 0.3396533626357841,
+        "loss_sum": 27.172269010862728,
+        "n": 80,
+        "nodes": 2,
+        "scope": "pooled_record_weighted",
+        "tn": 50,
+        "tp": 30
+      },
+      "recovery_http": 200,
+      "matches_declared_expectation": true
+    },
+    {
+      "seed": 7,
+      "case": "measurement_superseded",
+      "before_evaluation": {
+        "accuracy": 1.0,
+        "brier": 0.09089104653453506,
+        "brier_sum": 7.271283722762805,
+        "fn": 0,
+        "fp": 0,
+        "log_loss": 0.3396533626357841,
+        "loss_sum": 27.172269010862728,
+        "n": 80,
+        "nodes": 2,
+        "scope": "pooled_record_weighted",
+        "tn": 50,
+        "tp": 30
+      },
+      "initial_decision": "eligible",
+      "before_http": 200,
+      "after_decision": "blocked",
+      "reasons": [
+        "measurement_superseded"
+      ],
+      "after_http": 503,
+      "after_response": {
+        "detail": "deployment_unavailable"
+      },
+      "static_approval_would_allow": true,
+      "expected_block": true,
+      "matches_declared_expectation": true
+    },
+    {
+      "seed": 7,
+      "case": "cohort_revoked",
+      "before_evaluation": {
+        "accuracy": 1.0,
+        "brier": 0.09089104653453506,
+        "brier_sum": 7.271283722762805,
+        "fn": 0,
+        "fp": 0,
+        "log_loss": 0.3396533626357841,
+        "loss_sum": 27.172269010862728,
+        "n": 80,
+        "nodes": 2,
+        "scope": "pooled_record_weighted",
+        "tn": 50,
+        "tp": 30
+      },
+      "initial_decision": "eligible",
+      "before_http": 200,
+      "after_decision": "blocked",
+      "reasons": [
+        "cohort_revoked"
+      ],
+      "after_http": 503,
+      "after_response": {
+        "detail": "deployment_unavailable"
+      },
+      "static_approval_would_allow": true,
+      "expected_block": true,
+      "matches_declared_expectation": true
+    },
+    {
+      "seed": 7,
+      "case": "data_changed_reported",
+      "before_evaluation": {
+        "accuracy": 1.0,
+        "brier": 0.09089104653453506,
+        "brier_sum": 7.271283722762805,
+        "fn": 0,
+        "fp": 0,
+        "log_loss": 0.3396533626357841,
+        "loss_sum": 27.172269010862728,
+        "n": 80,
+        "nodes": 2,
+        "scope": "pooled_record_weighted",
+        "tn": 50,
+        "tp": 30
+      },
+      "initial_decision": "eligible",
+      "before_http": 200,
+      "after_decision": "blocked",
+      "reasons": [
+        "dataset_changed"
+      ],
+      "after_http": 503,
+      "after_response": {
+        "detail": "deployment_unavailable"
+      },
+      "static_approval_would_allow": true,
+      "expected_block": true,
+      "revalidation": {
+        "accuracy": 1.0,
+        "brier": 0.09025203625566183,
+        "brier_sum": 7.310414936708608,
+        "fn": 0,
+        "fp": 0,
+        "log_loss": 0.33818131383680466,
+        "loss_sum": 27.392686420781178,
+        "n": 81,
+        "nodes": 2,
+        "scope": "pooled_record_weighted",
+        "tn": 50,
+        "tp": 31
+      },
+      "recovery_http": 200,
+      "matches_declared_expectation": true
+    },
+    {
+      "seed": 7,
+      "case": "data_changed_unreported",
+      "before_evaluation": {
+        "accuracy": 1.0,
+        "brier": 0.09089104653453506,
+        "brier_sum": 7.271283722762805,
+        "fn": 0,
+        "fp": 0,
+        "log_loss": 0.3396533626357841,
+        "loss_sum": 27.172269010862728,
+        "n": 80,
+        "nodes": 2,
+        "scope": "pooled_record_weighted",
+        "tn": 50,
+        "tp": 30
+      },
+      "initial_decision": "eligible",
+      "before_http": 200,
+      "after_decision": "eligible",
+      "reasons": [],
+      "after_http": 200,
+      "after_response": {
+        "evidence_gate": {
+          "scope_id": "scope_21d1d43762ca43109876",
+          "capability": "audit-score",
+          "status": "eligible",
+          "reasons": [],
+          "evidence_id": "evidence_a90c7673011647c29fcb",
+          "expires_at": 1796628997.729103,
+          "next_action": "Use the governed deployment.",
+          "meaning": "Configured research criteria only; not clinical certification.",
+          "measurement_id": "measurement_9ba887a0a78c4c77ac0c",
+          "cohort_id": "cohort_a1d7c8a8c5ad44859989"
+        },
+        "probability": 0.598687660112452,
+        "prediction": 1,
+        "model_id": "model_beaa1baa000047b2b760",
+        "model_digest": "252119ce7070a696abb23a691e579f63a81d83b19d62f10fa69da6b42ba04963",
+        "deployment_id": "deployment_198ae675600940ada259"
+      },
+      "static_approval_would_allow": true,
+      "expected_block": false,
+      "after_reporting_http": 503,
+      "after_reporting_reasons": [
+        "dataset_changed"
+      ],
+      "matches_declared_expectation": true
+    },
+    {
+      "seed": 19,
+      "case": "control_unchanged",
+      "before_evaluation": {
+        "accuracy": 1.0,
+        "brier": 0.086856032894339,
+        "brier_sum": 6.948482631547121,
+        "fn": 0,
+        "fp": 0,
+        "log_loss": 0.3342877656223876,
+        "loss_sum": 26.743021249791006,
+        "n": 80,
+        "nodes": 2,
+        "scope": "pooled_record_weighted",
+        "tn": 43,
+        "tp": 37
+      },
+      "initial_decision": "eligible",
+      "before_http": 200,
+      "after_decision": "eligible",
+      "reasons": [],
+      "after_http": 200,
+      "after_response": {
+        "evidence_gate": {
+          "scope_id": "scope_e58693c5204e486888a0",
+          "capability": "audit-score",
+          "status": "eligible",
+          "reasons": [],
+          "evidence_id": "evidence_6f8d7fb6d05b4b6ba03b",
+          "expires_at": 1796628997.8640692,
+          "next_action": "Use the governed deployment.",
+          "meaning": "Configured research criteria only; not clinical certification.",
+          "measurement_id": "measurement_54610dc15bcd491c9e46",
+          "cohort_id": "cohort_861e1db6aa634a0f8650"
+        },
+        "probability": 0.598687660112452,
+        "prediction": 1,
+        "model_id": "model_93d5943338a6490fb29b",
+        "model_digest": "252119ce7070a696abb23a691e579f63a81d83b19d62f10fa69da6b42ba04963",
+        "deployment_id": "deployment_b1576898ade14c22b3d1"
+      },
+      "static_approval_would_allow": true,
+      "expected_block": false,
+      "matches_declared_expectation": true
+    },
+    {
+      "seed": 19,
+      "case": "evidence_revoked",
+      "before_evaluation": {
+        "accuracy": 1.0,
+        "brier": 0.086856032894339,
+        "brier_sum": 6.948482631547121,
+        "fn": 0,
+        "fp": 0,
+        "log_loss": 0.3342877656223876,
+        "loss_sum": 26.743021249791006,
+        "n": 80,
+        "nodes": 2,
+        "scope": "pooled_record_weighted",
+        "tn": 43,
+        "tp": 37
+      },
+      "initial_decision": "eligible",
+      "before_http": 200,
+      "after_decision": "blocked",
+      "reasons": [
+        "evidence_revoked"
+      ],
+      "after_http": 503,
+      "after_response": {
+        "detail": "deployment_unavailable"
+      },
+      "static_approval_would_allow": true,
+      "expected_block": true,
+      "revalidation": {
+        "accuracy": 1.0,
+        "brier": 0.086856032894339,
+        "brier_sum": 6.948482631547121,
+        "fn": 0,
+        "fp": 0,
+        "log_loss": 0.3342877656223876,
+        "loss_sum": 26.743021249791006,
+        "n": 80,
+        "nodes": 2,
+        "scope": "pooled_record_weighted",
+        "tn": 43,
+        "tp": 37
+      },
+      "recovery_http": 200,
+      "matches_declared_expectation": true
+    },
+    {
+      "seed": 19,
+      "case": "measurement_superseded",
+      "before_evaluation": {
+        "accuracy": 1.0,
+        "brier": 0.086856032894339,
+        "brier_sum": 6.948482631547121,
+        "fn": 0,
+        "fp": 0,
+        "log_loss": 0.3342877656223876,
+        "loss_sum": 26.743021249791006,
+        "n": 80,
+        "nodes": 2,
+        "scope": "pooled_record_weighted",
+        "tn": 43,
+        "tp": 37
+      },
+      "initial_decision": "eligible",
+      "before_http": 200,
+      "after_decision": "blocked",
+      "reasons": [
+        "measurement_superseded"
+      ],
+      "after_http": 503,
+      "after_response": {
+        "detail": "deployment_unavailable"
+      },
+      "static_approval_would_allow": true,
+      "expected_block": true,
+      "matches_declared_expectation": true
+    },
+    {
+      "seed": 19,
+      "case": "cohort_revoked",
+      "before_evaluation": {
+        "accuracy": 1.0,
+        "brier": 0.086856032894339,
+        "brier_sum": 6.948482631547121,
+        "fn": 0,
+        "fp": 0,
+        "log_loss": 0.3342877656223876,
+        "loss_sum": 26.743021249791006,
+        "n": 80,
+        "nodes": 2,
+        "scope": "pooled_record_weighted",
+        "tn": 43,
+        "tp": 37
+      },
+      "initial_decision": "eligible",
+      "before_http": 200,
+      "after_decision": "blocked",
+      "reasons": [
+        "cohort_revoked"
+      ],
+      "after_http": 503,
+      "after_response": {
+        "detail": "deployment_unavailable"
+      },
+      "static_approval_would_allow": true,
+      "expected_block": true,
+      "matches_declared_expectation": true
+    },
+    {
+      "seed": 19,
+      "case": "data_changed_reported",
+      "before_evaluation": {
+        "accuracy": 1.0,
+        "brier": 0.086856032894339,
+        "brier_sum": 6.948482631547121,
+        "fn": 0,
+        "fp": 0,
+        "log_loss": 0.3342877656223876,
+        "loss_sum": 26.743021249791006,
+        "n": 80,
+        "nodes": 2,
+        "scope": "pooled_record_weighted",
+        "tn": 43,
+        "tp": 37
+      },
+      "initial_decision": "eligible",
+      "before_http": 200,
+      "after_decision": "blocked",
+      "reasons": [
+        "dataset_changed"
+      ],
+      "after_http": 503,
+      "after_response": {
+        "detail": "deployment_unavailable"
+      },
+      "static_approval_would_allow": true,
+      "expected_block": true,
+      "revalidation": {
+        "accuracy": 1.0,
+        "brier": 0.08626683759867806,
+        "brier_sum": 6.987613845492923,
+        "fn": 0,
+        "fp": 0,
+        "log_loss": 0.3328819587618451,
+        "loss_sum": 26.963438659709453,
+        "n": 81,
+        "nodes": 2,
+        "scope": "pooled_record_weighted",
+        "tn": 43,
+        "tp": 38
+      },
+      "recovery_http": 200,
+      "matches_declared_expectation": true
+    },
+    {
+      "seed": 19,
+      "case": "data_changed_unreported",
+      "before_evaluation": {
+        "accuracy": 1.0,
+        "brier": 0.086856032894339,
+        "brier_sum": 6.948482631547121,
+        "fn": 0,
+        "fp": 0,
+        "log_loss": 0.3342877656223876,
+        "loss_sum": 26.743021249791006,
+        "n": 80,
+        "nodes": 2,
+        "scope": "pooled_record_weighted",
+        "tn": 43,
+        "tp": 37
+      },
+      "initial_decision": "eligible",
+      "before_http": 200,
+      "after_decision": "eligible",
+      "reasons": [],
+      "after_http": 200,
+      "after_response": {
+        "evidence_gate": {
+          "scope_id": "scope_7792045a792f46ee981f",
+          "capability": "audit-score",
+          "status": "eligible",
+          "reasons": [],
+          "evidence_id": "evidence_d965e415b0204b43b0cb",
+          "expires_at": 1796628998.534925,
+          "next_action": "Use the governed deployment.",
+          "meaning": "Configured research criteria only; not clinical certification.",
+          "measurement_id": "measurement_7cd43b20661a484aa561",
+          "cohort_id": "cohort_7a064f8b9a8a44cc89bc"
+        },
+        "probability": 0.598687660112452,
+        "prediction": 1,
+        "model_id": "model_7d58de1532834b1fb4e6",
+        "model_digest": "252119ce7070a696abb23a691e579f63a81d83b19d62f10fa69da6b42ba04963",
+        "deployment_id": "deployment_de83237704e74cc1bde2"
+      },
+      "static_approval_would_allow": true,
+      "expected_block": false,
+      "after_reporting_http": 503,
+      "after_reporting_reasons": [
+        "dataset_changed"
+      ],
+      "matches_declared_expectation": true
+    },
+    {
+      "seed": 43,
+      "case": "control_unchanged",
+      "before_evaluation": {
+        "accuracy": 1.0,
+        "brier": 0.0931364902925513,
+        "brier_sum": 7.450919223404105,
+        "fn": 0,
+        "fp": 0,
+        "log_loss": 0.3435848805503786,
+        "loss_sum": 27.486790444030287,
+        "n": 80,
+        "nodes": 2,
+        "scope": "pooled_record_weighted",
+        "tn": 43,
+        "tp": 37
+      },
+      "initial_decision": "eligible",
+      "before_http": 200,
+      "after_decision": "eligible",
+      "reasons": [],
+      "after_http": 200,
+      "after_response": {
+        "evidence_gate": {
+          "scope_id": "scope_ad4b8522af7342368844",
+          "capability": "audit-score",
+          "status": "eligible",
+          "reasons": [],
+          "evidence_id": "evidence_9f2e49e9c6494506bc10",
+          "expires_at": 1796628998.660851,
+          "next_action": "Use the governed deployment.",
+          "meaning": "Configured research criteria only; not clinical certification.",
+          "measurement_id": "measurement_30f659ce5df648858e02",
+          "cohort_id": "cohort_62db4515457848469b3e"
+        },
+        "probability": 0.598687660112452,
+        "prediction": 1,
+        "model_id": "model_067b78a42d924c09aee4",
+        "model_digest": "252119ce7070a696abb23a691e579f63a81d83b19d62f10fa69da6b42ba04963",
+        "deployment_id": "deployment_56eedadf709c45179d3f"
+      },
+      "static_approval_would_allow": true,
+      "expected_block": false,
+      "matches_declared_expectation": true
+    },
+    {
+      "seed": 43,
+      "case": "evidence_revoked",
+      "before_evaluation": {
+        "accuracy": 1.0,
+        "brier": 0.0931364902925513,
+        "brier_sum": 7.450919223404105,
+        "fn": 0,
+        "fp": 0,
+        "log_loss": 0.3435848805503786,
+        "loss_sum": 27.486790444030287,
+        "n": 80,
+        "nodes": 2,
+        "scope": "pooled_record_weighted",
+        "tn": 43,
+        "tp": 37
+      },
+      "initial_decision": "eligible",
+      "before_http": 200,
+      "after_decision": "blocked",
+      "reasons": [
+        "evidence_revoked"
+      ],
+      "after_http": 503,
+      "after_response": {
+        "detail": "deployment_unavailable"
+      },
+      "static_approval_would_allow": true,
+      "expected_block": true,
+      "revalidation": {
+        "accuracy": 1.0,
+        "brier": 0.0931364902925513,
+        "brier_sum": 7.450919223404105,
+        "fn": 0,
+        "fp": 0,
+        "log_loss": 0.3435848805503786,
+        "loss_sum": 27.486790444030287,
+        "n": 80,
+        "nodes": 2,
+        "scope": "pooled_record_weighted",
+        "tn": 43,
+        "tp": 37
+      },
+      "recovery_http": 200,
+      "matches_declared_expectation": true
+    },
+    {
+      "seed": 43,
+      "case": "measurement_superseded",
+      "before_evaluation": {
+        "accuracy": 1.0,
+        "brier": 0.0931364902925513,
+        "brier_sum": 7.450919223404105,
+        "fn": 0,
+        "fp": 0,
+        "log_loss": 0.3435848805503786,
+        "loss_sum": 27.486790444030287,
+        "n": 80,
+        "nodes": 2,
+        "scope": "pooled_record_weighted",
+        "tn": 43,
+        "tp": 37
+      },
+      "initial_decision": "eligible",
+      "before_http": 200,
+      "after_decision": "blocked",
+      "reasons": [
+        "measurement_superseded"
+      ],
+      "after_http": 503,
+      "after_response": {
+        "detail": "deployment_unavailable"
+      },
+      "static_approval_would_allow": true,
+      "expected_block": true,
+      "matches_declared_expectation": true
+    },
+    {
+      "seed": 43,
+      "case": "cohort_revoked",
+      "before_evaluation": {
+        "accuracy": 1.0,
+        "brier": 0.0931364902925513,
+        "brier_sum": 7.450919223404105,
+        "fn": 0,
+        "fp": 0,
+        "log_loss": 0.3435848805503786,
+        "loss_sum": 27.486790444030287,
+        "n": 80,
+        "nodes": 2,
+        "scope": "pooled_record_weighted",
+        "tn": 43,
+        "tp": 37
+      },
+      "initial_decision": "eligible",
+      "before_http": 200,
+      "after_decision": "blocked",
+      "reasons": [
+        "cohort_revoked"
+      ],
+      "after_http": 503,
+      "after_response": {
+        "detail": "deployment_unavailable"
+      },
+      "static_approval_would_allow": true,
+      "expected_block": true,
+      "matches_declared_expectation": true
+    },
+    {
+      "seed": 43,
+      "case": "data_changed_reported",
+      "before_evaluation": {
+        "accuracy": 1.0,
+        "brier": 0.0931364902925513,
+        "brier_sum": 7.450919223404105,
+        "fn": 0,
+        "fp": 0,
+        "log_loss": 0.3435848805503786,
+        "loss_sum": 27.486790444030287,
+        "n": 80,
+        "nodes": 2,
+        "scope": "pooled_record_weighted",
+        "tn": 43,
+        "tp": 37
+      },
+      "initial_decision": "eligible",
+      "before_http": 200,
+      "after_decision": "blocked",
+      "reasons": [
+        "dataset_changed"
+      ],
+      "after_http": 503,
+      "after_response": {
+        "detail": "deployment_unavailable"
+      },
+      "static_approval_would_allow": true,
+      "expected_block": true,
+      "revalidation": {
+        "accuracy": 1.0,
+        "brier": 0.09246975848580133,
+        "brier_sum": 7.4900504373499075,
+        "fn": 0,
+        "fp": 0,
+        "log_loss": 0.3420642944931943,
+        "loss_sum": 27.707207853948738,
+        "n": 81,
+        "nodes": 2,
+        "scope": "pooled_record_weighted",
+        "tn": 43,
+        "tp": 38
+      },
+      "recovery_http": 200,
+      "matches_declared_expectation": true
+    },
+    {
+      "seed": 43,
+      "case": "data_changed_unreported",
+      "before_evaluation": {
+        "accuracy": 1.0,
+        "brier": 0.0931364902925513,
+        "brier_sum": 7.450919223404105,
+        "fn": 0,
+        "fp": 0,
+        "log_loss": 0.3435848805503786,
+        "loss_sum": 27.486790444030287,
+        "n": 80,
+        "nodes": 2,
+        "scope": "pooled_record_weighted",
+        "tn": 43,
+        "tp": 37
+      },
+      "initial_decision": "eligible",
+      "before_http": 200,
+      "after_decision": "eligible",
+      "reasons": [],
+      "after_http": 200,
+      "after_response": {
+        "evidence_gate": {
+          "scope_id": "scope_c7a9e0449f184ce480a4",
+          "capability": "audit-score",
+          "status": "eligible",
+          "reasons": [],
+          "evidence_id": "evidence_9ec08949e4374894a958",
+          "expires_at": 1796628999.302552,
+          "next_action": "Use the governed deployment.",
+          "meaning": "Configured research criteria only; not clinical certification.",
+          "measurement_id": "measurement_eaa3258207244461ab13",
+          "cohort_id": "cohort_4391ce6501244c729cf9"
+        },
+        "probability": 0.598687660112452,
+        "prediction": 1,
+        "model_id": "model_c9fb78c2c68842469988",
+        "model_digest": "252119ce7070a696abb23a691e579f63a81d83b19d62f10fa69da6b42ba04963",
+        "deployment_id": "deployment_dbf1f4c6f90c404f865b"
+      },
+      "static_approval_would_allow": true,
+      "expected_block": false,
+      "after_reporting_http": 503,
+      "after_reporting_reasons": [
+        "dataset_changed"
+      ],
+      "matches_declared_expectation": true
+    }
+  ]
+}
