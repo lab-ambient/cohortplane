@@ -56,6 +56,7 @@ class ScopeInput(Contract):
     rules: list[EvidenceRule] = Field(min_length=1, max_length=10)
     min_records_per_node: int = Field(default=10, ge=5, le=10000)
     valid_for_seconds: int = Field(default=86400, ge=60, le=31536000)
+    freshness_max_age_seconds: int | None = Field(default=None, ge=1, le=30)
     priority: int = Field(default=50, ge=1, le=100)
     cost_per_node: int = Field(default=1, ge=1, le=10000)
 

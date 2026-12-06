@@ -1,6 +1,20 @@
 {
   "additionalProperties": false,
   "properties": {
+    "freshness_id": {
+      "anyOf": [
+        {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Freshness Id"
+    },
     "measurement_id": {
       "anyOf": [
         {

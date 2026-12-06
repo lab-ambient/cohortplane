@@ -34,4 +34,4 @@ The local Compose demonstration uses explicit development HTTP on its internal n
 
 [Evidence governance](evidence.md) does not attest measurements, cohort membership or node honesty. Context IDs are trusted declarations. Project enforcement is opt-in for backward compatibility; require evidence to block unmanaged deployments. Content digests are not clinical proof.
 
-Scoped predictions check the serving node’s local dataset bytes against accepted evidence before inference. This point-in-time check does not detect unreported changes on other nodes or attest a dishonest node; see [local freshness](local-freshness.md).
+Scoped predictions check the serving node’s local dataset bytes against accepted evidence before inference. This point-in-time local check does not attest a dishonest node. Optional [cross-node confirmations](cross-node-freshness.md) additionally request fresh remote hashes before one authorization; remote changes after a confirmation can still pass within the configured window. Without that option, remote changes still depend on heartbeats. See [local freshness](local-freshness.md) for the original experiment.

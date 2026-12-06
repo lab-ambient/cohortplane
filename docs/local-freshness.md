@@ -13,3 +13,5 @@ The previous [lifecycle audit](../benchmarks/evidence-lifecycle/) is historical 
 ## External collaboration comparison — not yet run
 
 Use an authorized multi-site research task with actual independent operators. Compare this workflow with equivalent MLflow validation plus an OPA/application gate. Fix model, data/version rules, expiry, revocation and outage scenarios in advance. Measure false accepts/refusals, recovery time, operator effort and data disclosure, including controller outages and unreported remote changes. No independent deployment, malicious-node or HA advantage is currently demonstrated.
+
+Optional [cross-node confirmations](cross-node-freshness.md) now cover unreported remote changes before a bounded-age confirmation. Scopes without the option keep the behavior measured above.

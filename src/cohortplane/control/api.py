@@ -101,6 +101,9 @@ def create_app(path):
     from cohortplane.control.evidence_api import install
 
     install(app, store, auth, require)
+    from cohortplane.control.freshness import install as install_freshness
+
+    install_freshness(app, store, auth, node_identity)
 
     @app.get("/healthz")
     def health():
@@ -378,9 +381,12 @@ def create_app(path):
         return {"active": False}
 
     @app.get("/api/node/deployments/{did}")
-    def resolve(did: str, who=Depends(auth)):
+    @app.post("/api/node/deployments/{did}/authorize")
+    def resolve(did: str, request: Request, freshness_id: str | None = None, who=Depends(auth)):
         pid, nid = node_identity(who)
-        with store.read() as db:
+        if freshness_id is not None and (request.method != "POST" or not 1 <= len(freshness_id) <= 80):
+            fail(400, "freshness_requires_post_authorization")
+        with store.tx() if freshness_id else store.read() as db:
             d = object_row(db, pid, "deployment", did)
             n = object_row(db, pid, "node", nid)
             if (
@@ -401,8 +407,15 @@ def create_app(path):
                 if decision["status"] != "eligible":
                     fail(409, "evidence_blocked: " + ", ".join(decision["reasons"]))
                 scope = object_row(db, pid, "scope", d["scope_id"])
+                if scope.get("freshness_max_age_seconds") is not None and not freshness_id:
+                    fail(409, "freshness_confirmation_required")
+                if freshness_id:
+                    from cohortplane.control.freshness import consume
+
+                    consume(db, pid, nid, did, decision["evidence_id"], freshness_id)
                 d["evidence_gate"] = {
                     **decision,
+                    **({"freshness_id": freshness_id} if freshness_id else {}),
                     "measurement_id": scope["measurement_id"],
                     "cohort_id": scope["cohort_id"],
                     "dataset_id": scope["dataset_id"],

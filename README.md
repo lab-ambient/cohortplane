@@ -11,6 +11,12 @@ The shipped workflow evaluates trusted logistic and administrator-provisioned ON
 
 The distinctive workflow connects evaluation results to serving decisions: **allow → invalidate → block → revalidate → allow**. Training, node scheduling and the console support that experiment. Cohortplane runs independently of Somafold; [architecture references](docs/research/everyapp.md) document its design influences.
 
+## Cross-node freshness confirmations
+
+Scopes can require bounded-age, one-use confirmations from all evaluated nodes. Six real-model runs rejected all 24 injected remote-change, missing-file, missing-response and expiry cases without waiting for heartbeat updates. Equivalent on-demand checks tied; all six changes after confirmation remained allowed inside the freshness window.
+
+[Use the feature, inspect the controls and all outcomes](docs/cross-node-freshness.md).
+
 ## Core improvement with real data
 
 New: **evaluate and serve administrator-provisioned ONNX binary classifiers** under the existing evidence controls. Six real trained forests on WDBC/Banknote matched direct ORT probabilities exactly. Missing/revoked evidence and changed/unconfigured artifacts were refused. ONNX training and arbitrary-model sandboxing are not supported.

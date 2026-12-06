@@ -16,6 +16,26 @@ def create_serving_app(node, inference_token):
     def health():
         return {"status": "ok"}
 
+    @app.post("/freshness/{deployment}")
+    def request_freshness(deployment: str, authorization: str = Header(default="")):
+        if not secrets.compare_digest(authorization, "Bearer " + inference_token):
+            raise HTTPException(401, "credential_invalid")
+        if not node.config["policy"].get("allow_serving", False):
+            raise HTTPException(403, "serving_disabled")
+        try:
+            return node.request("POST", f"/api/node/deployments/{deployment}/freshness")
+        except httpx.HTTPError as exc:
+            raise HTTPException(503, "freshness_unavailable") from exc
+
+    @app.get("/freshness/{deployment}/{check_id}")
+    def freshness_status(deployment: str, check_id: str, authorization: str = Header(default="")):
+        if not secrets.compare_digest(authorization, "Bearer " + inference_token):
+            raise HTTPException(401, "credential_invalid")
+        try:
+            return node.request("GET", f"/api/node/deployments/{deployment}/freshness/{check_id}")
+        except httpx.HTTPError as exc:
+            raise HTTPException(503, "freshness_unavailable") from exc
+
     @app.post("/predict/{deployment}")
     def predict(deployment: str, body: PredictionInput, authorization: str = Header(default="")):
         if not secrets.compare_digest(authorization, "Bearer " + inference_token):
@@ -24,7 +44,11 @@ def create_serving_app(node, inference_token):
             raise HTTPException(403, "serving_disabled")
         try:
             # Resolve each time: revoked deployments and credentials fail closed.
-            registered = node.request("GET", f"/api/node/deployments/{deployment}")
+            registered = node.request(
+                "POST" if body.freshness_id else "GET",
+                f"/api/node/deployments/{deployment}" + ("/authorize" if body.freshness_id else ""),
+                params={"freshness_id": body.freshness_id} if body.freshness_id else {},
+            )
         except httpx.HTTPError as exc:
             raise HTTPException(503, "deployment_unavailable") from exc
         gate = registered.get("evidence_gate", {"status": "unmanaged"})

@@ -1,0 +1,29 @@
+{
+  "question": "Can a per-use cross-node confirmation detect changes unseen by the controller heartbeat?",
+  "models": "WDBC/Banknote trained forests seeds7,19,43; existing fixed protocol",
+  "arms": [
+    "heartbeat-only evidence",
+    "Cohortplane per-use confirmation",
+    "independent on-demand hash predicate with equivalent inputs"
+  ],
+  "faults": [
+    "unchanged",
+    "remote mutation without heartbeat",
+    "missing remote file",
+    "no remote response",
+    "proof reuse",
+    "expired confirmation"
+  ],
+  "outcomes": [
+    "allow/refuse",
+    "negative control change after confirmation within age bound",
+    "elapsed request work"
+  ],
+  "limits": [
+    "Trusted authenticated node reports, not attestation",
+    "In-process transport not real WAN",
+    "Confirmation has a bounded stale window and adds availability cost"
+  ],
+  "version": 1,
+  "fixed_before_execution": true
+}

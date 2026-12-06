@@ -43,7 +43,7 @@ def metrics(y, p):
     return dict(accuracy=accuracy_score(y, p >= 0.5), brier=brier_score_loss(y, p), log_loss=log_loss(y, p))
 
 
-def run(name, seed, cache, *, check_local_freshness=False):
+def run(name, seed, cache, *, check_local_freshness=False, freshness_probe=None):
     values = dataset(name, cache)
     x = np.asarray([v[0] for v in values], dtype=np.float32)
     y = np.asarray([v[1] for v in values])
@@ -270,6 +270,8 @@ def run(name, seed, cache, *, check_local_freshness=False):
                     route, headers=headers, json=payload
                 ).status_code
                 remote.write_bytes(old_remote)
+            if freshness_probe is not None:
+                record["cross_node_freshness"] = freshness_probe(locals())
             model_path.write_bytes(b"changed")
             record["gate"]["changed_artifact_http"] = infer.post(
                 route, headers=headers, json=payload

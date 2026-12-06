@@ -106,6 +106,20 @@
       "title": "Valid For Seconds",
       "type": "integer"
     },
+    "freshness_max_age_seconds": {
+      "anyOf": [
+        {
+          "maximum": 30,
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Freshness Max Age Seconds"
+    },
     "priority": {
       "default": 50,
       "maximum": 100,

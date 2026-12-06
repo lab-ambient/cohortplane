@@ -77,7 +77,32 @@ class Node:
             },
         )
 
+    def confirm_freshness(self):
+        checks = self.request("GET", "/api/node/freshness")
+        for check in checks:
+            source = self.datasets.get(check["dataset_id"])
+            observed, ok = None, False
+            try:
+                if (
+                    source
+                    and source["features"] == check["features"]
+                    and all(source.get(k) == check[k] for k in ("measurement_id", "cohort_id"))
+                ):
+                    _, observed = load_dataset(source["path"], source["features"])
+                    ok = observed == check["version"]
+            except (NodeRefusal, OSError):
+                pass
+            try:
+                self.request(
+                    "POST", f"/api/node/freshness/{check['id']}", json={"ok": ok, "version": observed}
+                )
+            except httpx.HTTPStatusError as exc:
+                if exc.response.status_code != 409:
+                    raise
+        return len(checks)
+
     def once(self):
+        self.confirm_freshness()
         self.heartbeat()
         envelope = self.request("POST", "/api/node/claim")["lease"]
         if not envelope:

@@ -93,3 +93,36 @@ class Client:
         if kind not in {"measurement", "cohort", "scope", "evidence"}:
             raise ValueError("Unsupported evidence resource")
         return self.request("POST", self.resource(f"evidence-resources/{kind}/{oid}/revoke"))
+
+
+class InferenceClient(Client):
+    """Connect to a node with its separate inference credential, not controller credentials."""
+
+    def predict_fresh(self, deployment, features, measurement_id, cohort_id, *, timeout=30):
+        import time
+        from urllib.parse import quote
+
+        if type(timeout) not in (int, float) or not 0 < timeout <= 30:
+            raise ValueError("Freshness wait timeout must be in (0, 30]")
+        did = quote(deployment, safe="")
+        check = self.request("POST", f"/freshness/{did}")
+        deadline = time.monotonic() + timeout
+        while True:
+            status = self.request("GET", f"/freshness/{did}/{quote(check['id'], safe='')}")
+            if status["status"] == "ready":
+                return self.request(
+                    "POST",
+                    f"/predict/{did}",
+                    json={
+                        "features": features,
+                        "measurement_id": measurement_id,
+                        "cohort_id": cohort_id,
+                        "freshness_id": check["id"],
+                    },
+                )
+            if status["status"] != "pending":
+                raise RuntimeError("Freshness confirmation " + status["status"])
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise TimeoutError("Not all nodes confirmed before the client deadline")
+            time.sleep(min(0.1, remaining))

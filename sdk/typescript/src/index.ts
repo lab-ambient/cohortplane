@@ -100,5 +100,5 @@ export class Cohortplane {
 
 export type MeasurementSpec = {name: string; device: string; firmware: string; fields: {name:string;unit:string;method:string;window_seconds:number}[]; supersedes?: string};
 export type CohortSpec = {name:string;definition:string;inclusion:string[];exclusion?:string[];supersedes?:string};
-export type ScopeSpec = {name:string;capability:string;model_id:string;measurement_id:string;cohort_id:string;dataset_id:string;node_ids:string[];rules:{metric:"accuracy"|"brier"|"log_loss";operator:"gte"|"lte";threshold:number}[];min_records_per_node?:number;valid_for_seconds?:number;priority?:number;cost_per_node?:number};
+export type ScopeSpec = {name:string;capability:string;model_id:string;measurement_id:string;cohort_id:string;dataset_id:string;node_ids:string[];rules:{metric:"accuracy"|"brier"|"log_loss";operator:"gte"|"lte";threshold:number}[];min_records_per_node?:number;valid_for_seconds?:number;priority?:number;cost_per_node?:number;freshness_max_age_seconds?:number|null};
 export type CapabilityDecision = {scope_id:string;capability:string;status:"eligible"|"blocked";reasons:string[];evidence_id:string|null;expires_at:number|null;next_action:string;meaning:string};

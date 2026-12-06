@@ -163,6 +163,7 @@ class DeploymentInput(Contract):
 
 
 class PredictionInput(Contract):
+    freshness_id: str | None = Field(default=None, min_length=1, max_length=80)
     measurement_id: str | None = Field(default=None, min_length=1, max_length=80)
     cohort_id: str | None = Field(default=None, min_length=1, max_length=80)
     features: dict[str, Annotated[FiniteFloat, Field(ge=-10, le=10)]]
