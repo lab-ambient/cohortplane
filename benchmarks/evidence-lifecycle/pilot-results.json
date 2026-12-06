@@ -1,0 +1,98 @@
+{
+  "protocol_sha256": "e2510147d28f4af2385901d20bdfdb84580d3a3e0e4ce46e762f2895501e1ae8",
+  "source_commit": "a831eae1806330b3ce4d29532ae34bcb2974370f",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "scope": "Synthetic datasets and independent node objects with in-process HTTP transport. No remote-network latency, external-site validation, secure aggregation or arbitrary-model claim. Unreported data drift is deliberately retained as a blind spot.",
+  "rows": [
+    {
+      "seed": 7,
+      "case": "control_unchanged",
+      "execution_error": "RuntimeError('{\"detail\":[{\"type\":\"string_pattern_mismatch\",\"loc\":[\"body\",\"name\"],\"msg\":\"String should match pattern \\'^[a-z][a-z0-9-]{1,47}$\\'\",\"input\":\"Governed\",\"ctx\":{\"pattern\":\"^[a-z][a-z0-9-]{1,47}$\"}}]}')"
+    },
+    {
+      "seed": 7,
+      "case": "evidence_revoked",
+      "execution_error": "RuntimeError('{\"detail\":[{\"type\":\"string_pattern_mismatch\",\"loc\":[\"body\",\"name\"],\"msg\":\"String should match pattern \\'^[a-z][a-z0-9-]{1,47}$\\'\",\"input\":\"Governed\",\"ctx\":{\"pattern\":\"^[a-z][a-z0-9-]{1,47}$\"}}]}')"
+    },
+    {
+      "seed": 7,
+      "case": "measurement_superseded",
+      "execution_error": "RuntimeError('{\"detail\":[{\"type\":\"string_pattern_mismatch\",\"loc\":[\"body\",\"name\"],\"msg\":\"String should match pattern \\'^[a-z][a-z0-9-]{1,47}$\\'\",\"input\":\"Governed\",\"ctx\":{\"pattern\":\"^[a-z][a-z0-9-]{1,47}$\"}}]}')"
+    },
+    {
+      "seed": 7,
+      "case": "cohort_revoked",
+      "execution_error": "RuntimeError('{\"detail\":[{\"type\":\"string_pattern_mismatch\",\"loc\":[\"body\",\"name\"],\"msg\":\"String should match pattern \\'^[a-z][a-z0-9-]{1,47}$\\'\",\"input\":\"Governed\",\"ctx\":{\"pattern\":\"^[a-z][a-z0-9-]{1,47}$\"}}]}')"
+    },
+    {
+      "seed": 7,
+      "case": "data_changed_reported",
+      "execution_error": "RuntimeError('{\"detail\":[{\"type\":\"string_pattern_mismatch\",\"loc\":[\"body\",\"name\"],\"msg\":\"String should match pattern \\'^[a-z][a-z0-9-]{1,47}$\\'\",\"input\":\"Governed\",\"ctx\":{\"pattern\":\"^[a-z][a-z0-9-]{1,47}$\"}}]}')"
+    },
+    {
+      "seed": 7,
+      "case": "data_changed_unreported",
+      "execution_error": "RuntimeError('{\"detail\":[{\"type\":\"string_pattern_mismatch\",\"loc\":[\"body\",\"name\"],\"msg\":\"String should match pattern \\'^[a-z][a-z0-9-]{1,47}$\\'\",\"input\":\"Governed\",\"ctx\":{\"pattern\":\"^[a-z][a-z0-9-]{1,47}$\"}}]}')"
+    },
+    {
+      "seed": 19,
+      "case": "control_unchanged",
+      "execution_error": "RuntimeError('{\"detail\":[{\"type\":\"string_pattern_mismatch\",\"loc\":[\"body\",\"name\"],\"msg\":\"String should match pattern \\'^[a-z][a-z0-9-]{1,47}$\\'\",\"input\":\"Governed\",\"ctx\":{\"pattern\":\"^[a-z][a-z0-9-]{1,47}$\"}}]}')"
+    },
+    {
+      "seed": 19,
+      "case": "evidence_revoked",
+      "execution_error": "RuntimeError('{\"detail\":[{\"type\":\"string_pattern_mismatch\",\"loc\":[\"body\",\"name\"],\"msg\":\"String should match pattern \\'^[a-z][a-z0-9-]{1,47}$\\'\",\"input\":\"Governed\",\"ctx\":{\"pattern\":\"^[a-z][a-z0-9-]{1,47}$\"}}]}')"
+    },
+    {
+      "seed": 19,
+      "case": "measurement_superseded",
+      "execution_error": "RuntimeError('{\"detail\":[{\"type\":\"string_pattern_mismatch\",\"loc\":[\"body\",\"name\"],\"msg\":\"String should match pattern \\'^[a-z][a-z0-9-]{1,47}$\\'\",\"input\":\"Governed\",\"ctx\":{\"pattern\":\"^[a-z][a-z0-9-]{1,47}$\"}}]}')"
+    },
+    {
+      "seed": 19,
+      "case": "cohort_revoked",
+      "execution_error": "RuntimeError('{\"detail\":[{\"type\":\"string_pattern_mismatch\",\"loc\":[\"body\",\"name\"],\"msg\":\"String should match pattern \\'^[a-z][a-z0-9-]{1,47}$\\'\",\"input\":\"Governed\",\"ctx\":{\"pattern\":\"^[a-z][a-z0-9-]{1,47}$\"}}]}')"
+    },
+    {
+      "seed": 19,
+      "case": "data_changed_reported",
+      "execution_error": "RuntimeError('{\"detail\":[{\"type\":\"string_pattern_mismatch\",\"loc\":[\"body\",\"name\"],\"msg\":\"String should match pattern \\'^[a-z][a-z0-9-]{1,47}$\\'\",\"input\":\"Governed\",\"ctx\":{\"pattern\":\"^[a-z][a-z0-9-]{1,47}$\"}}]}')"
+    },
+    {
+      "seed": 19,
+      "case": "data_changed_unreported",
+      "execution_error": "RuntimeError('{\"detail\":[{\"type\":\"string_pattern_mismatch\",\"loc\":[\"body\",\"name\"],\"msg\":\"String should match pattern \\'^[a-z][a-z0-9-]{1,47}$\\'\",\"input\":\"Governed\",\"ctx\":{\"pattern\":\"^[a-z][a-z0-9-]{1,47}$\"}}]}')"
+    },
+    {
+      "seed": 43,
+      "case": "control_unchanged",
+      "execution_error": "RuntimeError('{\"detail\":[{\"type\":\"string_pattern_mismatch\",\"loc\":[\"body\",\"name\"],\"msg\":\"String should match pattern \\'^[a-z][a-z0-9-]{1,47}$\\'\",\"input\":\"Governed\",\"ctx\":{\"pattern\":\"^[a-z][a-z0-9-]{1,47}$\"}}]}')"
+    },
+    {
+      "seed": 43,
+      "case": "evidence_revoked",
+      "execution_error": "RuntimeError('{\"detail\":[{\"type\":\"string_pattern_mismatch\",\"loc\":[\"body\",\"name\"],\"msg\":\"String should match pattern \\'^[a-z][a-z0-9-]{1,47}$\\'\",\"input\":\"Governed\",\"ctx\":{\"pattern\":\"^[a-z][a-z0-9-]{1,47}$\"}}]}')"
+    },
+    {
+      "seed": 43,
+      "case": "measurement_superseded",
+      "execution_error": "RuntimeError('{\"detail\":[{\"type\":\"string_pattern_mismatch\",\"loc\":[\"body\",\"name\"],\"msg\":\"String should match pattern \\'^[a-z][a-z0-9-]{1,47}$\\'\",\"input\":\"Governed\",\"ctx\":{\"pattern\":\"^[a-z][a-z0-9-]{1,47}$\"}}]}')"
+    },
+    {
+      "seed": 43,
+      "case": "cohort_revoked",
+      "execution_error": "RuntimeError('{\"detail\":[{\"type\":\"string_pattern_mismatch\",\"loc\":[\"body\",\"name\"],\"msg\":\"String should match pattern \\'^[a-z][a-z0-9-]{1,47}$\\'\",\"input\":\"Governed\",\"ctx\":{\"pattern\":\"^[a-z][a-z0-9-]{1,47}$\"}}]}')"
+    },
+    {
+      "seed": 43,
+      "case": "data_changed_reported",
+      "execution_error": "RuntimeError('{\"detail\":[{\"type\":\"string_pattern_mismatch\",\"loc\":[\"body\",\"name\"],\"msg\":\"String should match pattern \\'^[a-z][a-z0-9-]{1,47}$\\'\",\"input\":\"Governed\",\"ctx\":{\"pattern\":\"^[a-z][a-z0-9-]{1,47}$\"}}]}')"
+    },
+    {
+      "seed": 43,
+      "case": "data_changed_unreported",
+      "execution_error": "RuntimeError('{\"detail\":[{\"type\":\"string_pattern_mismatch\",\"loc\":[\"body\",\"name\"],\"msg\":\"String should match pattern \\'^[a-z][a-z0-9-]{1,47}$\\'\",\"input\":\"Governed\",\"ctx\":{\"pattern\":\"^[a-z][a-z0-9-]{1,47}$\"}}]}')"
+    }
+  ]
+}

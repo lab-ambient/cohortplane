@@ -63,7 +63,7 @@ def run_case(seed,case):
                 for n in nodes:n.once()
             raise RuntimeError('evaluation timeout')
         before_eval=evaluate()
-        deployment=post('/deployments',{'name':'Governed','model_id':model['id'],'node_ids':[n.config['node_id'] for n in nodes],'scope_id':scope['id']})
+        deployment=post('/deployments',{'name':'governed','model_id':model['id'],'node_ids':[n.config['node_id'] for n in nodes],'scope_id':scope['id']})
         infer=TestClient(create_serving_app(nodes[0],'a'*40))
         def predict():return infer.post('/predict/'+deployment['id'],headers={'Authorization':'Bearer '+'a'*40},json={'features':{'x':0.2},'measurement_id':measurement['id'],'cohort_id':cohort['id']})
         def decision():return client.get(route+'/scopes/'+scope['id']+'/decision',headers=auth).json()
