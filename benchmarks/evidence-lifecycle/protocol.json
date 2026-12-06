@@ -1,0 +1,27 @@
+{
+  "protocol_version": 1,
+  "status": "frozen before first execution",
+  "date": "2026-12-06",
+  "question": "Do governed predictions react to evidence revocation, changed data and definition replacement, and where is the reporting boundary?",
+  "seeds": [
+    7,
+    19,
+    43
+  ],
+  "nodes": 2,
+  "records_per_node": 80,
+  "cases": [
+    "control_unchanged",
+    "evidence_revoked",
+    "measurement_superseded",
+    "cohort_revoked",
+    "data_changed_reported",
+    "data_changed_unreported"
+  ],
+  "control": "A frozen initially eligible decision (static approval), not an equally configured governance product.",
+  "primary": "Actual inference HTTP status after each intervention; reasons; revalidation recovery where possible.",
+  "known_blind_spots": [
+    "data_changed_unreported"
+  ],
+  "limitations": "Synthetic datasets and independent node objects with in-process HTTP transport. No remote-network latency, external-site validation, secure aggregation or arbitrary-model claim. Unreported data drift is deliberately retained as a blind spot."
+}
