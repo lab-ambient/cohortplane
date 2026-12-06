@@ -120,6 +120,7 @@ def test_sdk_deadline_retains_missing_peer_without_prediction(monkeypatch):
     client.request = request
     with pytest.raises(FreshnessError) as error:
         client.predict_fresh("deployment", {}, "measurement", "cohort", timeout=0.2)
+    assert isinstance(error.value, TimeoutError)
     assert error.value.state["status"] == "client_timeout"
     assert error.value.state["nodes"] == [{"node_id": "peer", "state": "waiting"}]
     assert "peer:waiting" in str(error.value)

@@ -1,6 +1,6 @@
 # Diagnosing a missing confirming node
 
-The freshness status endpoint now identifies which required nodes are waiting, confirmed, mismatched or expired, with reply age. `InferenceClient.predict_fresh` raises `FreshnessError` carrying this state when confirmation fails or its client wait expires. It never converts that failure into an unchecked prediction. The last observed node state is retained at the deadline.
+The freshness status endpoint now identifies which required nodes are waiting, confirmed, mismatched or expired, with reply age. `InferenceClient.predict_fresh` raises `FreshnessError` carrying this state when confirmation fails or its client wait expires. It never converts that failure into an unchecked prediction. The last observed node state is retained at the deadline. Client wait expiry raises `FreshnessTimeoutError`, also a `TimeoutError`, so existing timeout handlers remain compatible. Transport errors remain HTTP-client exceptions.
 
 ```python
 from cohortplane.sdk import FreshnessError

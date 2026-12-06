@@ -108,6 +108,10 @@ class FreshnessError(RuntimeError):
         )
 
 
+class FreshnessTimeoutError(FreshnessError, TimeoutError):
+    """Keep existing TimeoutError handlers working while exposing peer diagnostics."""
+
+
 class InferenceClient(Client):
     """Connect to a node with its separate inference credential, not controller credentials."""
 
@@ -124,12 +128,12 @@ class InferenceClient(Client):
         while True:
             remaining = deadline - time.monotonic()
             if remaining <= 0:
-                raise FreshnessError({**status, "status": "client_timeout"})
+                raise FreshnessTimeoutError({**status, "status": "client_timeout"})
             status = self.request("GET", f"/freshness/{did}/{quote(check['id'], safe='')}", timeout=remaining)
             if status["status"] == "ready":
                 remaining = deadline - time.monotonic()
                 if remaining <= 0:
-                    raise FreshnessError({**status, "status": "client_timeout"})
+                    raise FreshnessTimeoutError({**status, "status": "client_timeout"})
                 return self.request(
                     "POST",
                     f"/predict/{did}",
@@ -145,5 +149,5 @@ class InferenceClient(Client):
                 raise FreshnessError(status)
             remaining = deadline - time.monotonic()
             if remaining <= 0:
-                raise FreshnessError({**status, "status": "client_timeout"})
+                raise FreshnessTimeoutError({**status, "status": "client_timeout"})
             time.sleep(min(0.1, remaining))
