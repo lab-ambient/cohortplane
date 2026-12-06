@@ -1,12 +1,25 @@
 # Cohortplane
 
-**The evidence and deployment control plane by Lab Ambient.**
+**Keep model use tied to current evidence.**
 
 [Product website](https://lab-ambient.github.io/cohortplane/) · [Platform](https://lab-ambient.github.io/cohortplane/platform.html) · [Competitive landscape](docs/research/competitive-landscape.md)
 
-A self-hosted control plane connecting distributed model evaluation, evidence validity and governed deployment. One control plane coordinates independent data nodes through signed tasks and explicit output policies.
+Cohortplane is a **research control plane for evaluation evidence and deployment gates**.
+Evaluate models at independent data nodes, record where the results apply, and block
+governed model use when evidence expires, is revoked or no longer matches reported data.
+The shipped workflow runs trusted, bounded binary logistic regression on numeric tables.
 
-Cohortplane is separate from Somafold. Its core objects are models, nodes, experiments, evidence and deployments. The architecture draws on EveryApp's gateway, declarative capability and developer-tooling principles, adapted to numerical workloads and independent data owners.
+The distinctive workflow connects evaluation results to serving decisions: **allow → invalidate → block → revalidate → allow**. Training, node scheduling and the console support that experiment. Cohortplane runs independently of Somafold; [architecture references](docs/research/everyapp.md) document its design influences.
+
+## Who this is for
+
+Research engineers exploring how model evaluations, dataset versions and applicability rules should govern deployment across independent data owners.
+
+Use it to study and extend evidence-to-serving rules in a runnable reference workflow. If your primary need is general federated model training, choose an established execution framework; integrations with those engines are not shipped.
+
+**Current scope:** Research software. The shipped runtime supports trusted, bounded binary logistic regression on numeric tables. It is not an arbitrary-model runner. Data staying at a node does not establish privacy: secure aggregation and differential privacy are not implemented.
+
+[Positioning and reusable public copy](docs/positioning.md)
 
 ## Run the complete local network
 

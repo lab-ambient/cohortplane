@@ -16,3 +16,5 @@
 
 - [Architectural strengths, competitor overlap and limits](research/architectural-position.md)
 - [Evidence lookup optimization, costs and future comparison gates](research/optimization-plan.md)
+
+- [Positioning, audience and reusable public copy](positioning.md)
