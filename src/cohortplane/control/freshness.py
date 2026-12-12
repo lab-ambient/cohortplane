@@ -33,7 +33,9 @@ def status(check):
     now = time.time()
     if check.get("consumed"):
         return "consumed"
-    if now > check["deadline"] or any(now - r["at"] > check["max_age"] for r in check["replies"].values()):
+    if now >= check["deadline"] or any(
+        not 0 <= now - r["at"] < check["max_age"] for r in check["replies"].values()
+    ):
         return "expired"
     if any(not r["ok"] or r["version"] != check["versions"][nid] for nid, r in check["replies"].items()):
         return "failed"
@@ -78,7 +80,9 @@ def install(app, store, auth, node_identity):
                 "cohort_id": scope["cohort_id"],
                 "versions": evidence["datasets"],
                 "features": d["spec"]["features"],
-                "deadline": now + 30,
+                # Include data loading and transport in the age budget. A late
+                # reply must never restart the scope's validity window.
+                "deadline": now + (scope.get("freshness_max_age_seconds") or 5),
                 "max_age": scope.get("freshness_max_age_seconds") or 5,
                 "replies": {},
                 "consumed": False,
@@ -147,7 +151,7 @@ def install(app, store, auth, node_identity):
                     if reply["ok"] and reply["version"] == check["versions"][participant]
                     else "mismatch"
                 )
-                if age > check["max_age"]:
+                if now >= check["deadline"] or now < reply["at"] or age >= check["max_age"]:
                     state = "expired"
             nodes.append({"node_id": participant, "state": state, "reply_age_seconds": age})
         return {

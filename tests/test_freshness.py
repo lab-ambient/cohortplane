@@ -126,3 +126,19 @@ def test_sdk_deadline_retains_missing_peer_without_prediction(monkeypatch):
     assert "peer:waiting" in str(error.value)
     assert not any(path.startswith("/predict/") for _, path in calls)
     client.close()
+
+
+def test_reply_delay_counts_towards_scope_budget(governed, monkeypatch):  # noqa: F811
+    import time
+
+    _, nodes, c, did, payload = setup(governed)
+    start = time.time()
+    monkeypatch.setattr(time, "time", lambda: start)
+    cid = c.post(f"/freshness/{did}").json()["id"]
+    monkeypatch.setattr(time, "time", lambda: start + 4)
+    for node in nodes:
+        node.confirm_freshness()
+    assert c.get(f"/freshness/{did}/{cid}").json()["status"] == "ready"
+    monkeypatch.setattr(time, "time", lambda: start + 5)
+    assert c.get(f"/freshness/{did}/{cid}").json()["status"] == "expired"
+    assert c.post(f"/predict/{did}", json={**payload, "freshness_id": cid}).status_code == 503
